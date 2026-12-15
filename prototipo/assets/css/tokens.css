@@ -1,0 +1,39 @@
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #ffffff;
+  --surface: #eef3ea;
+  --surface-2: #dfe8d9;
+  --ink: #0e1d10;
+  --muted: #4f5d4c;
+  --accent: #176a26;
+  --accent-hover: #11541d;
+  --accent-ink: #ffffff;
+  --leaf: #4fb33a;
+  --soil: #7a5b3e;
+  --soil-light: #e9dfd3;
+  --field-1: #0e1d10;
+  --field-1-ink: #ffffff;
+  --warn-bg: #fbe9d0;
+  --warn-ink: #5a3300;
+
+  --font: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step-small: 1rem;
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-hero: clamp(3rem, 1rem + 5.4vw, 6.25rem);
+  --step-display: clamp(3.5rem, 1rem + 8vw, 9.375rem);
+
+  --margin: clamp(16px, 3vw, 32px);
+  --gap: clamp(8px, 1vw, 14px);
+  --section: clamp(96px, 12vw, 200px);
+  --r: 14px;
+  --r-cell: 22%;
+  --max: 1440px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+}

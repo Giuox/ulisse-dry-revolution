@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Vivi ora il tuo prato | Ulisse Dry Revolution</title>
+<meta name="description" content="Guarda il prato Ulisse Dry Revolution nel tuo giardino in realtà aumentata, oppure simula il prato su una foto.">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="preload" href="assets/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/home.css"><link rel="stylesheet" href="assets/css/pagine.css">
+</head>
+<body>
+<header class="site-header" data-partial="header"><noscript><nav class="noscript-nav container" aria-label="Menu"><a href="index.html"><strong>Ulisse Dry Revolution</strong></a> <a href="prato.html">Il prato</a> <a href="perche-ulisse.html">Perché Ulisse</a> <a href="come-si-pianta.html">Come si pianta</a> <a href="rivenditori.html">Rivenditori</a> <a href="contatti.html">Contatti</a> <a href="carrello.html">Carrello</a></nav></noscript></header>
+<main id="contenuto">
+  <section class="ar-hero container" data-section="intro">
+    <div class="ar-intro" data-reveal>
+      <h1>Vivi ora il tuo prato</h1>
+      <p class="lead">Appoggia un pezzo di prato Ulisse da 2×2 metri nel tuo giardino, in scala reale, con la fotocamera del telefono.</p>
+      <ul class="list-cell"><li>Inquadra il terreno e tocca "Mettilo nel tuo giardino".</li><li>Spostalo, giralo e allargalo con le dita.</li><li>Niente app da installare: funziona su iPhone e Android.</li></ul>
+      <p class="ar-fallback notice notice--info" data-ar-fallback hidden>Apri questa pagina dal telefono per vederlo in AR — oppure prova con una foto qui sotto.</p>
+    </div>
+    <div class="ar-viewer" data-section="ar">
+      <model-viewer src="assets/3d/prato-ulisse.glb" alt="Tappeto 3D di prato Ulisse Dry Revolution, 2 per 2 metri" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="30deg 62deg 3.9m" exposure="1.1" data-viewer>
+        <button slot="ar-button" class="btn btn--lg ar-button">Mettilo nel tuo giardino</button>
+      </model-viewer>
+    </div>
+  </section>
+
+  <section class="sim container" data-section="foto" aria-labelledby="sim-h">
+    <div class="sim-head">
+      <h2 id="sim-h">Oppure prova con una foto</h2>
+      <p class="lead">Scatta o carica una foto del giardino e segna la zona: ci mettiamo sopra il prato, con le luci e le ombre della tua foto.</p>
+      <p><strong>La tua foto resta sul tuo telefono: non viene caricata da nessuna parte.</strong></p>
+    </div>
+    <div class="sim-box" data-simulatore>
+      <ol class="sim-steps">
+        <li data-passo="1" class="is-attivo">Scatta o carica una foto</li>
+        <li data-passo="2">Tocca e trascina i 4 angoli della zona</li>
+        <li data-passo="3">Guarda l'anteprima</li>
+        <li data-passo="4">Salva o condividi</li>
+      </ol>
+      <label class="btn btn--lg sim-upload"><input type="file" accept="image/*" data-foto-input class="visually-hidden"> Scegli una foto</label>
+      <div class="sim-stage" data-stage>
+        <canvas width="1200" height="800" aria-label="Anteprima del giardino con il prato Ulisse"></canvas>
+        <div class="sim-placeholder" data-tray="40" aria-hidden="true"></div>
+      </div>
+      <p class="error" data-sim-msg role="alert"></p>
+      <div class="sim-actions">
+        <button class="btn" type="button" data-salva>Salva l'immagine</button>
+        <button class="btn btn--ghost" type="button" data-condividi>Condividi</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-row" data-section="cta" aria-labelledby="cta-h">
+    <div class="cta-side cta-side--photo"><img src="assets/img/PROVV-erba-rugiada.webp" srcset="assets/img/PROVV-erba-rugiada-640.webp 640w, assets/img/PROVV-erba-rugiada.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="" width="1024" height="683" loading="lazy"></div>
+    <div class="cta-main">
+      <div class="cta-text" data-reveal>
+        <h2 id="cta-h">Quanti m² sono?</h2>
+        <p>Dicci la misura della zona e ti diciamo quante seminiere servono.</p>
+        <a class="btn btn--dark btn--lg" href="prato.html#calcolatore">Calcola il tuo prato</a>
+      </div>
+      <div class="cta-tray" data-tray="70" aria-hidden="true"></div>
+    </div>
+    <div class="cta-side cta-side--soil" aria-hidden="true"></div>
+  </section>
+
+  <section class="words container" data-section="foto-strip" aria-label="Immagini">
+    <div class="word-grid">
+      <div class="word word--photo"><img src="assets/img/PROVV-fili-controluce.webp" srcset="assets/img/PROVV-fili-controluce-640.webp 640w, assets/img/PROVV-fili-controluce.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Fili d'erba sottili" width="1024" height="683" loading="lazy"><span class="word-cap">da vicino</span></div>
+      <div class="word word--photo"><img src="assets/img/PROVV-terra-secca.webp" srcset="assets/img/PROVV-terra-secca-640.webp 640w, assets/img/PROVV-terra-secca.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Terra secca" width="1024" height="768" loading="lazy"><span class="word-cap">prima</span></div>
+      <div class="word w1"><span class="word-big">2×2</span><span class="word-cap">metri in AR</span></div>
+      <div class="word word--photo"><img src="assets/img/PROVV-vivaio-seminiere.webp" srcset="assets/img/PROVV-vivaio-seminiere-640.webp 640w, assets/img/PROVV-vivaio-seminiere.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Seminiere in vivaio" width="1024" height="683" loading="lazy"><span class="word-cap">in vivaio</span></div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer" data-partial="footer"></footer>
+<script type="module" src="assets/vendor/model-viewer.min.js"></script>
+<script type="module" src="assets/js/vivi.js"></script>
+</body>
+</html>

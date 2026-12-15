@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/pagine.css">
+<title>Checkout | Ulisse Dry Revolution</title>
+</head>
+<body>
+<div class="proto-banner">Prototipo: nessun pagamento reale, nessun dato viene inviato.</div>
+<header class="site-header" data-partial="header"><noscript><nav class="noscript-nav container" aria-label="Menu"><a href="index.html"><strong>Ulisse Dry Revolution</strong></a> <a href="prato.html">Il prato</a> <a href="perche-ulisse.html">Perché Ulisse</a> <a href="come-si-pianta.html">Come si pianta</a> <a href="rivenditori.html">Rivenditori</a> <a href="contatti.html">Contatti</a> <a href="carrello.html">Carrello</a></nav></noscript></header>
+<main id="contenuto" class="woocommerce container">
+  <section class="checkout page-head" data-section="checkout" aria-labelledby="co-h">
+    <h1 id="co-h">Concludi l'ordine</h1>
+    <form class="checkout-layout" data-checkout novalidate>
+      <div class="checkout-fields">
+        <h2 class="h-step">Dati di consegna</h2>
+        <div class="field-row">
+          <div class="field"><label for="nome">Nome e cognome</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div class="field"><label for="tel">Telefono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required><span class="hint">Il corriere ti chiama prima di consegnare</span></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="indirizzo">Indirizzo</label><input id="indirizzo" name="indirizzo" autocomplete="street-address" required></div>
+        <div class="field-row">
+          <div class="field"><label for="cap">CAP</label><input id="cap" name="cap" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}"></div>
+          <div class="field"><label for="citta">Città e provincia</label><input id="citta" name="citta" autocomplete="address-level2" required></div>
+        </div>
+        <div class="field"><label for="note">Note per il corriere</label><textarea id="note" name="note" placeholder="es. citofono, cancello, orari in cui c'è qualcuno"></textarea></div>
+        <div class="field" data-field="incasa">
+          <label class="check"><input type="checkbox" name="incasa" required> Ci sarà qualcuno a ricevere le piante: sono vive e la consegna va accettata al primo tentativo.</label>
+        </div>
+        <h2 class="h-step">Pagamento</h2>
+        <fieldset class="choice">
+          <legend class="visually-hidden">Metodo di pagamento</legend>
+          <label><input type="radio" name="pagamento" value="carta" checked> Carta</label>
+          <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
+          <label><input type="radio" name="pagamento" value="contrassegno"> Contrassegno (da confermare)</label>
+        </fieldset>
+        <p class="small muted">Nel sito vero qui ci sarà il modulo di pagamento sicuro di WooCommerce.</p>
+      </div>
+      <aside class="cart-summary card" data-riepilogo aria-label="Riepilogo ordine"></aside>
+    </form>
+  </section>
+</main>
+<footer class="site-footer" data-partial="footer"></footer>
+<script type="module" src="assets/js/checkout-ui.js"></script>
+</body>
+</html>

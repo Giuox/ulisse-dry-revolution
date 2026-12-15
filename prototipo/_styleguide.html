@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Styleguide — Ulisse Dry Revolution</title>
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<header class="site-header" data-partial="header"><noscript><nav class="noscript-nav container" aria-label="Menu"><a href="index.html"><strong>Ulisse Dry Revolution</strong></a> <a href="prato.html">Il prato</a> <a href="perche-ulisse.html">Perché Ulisse</a> <a href="come-si-pianta.html">Come si pianta</a> <a href="rivenditori.html">Rivenditori</a> <a href="contatti.html">Contatti</a> <a href="carrello.html">Carrello</a></nav></noscript></header>
+<main id="contenuto" class="container section">
+  <h1>Styleguide</h1>
+  <p class="lead">Tutti i componenti del prototipo, per controllo visivo.</p>
+  <h2>Titolo di sezione</h2>
+  <h3>Titolo minore</h3>
+  <p>Testo corrente a 17–19px, interlinea 1,45. <a href="#">Un link</a>. <strong>Enfasi</strong>. <span class="small muted">Nota secondaria.</span></p>
+  <p><a class="btn" href="#">Calcola il tuo prato</a> <a class="btn btn--ghost" href="#">Secondario</a> <a class="btn btn--dark" href="#">Scuro</a> <button class="btn btn--lg">Grande</button></p>
+  <ul class="list-cell"><li>Poca acqua rispetto al prato inglese</li><li>Tollera calcare e salinità</li><li>Regge calpestio e animali</li></ul>
+  <div class="grid-12" style="margin-block:32px">
+    <div class="card" style="grid-column:span 4"><h3>Tessera</h3><p>Superficie un passo sopra il fondo.</p></div>
+    <div class="card card--dark" style="grid-column:span 4"><h3>Scura</h3><p>Campo inchiostro.</p></div>
+    <div class="card card--accent" style="grid-column:span 4"><h3>Accento</h3><p>Campo verde.</p></div>
+  </div>
+  <div class="field"><label for="a">Metri quadri</label><input id="a" inputmode="decimal" placeholder="es. 120"><span class="hint">Accetta anche la virgola</span></div>
+  <fieldset class="choice"><legend>Esposizione</legend><label><input type="radio" name="s" checked> Pieno sole</label><label><input type="radio" name="s"> Mezz'ombra</label><label><input type="radio" name="s"> Ombra</label></fieldset>
+  <div class="notice notice--warn"><p>Ulisse ha bisogno di pieno sole.</p></div><br>
+  <div class="notice notice--info"><p>Sopra i 20 m² consigliamo l'irrigazione.</p></div><br>
+  <p><span class="badge">Spedizione lunedì</span></p>
+  <p class="stat-figure" data-count-to="84">0</p>
+  <div id="sem" style="max-width:520px"></div>
+  <div class="acc" style="margin-top:32px"><details name="faq"><summary>Funziona in ombra?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>No: vuole pieno sole.</p></div></details><details name="faq"><summary>Resiste ai cani?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>Sì, regge il calpestio degli animali.</p></div></details></div>
+</main>
+<footer class="site-footer" data-partial="footer"></footer>
+<script type="module">
+  import './assets/js/layout.js';
+  import { svgSeminiera } from './assets/js/seminiera.js';
+  document.getElementById('sem').innerHTML = svgSeminiera({ piene: 40, titolo: 'Seminiera da 84 alveoli, 40 piene' });
+</script>
+</body>
+</html>

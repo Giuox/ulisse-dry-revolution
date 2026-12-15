@@ -1,0 +1,49 @@
+  <section class="account container page-head woocommerce" data-section="area" aria-labelledby="ar-h">
+    <div class="woocommerce-MyAccount">
+      <div data-login>
+        <div class="split-hero">
+          <div class="split-hero-text">
+            <h1 id="ar-h">Area rivenditori</h1>
+            <p class="lead">Entra per vedere il listino riservato e ordinare a quantità.</p>
+            <form class="card form-card" data-form-login novalidate>
+              <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" required autocomplete="username"></div>
+              <div class="field"><label for="l-pw">Password</label><input id="l-pw" name="password" type="password" required autocomplete="current-password"></div>
+              <button class="btn btn--lg" type="submit">Entra</button>
+              <p class="small muted">Prototipo: qualsiasi email e password non vuote.</p>
+            </form>
+            <p><a href="rivenditori.html#diventa">Non hai un account? Richiedilo</a></p>
+          </div>
+          <div class="split-hero-img media"><img src="assets/img/PROVV-vivaio-seminiere.webp" srcset="assets/img/PROVV-vivaio-seminiere-640.webp 640w, assets/img/PROVV-vivaio-seminiere.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Seminiere in vivaio" width="1024" height="683"></div>
+        </div>
+      </div>
+      <div data-area hidden>
+        <div class="account-head">
+          <h1>Ciao, <span data-utente>rivenditore</span></h1>
+          <button class="btn btn--ghost" type="button" data-logout>Esci</button>
+        </div>
+        <div class="account-grid">
+          <div class="card">
+            <h2 class="h-step">Listino riservato</h2>
+            <table class="tiers"><thead><tr><th scope="col">Quantità</th><th scope="col">Prezzo a seminiera</th></tr></thead><tbody data-listino></tbody></table>
+            <p class="small muted">IVA esclusa. Prezzi provvisori.</p>
+          </div>
+          <form class="card" data-ordine-b2b novalidate>
+            <h2 class="h-step">Ordine rapido</h2>
+            <div class="field"><label for="o-qta">Seminiere</label><input id="o-qta" name="qta" type="number" min="10" step="1" value="10" required></div>
+            <div class="calc-out" data-riepilogo-b2b aria-live="polite"></div>
+            <button class="btn btn--lg btn--full" type="submit">Invia ordine</button>
+          </form>
+          <div class="card card--dark">
+            <h2 class="h-step">Materiale per il punto vendita</h2>
+            <ul class="downloads">
+              <li><a href="#" data-download>Scheda prodotto (PDF)</a></li>
+              <li><a href="#" data-download>Foto in alta risoluzione (ZIP)</a></li>
+              <li><a href="#" data-download>Cartello da banco A4 (PDF)</a></li>
+              <li><a href="#" data-download>Video per i social (MP4)</a></li>
+            </ul>
+            <p class="small">File di esempio: arriveranno dal vivaio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

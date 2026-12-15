@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Per rivenditori | Ulisse Dry Revolution</title>
+<meta name="description" content="Diventa rivenditore di Ulisse Dry Revolution: listino a scaglioni, materiale per il punto vendita, trova un rivenditore vicino a te.">
+<link rel="icon" href="assets/img/logo.svg">
+<link rel="preload" href="assets/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/home.css"><link rel="stylesheet" href="assets/css/pagine.css">
+</head>
+<body>
+<div class="proto-banner">Prototipo: nessun dato viene inviato.</div>
+<header class="site-header" data-partial="header"><noscript><nav class="noscript-nav container" aria-label="Menu"><a href="index.html"><strong>Ulisse Dry Revolution</strong></a> <a href="prato.html">Il prato</a> <a href="perche-ulisse.html">Perché Ulisse</a> <a href="come-si-pianta.html">Come si pianta</a> <a href="rivenditori.html">Rivenditori</a> <a href="contatti.html">Contatti</a> <a href="carrello.html">Carrello</a></nav></noscript></header>
+<main id="contenuto">
+  <section class="split-hero container" data-section="hero">
+    <div class="split-hero-text" data-reveal>
+      <h1>Per rivenditori</h1>
+      <p class="lead">Vivai, garden center, giardinieri e imprese del verde: vendi un prato che i tuoi clienti non trovano altrove.</p>
+      <a class="btn btn--lg" href="#diventa">Diventa rivenditore</a>
+    </div>
+    <div class="split-hero-img media"><img src="assets/img/PROVV-vivaio-seminiere.webp" srcset="assets/img/PROVV-vivaio-seminiere-640.webp 640w, assets/img/PROVV-vivaio-seminiere.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Seminiere pronte in vivaio" width="1024" height="683" fetchpriority="high"></div>
+  </section>
+
+  <section class="words container" data-section="vantaggi" aria-labelledby="van-h">
+    <div class="word-grid">
+      <div class="word w3"><h2 class="word-big" id="van-h">Perché</h2></div>
+      <div class="word w1"><span class="word-big">Unico</span><span class="word-cap">varietà selezionata da Torre Rosada</span></div>
+      <div class="word word--photo"><img src="assets/img/PROVV-terra-secca.webp" srcset="assets/img/PROVV-terra-secca-640.webp 640w, assets/img/PROVV-terra-secca.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Terra secca" width="1024" height="768" loading="lazy"><span class="word-cap">risponde alla siccità</span></div>
+      <div class="word w4"><span class="word-big">Kit</span><span class="word-cap">foto, schede, cartelli</span></div>
+      <div class="word w2"><span class="word-big">Sconti</span><span class="word-cap">a scaglioni: più ordini, meno paghi</span></div>
+      <div class="word word--photo"><img src="assets/img/PROVV-erba-rugiada.webp" srcset="assets/img/PROVV-erba-rugiada-640.webp 640w, assets/img/PROVV-erba-rugiada.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Prato fitto" width="1024" height="683" loading="lazy"><span class="word-cap">si vede</span></div>
+      <div class="word w1"><span class="word-big">Mappa</span><span class="word-cap">ti mandiamo i clienti vicini</span></div>
+      <div class="word word--photo"><img src="assets/img/PROVV-fili-controluce.webp" srcset="assets/img/PROVV-fili-controluce-640.webp 640w, assets/img/PROVV-fili-controluce.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Fili d'erba" width="1024" height="683" loading="lazy"><span class="word-cap">foglia sottile</span></div>
+    </div>
+  </section>
+
+  <section class="forms container" data-section="diventa" id="diventa">
+    <div class="limits-text">
+      <h2>Diventa rivenditore</h2>
+      <p class="lead">Compila la richiesta: la verifichiamo e ti attiviamo l'accesso al listino riservato.</p>
+      <ul class="list-cell"><li>Ordine minimo 10 seminiere.</li><li>Prezzi a scaglioni.</li><li>Fattura elettronica con codice SDI o PEC.</li></ul>
+      <p><a href="area-rivenditori.html">Hai già un account? Entra nell'area riservata</a></p>
+    </div>
+    <div class="card form-card">
+      <form data-form-rivenditore novalidate>
+        <div class="field"><label for="r-rs">Ragione sociale</label><input id="r-rs" name="ragione" required autocomplete="organization"></div>
+        <div class="field-row">
+          <div class="field"><label for="r-piva">Partita IVA</label><input id="r-piva" name="piva" inputmode="numeric" required data-piva></div>
+          <div class="field"><label for="r-sdi">Codice SDI o PEC</label><input id="r-sdi" name="sdi" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="r-tipo">Tipo di attività</label><select id="r-tipo" name="tipo" required><option value="">Scegli</option><option>Vivaio</option><option>Garden center</option><option>Giardiniere</option><option>Impresa del verde</option><option>Altro</option></select></div>
+          <div class="field"><label for="r-reg">Regione</label><select id="r-reg" name="regione" required data-regioni><option value="">Scegli</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="r-tel">Telefono</label><input id="r-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        </div>
+        <button class="btn btn--lg" type="submit">Invia la richiesta</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="finder container" data-section="trova" id="trova" aria-labelledby="tr-h">
+    <h2 id="tr-h">Trova un rivenditore</h2>
+    <div class="finder-bar">
+      <div class="field"><label for="f-reg">Regione</label><select id="f-reg" data-filtro-regione><option value="">Tutte le regioni</option></select></div>
+    </div>
+    <p class="small muted">Elenco di esempio: la rete reale verrà pubblicata con i rivenditori attivi.</p>
+    <ul class="finder-list" data-lista-rivenditori></ul>
+  </section>
+
+</main>
+<footer class="site-footer" data-partial="footer"></footer>
+<script type="module" src="assets/js/rivenditori-ui.js"></script>
+</body>
+</html>
