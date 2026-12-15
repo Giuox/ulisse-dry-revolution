@@ -2,6 +2,7 @@ import { calcolaPrato, formatEuro } from './calcolo.js';
 import { svgSeminiera } from './seminiera.js';
 import { CONFIG } from './config.js';
 import { carrello } from './layout.js';
+import { volaAlCarrello } from './carrello-fx.js';
 
 const MAX_VASSOI = 18;
 
@@ -55,6 +56,7 @@ export function montaCalcolatore(root) {
   btn.addEventListener('click', () => {
     if (!ultimo?.ok || ultimo.avvisi.includes('ombra')) return;
     carrello.aggiungi(CONFIG.sku, ultimo.seminiere);
+    volaAlCarrello(btn, ultimo.seminiere);
     const testo = btn.textContent;
     btn.textContent = 'Aggiunte al carrello';
     btn.classList.add('is-done');

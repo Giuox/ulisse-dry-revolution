@@ -34,10 +34,37 @@
         <li>Pieno sole</li><li>Poca acqua</li><li>Resiste al calpestio</li>
       </ul>
     </div>
-    <div class="hero-photo" data-crossfade>
+    <div class="hero-photo" data-crossfade data-hero-media>
       <img class="is-on" src="assets/img/giardini/piscina-muretto.webp" srcset="assets/img/giardini/piscina-muretto-640.webp 640w, assets/img/giardini/piscina-muretto.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Giardino con piscina e prato Ulisse, tra muretti a secco e ulivi" width="1024" height="576" fetchpriority="high">
       <img data-src="assets/img/giardini/piscina-ulivi.webp" data-srcset="assets/img/giardini/piscina-ulivi-640.webp 640w, assets/img/giardini/piscina-ulivi.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Prato Ulisse attorno a una piscina, con ulivi e muretti a secco" width="1024" height="576" loading="lazy" fetchpriority="low">
       <img data-src="assets/img/giardini/taglio-piscina.webp" data-srcset="assets/img/giardini/taglio-piscina-640.webp 640w, assets/img/giardini/taglio-piscina.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Taglio del prato Ulisse a bordo piscina" width="1024" height="768" loading="lazy" fetchpriority="low">
+      <div class="hero-3d" data-hero-3d hidden></div>
+      <div class="hero-switch" role="group" aria-label="Cosa vedere">
+        <button type="button" aria-pressed="true" data-vista="foto">Foto</button>
+        <button type="button" aria-pressed="false" data-vista="3d">Gira in 3D</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SCENA: la seminiera che diventa giardino (scroll). Senza script o con movimento ridotto: foto e testo fermi. -->
+  <section class="scena" data-scena data-section="scena" aria-labelledby="scena-h">
+    <div class="scena-stage">
+      <div class="scena-head">
+        <h2 id="scena-h">Da 84 piantine a un prato</h2>
+        <p class="scena-conta" aria-hidden="true"><span data-scena-n>84</span> / 84 alveoli</p>
+      </div>
+      <div class="scena-vassoio" data-scena-vassoio aria-hidden="true"></div>
+      <figure class="scena-foto" data-scena-foto>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/giardini/piscina-portico-640.webp 640w, assets/img/giardini/piscina-portico.webp 1024w" sizes="100vw">
+          <img src="assets/img/giardini/piscina-ulivi.webp" srcset="assets/img/giardini/piscina-ulivi.webp 1024w, assets/img/giardini/piscina-ulivi-1600.webp 1600w" sizes="100vw" alt="Prato Ulisse attorno a una piscina, tra ulivi e muretti a secco" width="1600" height="900" loading="lazy" fetchpriority="low">
+        </picture>
+        <figcaption class="scena-testo" data-scena-testo>
+          <p class="scena-frase">Una seminiera alla volta, il prato si chiude.</p>
+          <a class="btn btn--lg" href="#calcolatore-home">Quante te ne servono?</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

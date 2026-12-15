@@ -150,3 +150,11 @@
 .noscript-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 20px; font-weight: 500; }
 .js [data-reveal].is-in > *:nth-child(5) { transition-delay: 280ms; }
 .js [data-reveal].is-in > *:nth-child(6) { transition-delay: 350ms; }
+
+/* ---------- Effetto "aggiunto al carrello" ---------- */
+.cart-link { position: relative; }
+.vola-seminiera { position: fixed; z-index: 200; pointer-events: none; padding: 5px; border-radius: 10px; background: var(--surface); will-change: transform, opacity; }
+.vola-seminiera .seminiera { display: block; width: 100%; height: 100%; }
+.vola-seminiera .cella { fill: var(--leaf); }
+.vola-seminiera .cella:nth-child(3n) { fill: var(--accent); }
+.cart-piu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 0); padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem; white-space: nowrap; pointer-events: none; opacity: 0; }
