@@ -25,5 +25,5 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-pathlib.Path(out).write_text(html, encoding='utf-8')
+pathlib.Path(out).write_text(html.replace('\r\n', '\n'), encoding='utf-8', newline='\n')
 print('scritto', out)

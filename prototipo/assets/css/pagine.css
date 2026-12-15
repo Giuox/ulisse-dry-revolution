@@ -165,3 +165,4 @@
   .compare-table { min-width: 0; font-size: 1rem; }
   .compare-table th, .compare-table td { padding: 12px 10px; }
 }
+.limits--mirror .limits-img { order: -1; }
