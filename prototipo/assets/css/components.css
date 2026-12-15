@@ -158,3 +158,11 @@
 .vola-seminiera .cella { fill: var(--leaf); }
 .vola-seminiera .cella:nth-child(3n) { fill: var(--accent); }
 .cart-piu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 0); padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem; white-space: nowrap; pointer-events: none; opacity: 0; }
+.conferma-carrello { position: fixed; z-index: 150; right: var(--margin); top: 84px; width: min(420px, calc(100vw - 2 * var(--margin))); padding: 20px; border-radius: var(--r); background: var(--field-1); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; box-shadow: 0 12px 40px rgba(14, 29, 16, .28); opacity: 0; transform: translateY(-12px); visibility: hidden; transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s; }
+.conferma-carrello.is-on { opacity: 1; transform: none; visibility: visible; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.conferma-testo { grid-column: 1 / -1; margin: 0; font-weight: 500; font-size: var(--step-body); }
+.conferma-carrello .btn { background: var(--leaf); color: var(--ink); justify-content: center; white-space: nowrap; padding: 0 16px; }
+.conferma-chiudi { font: inherit; font-weight: 500; font-size: 1rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; padding: 10px 14px; white-space: nowrap; }
+.conferma-chiudi:hover { background: rgba(255,255,255,.2); }
+@media (max-width: 560px) { .conferma-carrello { top: auto; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .conferma-carrello, .conferma-carrello.is-on { transition: none; transform: none; } }

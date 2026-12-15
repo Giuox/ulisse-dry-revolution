@@ -34,9 +34,30 @@ function saltaContatore(link, qta) {
   ).onfinish = () => piu.remove();
 }
 
+// Pannello di conferma: dice cosa è successo e porta al carrello con un clic.
+let timerConferma;
+function mostraConferma(qta) {
+  let box = document.getElementById('conferma-carrello');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'conferma-carrello';
+    box.className = 'conferma-carrello';
+    box.innerHTML = '<p class="conferma-testo"></p><a class="btn" href="carrello.html">Vai al carrello</a><button type="button" class="conferma-chiudi">Continua gli acquisti</button>';
+    box.querySelector('.conferma-chiudi').addEventListener('click', () => box.classList.remove('is-on'));
+    box.addEventListener('mouseenter', () => clearTimeout(timerConferma));
+    box.addEventListener('focusin', () => clearTimeout(timerConferma));
+    document.body.appendChild(box);
+  }
+  box.querySelector('.conferma-testo').textContent = qta === 1 ? 'Hai aggiunto 1 seminiera al carrello.' : `Hai aggiunto ${qta} seminiere al carrello.`;
+  requestAnimationFrame(() => box.classList.add('is-on'));
+  clearTimeout(timerConferma);
+  timerConferma = setTimeout(() => box.classList.remove('is-on'), 7000);
+}
+
 /** Fa volare una seminiera da `origine` (elemento cliccato) al carrello dell'header. */
 export function volaAlCarrello(origine, qta = 1) {
   annuncia(qta);
+  mostraConferma(qta);
   const link = document.querySelector('.cart-link');
   if (ridotto() || !origine || !link || !origine.animate) return;
 

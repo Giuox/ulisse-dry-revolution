@@ -22,7 +22,9 @@
 @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.09) translateX(-1.5%); } }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-photo { order: -1; position: relative; top: 0; height: 48svh; }
+  .hero-photo { order: -1; position: relative; top: 0; height: 30svh; }
+  .hero-copy { margin-top: 24px; }
+  .hero .lead, .hero-actions { margin-top: 20px; }
   .hero-card { margin-top: -24px; position: relative; }
 }
 
