@@ -63,16 +63,18 @@ Da validare anche la tabella di confronto con il prato inglese in `perche-ulisse
 Contenuti di esempio: i tre rivenditori ("Esempio — …"), indirizzo, telefono, email e P.IVA del
 vivaio ("da confermare"), i materiali scaricabili dell'area rivenditori, i testi legali.
 
-## Immagini e 3D provvisori
+## Immagini
 
-Le foto sono CC0 da rawpixel e mostrano erba e vivai generici, non il prodotto. Vanno sostituite con
-foto vere di Ulisse e dei giardini dei clienti, mantenendo nome e formato (WebP, 1024 px + versione
-`-640`):
+**Foto del cliente** (giardini con prato Ulisse, ricevute il 2026-12-15) in `assets/img/giardini/`,
+WebP 1024 px + versione `-640`: hero della home, prodotto, Perché Ulisse, Come si pianta, la galleria
+"Giardini con Ulisse" in Risultati e le tessere fotografiche delle altre pagine.
 
-- `PROVV-erba-rugiada.webp` — "Water drops grass" (hero home e prodotto)
-- `PROVV-fili-controluce.webp` — "Blades grass Yangling"
-- `PROVV-terra-secca.webp` — "dry cracked soil"
-- `PROVV-vivaio-seminiere.webp` — "Seedlings tray, farming, agriculture" (U.S. Department of Agriculture)
+**Ancora provvisorie**, CC0 da rawpixel (generiche, non mostrano il prodotto), da sostituire tenendo
+nome e formato:
+
+- `PROVV-vivaio-seminiere.webp` — "Seedlings tray, farming, agriculture" (U.S. Department of Agriculture): serve una foto vera delle seminiere da 84 alveoli
+- `PROVV-fili-controluce.webp` — "Blades grass Yangling": serve un primo piano della foglia di Ulisse
+- `PROVV-terra-secca.webp` — "dry cracked soil": può restare, è usata come contrasto (dove l'acqua manca)
 
 La seminiera è disegnata in SVG (`assets/js/seminiera.js`). Il prato 3D (`assets/3d/prato-ulisse.glb`,
 1,3 MB) e la texture del simulatore su foto sono generati in codice: un modello o una texture

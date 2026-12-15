@@ -47,7 +47,7 @@ export const pronto = (async () => {
     window.addEventListener('storage', aggiornaBadge);
   } finally {
     // Anche se qualcosa sopra fallisce, il motion deve partire: altrimenti i blocchi [data-reveal] restano invisibili.
-    document.querySelectorAll('.acc, .word-grid, .ba-pair, .reviews, .split-hero-text, .forms, .season-grid, .vassoi-wrap, .compare-table tbody, .legal').forEach((el) => el.setAttribute('data-reveal', ''));
+    document.querySelectorAll('.acc, .word-grid, .garden-grid, .ba-pair, .reviews, .split-hero-text, .forms, .season-grid, .vassoi-wrap, .compare-table tbody, .legal').forEach((el) => el.setAttribute('data-reveal', ''));
     avviaMotion();
   }
 })();

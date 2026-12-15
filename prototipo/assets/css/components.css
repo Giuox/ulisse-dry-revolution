@@ -148,3 +148,5 @@
 .btn.is-done { background: var(--ink); }
 @media (max-width: 560px) { .vassoi { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
 .noscript-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 20px; font-weight: 500; }
+.js [data-reveal].is-in > *:nth-child(5) { transition-delay: 280ms; }
+.js [data-reveal].is-in > *:nth-child(6) { transition-delay: 350ms; }
