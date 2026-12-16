@@ -47,8 +47,8 @@ document.querySelectorAll('[data-aggiungi-uno]').forEach((b) => {
 // dentro ogni fase l'immagine sale, ruota e cresce piano; nei passaggi si trasforma nella successiva;
 // alla fine la foto del giardino si apre da vicino.
 const crescita = document.querySelector('[data-crescita]');
-const animabile = () => document.documentElement.classList.contains('js') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (crescita && animabile()) {
+const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (crescita) {
   const fasi = [...crescita.querySelectorAll('[data-cfase]')].map((f) => ({
     f, img: f.querySelector('.cfase-img'), pic: f.querySelector('.cfase-img img'), testo: f.querySelector('.cfase-testo')
   }));
@@ -63,15 +63,17 @@ if (crescita && animabile()) {
   };
   const disegna = (p) => {
     const s = faseScena(p);
+    if (ridotto.matches) s.opacita = s.opacita.map((_, i) => (i === s.fase ? 1 : 0));
     fasi.forEach(({ f, img, pic, testo }, i) => {
       const o = s.opacita[i];
       const l = s.posizione - i - 0.5; // -0,5 all'ingresso, 0 al centro, +0,5 all'uscita (oltre nei passaggi)
       const vivo = o > 0.001;
       f.classList.toggle('is-on', vivo);
       f.toggleAttribute('inert', o < 0.5);
-      if (!vivo) return;
+      if (!vivo) { img.style.opacity = 0; testo.style.opacity = 0; testo.style.visibility = 'hidden'; return; }
       if (pic.loading === 'lazy') pic.loading = 'eager';
       img.style.opacity = o;
+      if (ridotto.matches) { img.style.transform = pic.style.transform = testo.style.transform = ''; testo.style.opacity = 1; testo.style.visibility = 'visible'; return; }
       if (i < fasi.length - 1) {
         // La pianta cresce e ruota piano mentre si scorre; uscendo si ingrandisce come se diventasse la successiva.
         const sc = 0.9 + (l + 0.5) * 0.12 + Math.max(0, l - 0.5) * (telefono.matches ? 0 : 0.5);
@@ -96,7 +98,7 @@ if (crescita && animabile()) {
     bersaglio = leggi();
     const dt = ultimo ? Math.min(80, ora - ultimo) : 16;
     ultimo = ora;
-    attuale = attuale === null ? bersaglio : insegui(attuale, bersaglio, dt, telefono.matches ? 40 : 70);
+    attuale = attuale === null ? bersaglio : insegui(attuale, bersaglio, dt, ridotto.matches ? 0 : telefono.matches ? 40 : 70);
     disegna(attuale);
     if (attuale !== bersaglio) rid = requestAnimationFrame(tick); else ultimo = 0;
   };

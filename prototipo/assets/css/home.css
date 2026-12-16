@@ -197,8 +197,9 @@
   .cfase-img { order: -1; }
 }
 
-/* Versione animata: lo stadio resta fermo per quattro schermate, le fasi si alternano. */
-@media (prefers-reduced-motion: no-preference) {
+/* Con script: lo stadio resta fermo per quattro schermate e le fasi si alternano (anche con movimento ridotto,
+   dove però cambiano di netto, senza rotazioni né zoom). Senza script: le fasi una sotto l'altra. */
+@media all {
   .js .crescita { height: 420svh; padding: 0; background: var(--surface); }
   .js .crescita-stage { position: sticky; top: 72px; height: calc(100svh - 72px); padding: clamp(16px, 4vh, 48px) var(--margin) 24px; box-sizing: border-box; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
   .js .crescita-fasi { position: relative; display: block; }
@@ -216,7 +217,7 @@
   .crescita-barra ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); font-weight: 500; font-size: 1rem; color: var(--muted); }
   .crescita-barra li.is-on { color: var(--accent); }
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+@media (max-width: 860px) {
   .js .cfase { grid-template-rows: auto 1fr; align-content: start; gap: 40px; }
   .js .cfase-img { height: auto; width: min(100%, 46svh); }
   .js .cfase--prato .cfase-img { width: 100%; }
