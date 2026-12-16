@@ -5,7 +5,7 @@ const lim = (x) => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 const morbido = (t) => t * t * (3 - 2 * t);
 
 export const FASI = 4;
-const MEZZA_DISSOLVENZA = 0.04;
+const MEZZA_DISSOLVENZA = 0.06;
 
 export function faseScena(progresso) {
   const p = lim(progresso);
@@ -23,5 +23,15 @@ export function faseScena(progresso) {
       opacita[k] = m;
     }
   }
-  return { fase, opacita, barra: p };
+  return { fase, opacita, barra: p, posizione: p * FASI };
+}
+
+/**
+ * Inseguimento morbido: avvicina `attuale` a `bersaglio` in modo esponenziale, così l'animazione
+ * non va a scatti con la rotella e si ferma dolcemente. `tau` in ms (0 = salto immediato).
+ */
+export function insegui(attuale, bersaglio, dtMs, tau) {
+  if (!tau) return bersaglio;
+  const n = attuale + (bersaglio - attuale) * (1 - Math.exp(-dtMs / tau));
+  return Math.abs(bersaglio - n) < 0.0004 ? bersaglio : n;
 }

@@ -2,7 +2,7 @@ import { carrello, pronto } from './layout.js';
 import { svgSeminiera } from './seminiera.js';
 import { CONFIG } from './config.js';
 import './calcolatore-ui.js';
-import { faseScena } from './scena.js';
+import { faseScena, insegui } from './scena.js';
 import { volaAlCarrello } from './carrello-fx.js';
 
 // Banda della hero: una fila di alveoli, metà piene
@@ -43,37 +43,68 @@ document.querySelectorAll('[data-aggiungi-uno]').forEach((b) => {
 });
 
 // ---------- Crescita: dal filo d'erba al prato, in quattro fasi ----------
+// L'animazione insegue lo scorrimento con un leggero ritardo (niente scatti) e niente resta mai fermo:
+// dentro ogni fase l'immagine sale, ruota e cresce piano; nei passaggi si trasforma nella successiva;
+// alla fine la foto del giardino si apre da vicino.
 const crescita = document.querySelector('[data-crescita]');
 const animabile = () => document.documentElement.classList.contains('js') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (crescita && animabile()) {
-  const fasi = [...crescita.querySelectorAll('[data-cfase]')];
+  const fasi = [...crescita.querySelectorAll('[data-cfase]')].map((f) => ({
+    f, img: f.querySelector('.cfase-img'), pic: f.querySelector('.cfase-img img'), testo: f.querySelector('.cfase-testo')
+  }));
   const barra = crescita.querySelector('[data-crescita-barra]');
   const etichette = [...crescita.querySelectorAll('.crescita-barra li')];
-  let rid = 0;
-  const disegna = () => {
-    rid = 0;
+  const telefono = window.matchMedia('(max-width: 860px), (pointer: coarse)');
+  let attuale = null, bersaglio = 0, ultimo = 0, rid = 0;
+  const leggi = () => {
     const r = crescita.getBoundingClientRect();
     const corsa = r.height - window.innerHeight;
-    const s = faseScena(corsa > 0 ? -r.top / corsa : 0);
-    fasi.forEach((f, i) => {
+    return corsa > 0 ? Math.min(1, Math.max(0, -r.top / corsa)) : 0;
+  };
+  const disegna = (p) => {
+    const s = faseScena(p);
+    fasi.forEach(({ f, img, pic, testo }, i) => {
       const o = s.opacita[i];
-      // Le immagini sfumano l'una nell'altra; il testo cambia a metà passaggio, così due titoli non si sovrappongono mai.
-      f.querySelector('.cfase-img').style.opacity = o;
-      const testo = f.querySelector('.cfase-testo'), ot = Math.max(0, (o - 0.5) * 2);
-      testo.style.opacity = ot;
-      testo.style.visibility = ot > 0 ? 'visible' : 'hidden';
-      f.style.setProperty('--o', o);
-      f.classList.toggle('is-on', o > 0.01);
+      const l = s.posizione - i - 0.5; // -0,5 all'ingresso, 0 al centro, +0,5 all'uscita (oltre nei passaggi)
+      const vivo = o > 0.001;
+      f.classList.toggle('is-on', vivo);
       f.toggleAttribute('inert', o < 0.5);
-      if (o > 0) { const im = f.querySelector('img'); if (im.loading === 'lazy') im.loading = 'eager'; }
+      if (!vivo) return;
+      if (pic.loading === 'lazy') pic.loading = 'eager';
+      img.style.opacity = o;
+      if (i < fasi.length - 1) {
+        // La pianta cresce e ruota piano mentre si scorre; uscendo si ingrandisce come se diventasse la successiva.
+        const sc = 0.9 + (l + 0.5) * 0.12 + Math.max(0, l - 0.5) * (telefono.matches ? 0 : 0.5);
+        img.style.transform = `translateY(${(-l * 4).toFixed(2)}%) scale(${sc.toFixed(4)})`;
+        pic.style.transform = `rotate(${(l * 5).toFixed(2)}deg)`;
+      } else {
+        // Il giardino: la foto si apre da vicino fino all'inquadratura intera.
+        const apri = Math.min(1, Math.max(0, (l + 0.6) / 0.9));
+        img.style.transform = `scale(${(0.9 + apri * 0.1).toFixed(4)})`;
+        pic.style.transform = `scale(${(1.6 - apri * 0.6).toFixed(4)})`;
+      }
+      const ot = Math.max(0, (o - 0.5) * 2);
+      testo.style.opacity = ot;
+      testo.style.visibility = ot > 0.3 ? 'visible' : 'hidden';
+      testo.style.transform = `translateY(${(l * -18).toFixed(1)}px)`;
     });
-    barra.style.transform = `scaleX(${s.barra})`;
+    barra.style.transform = `scaleX(${s.barra.toFixed(4)})`;
     etichette.forEach((e, i) => e.classList.toggle('is-on', i <= s.fase));
   };
-  const chiedi = () => { if (!rid) rid = requestAnimationFrame(disegna); };
-  window.addEventListener('scroll', chiedi, { passive: true });
-  window.addEventListener('resize', chiedi);
-  disegna();
+  const tick = (ora) => {
+    rid = 0;
+    bersaglio = leggi();
+    const dt = ultimo ? Math.min(80, ora - ultimo) : 16;
+    ultimo = ora;
+    attuale = attuale === null ? bersaglio : insegui(attuale, bersaglio, dt, telefono.matches ? 40 : 70);
+    disegna(attuale);
+    if (attuale !== bersaglio) rid = requestAnimationFrame(tick); else ultimo = 0;
+  };
+  const sveglia = () => { if (!rid) rid = requestAnimationFrame(tick); };
+  window.addEventListener('scroll', sveglia, { passive: true });
+  window.addEventListener('resize', sveglia);
+  window.addEventListener('touchmove', sveglia, { passive: true });
+  sveglia();
 }
 
 // ---------- Hero: Foto / 3D ----------

@@ -199,14 +199,17 @@
 
 /* Versione animata: lo stadio resta fermo per quattro schermate, le fasi si alternano. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .crescita { height: 420svh; padding: 0; }
+  .js .crescita { height: 420svh; padding: 0; background: var(--surface); }
   .js .crescita-stage { position: sticky; top: 72px; height: calc(100svh - 72px); padding: clamp(16px, 4vh, 48px) var(--margin) 24px; box-sizing: border-box; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
   .js .crescita-fasi { position: relative; display: block; }
   .js .cfase { position: absolute; inset: 0; visibility: hidden; }
   .js .cfase-img, .js .cfase-testo { opacity: 0; }
   .js .cfase.is-on { visibility: visible; }
-  .js .cfase-testo > * { transform: translateY(calc((1 - var(--o, 0)) * 24px)); }
-  .js .cfase-img { height: min(100%, 46vw); width: auto; justify-self: center; transform: scale(calc(.94 + var(--o, 0) * .06)); }
+  .js .cfase-img { height: min(100%, 46vw); width: auto; justify-self: center; will-change: transform, opacity; }
+  .js .cfase-img img { will-change: transform; }
+  .js .cfase-testo { will-change: transform, opacity; position: relative; z-index: 1; }
+  .js .cfase:not(.cfase--prato) .cfase-img { background: transparent; overflow: visible; border-radius: 0; }
+  .js .cfase--prato .cfase-img { aspect-ratio: 16 / 10; height: auto; width: min(100%, 60vw); }
   .js .crescita-barra { display: block; }
   .crescita-traccia { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
   .crescita-riempi { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
@@ -214,8 +217,9 @@
   .crescita-barra li.is-on { color: var(--accent); }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
-  .js .cfase { grid-template-rows: auto 1fr; align-content: start; gap: 20px; }
+  .js .cfase { grid-template-rows: auto 1fr; align-content: start; gap: 40px; }
   .js .cfase-img { height: auto; width: min(100%, 46svh); }
+  .js .cfase--prato .cfase-img { width: 100%; }
   .js .cfase-testo h3 { font-size: var(--step-lead); font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem); }
   .js .cfase-testo p { font-size: var(--step-body); margin-top: 12px; }
   .js .cfase-testo .btn { margin-top: 16px; width: 100%; }

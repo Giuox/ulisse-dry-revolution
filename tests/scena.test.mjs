@@ -40,3 +40,15 @@ test('valori fuori intervallo vengono limitati', () => {
   assert.deepEqual(faseScena(3), faseScena(1));
   assert.deepEqual(faseScena(NaN), faseScena(0));
 });
+test('posizione continua: 0 all\'inizio, 4 alla fine, 2 a metà', () => {
+  assert.equal(faseScena(0).posizione, 0);
+  assert.equal(faseScena(0.5).posizione, 2);
+  assert.equal(faseScena(1).posizione, 4);
+});
+test('inseguimento morbido: si avvicina al bersaglio senza superarlo', async () => {
+  const { insegui } = await import('../prototipo/assets/js/scena.js');
+  let v = 0;
+  for (let i = 0; i < 5; i++) { const n = insegui(v, 1, 16, 60); assert.ok(n > v && n < 1); v = n; }
+  assert.equal(insegui(0.99999, 1, 16, 60), 1);
+  assert.equal(insegui(0.3, 1, 16, 0), 1);
+});
