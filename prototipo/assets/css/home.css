@@ -181,36 +181,42 @@
 .hero-switch button:hover { background: var(--surface); }
 .hero-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
-/* ---------- Scena: dalla seminiera al giardino ---------- */
-/* Base (senza script o con movimento ridotto): foto ferma con il testo. */
-.scena { margin-top: var(--section); padding: 0 var(--margin); }
-.scena-stage { position: relative; }
-.scena-head { margin-bottom: 24px; }
-.scena-head h2 { font-size: var(--step-head); line-height: 1.02; max-width: 14ch; }
-.scena-conta, .scena-vassoio { display: none; }
-.scena-foto { margin: 0; position: relative; border-radius: var(--r); overflow: hidden; background: var(--ink); }
-.scena-foto img { display: block; width: 100%; height: min(80svh, 820px); object-fit: cover; }
-.scena-testo { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; background: rgba(14, 29, 16, .55); color: #fff; }
-.scena-frase { margin: 0; font-size: var(--step-lead); font-weight: 500; max-width: 24ch; }
-
-/* Versione animata: il blocco resta fermo per tre schermate mentre si scorre. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .scena { height: 280svh; padding: 0; }
-  .js .scena-stage { position: sticky; top: 72px; height: calc(100svh - 72px); overflow: hidden; display: grid; place-items: center; }
-  .js .scena-head { position: absolute; top: clamp(16px, 4vh, 48px); left: var(--margin); right: var(--margin); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin: 0; z-index: 2; transition: opacity .3s linear; }
-  .js .scena-conta { display: block; margin: 0; font-size: var(--step-lead); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
-  .js .scena-stage { padding: clamp(120px, 18vh, 170px) var(--margin) 24px; box-sizing: border-box; }
-  .js .scena-vassoio { display: block; width: min(86vw, 980px, calc((100svh - 72px - 220px) * 12 / 7)); padding: clamp(8px, 1.2vw, 16px); border-radius: var(--r); background: var(--surface); will-change: transform, opacity; }
-  .js .scena-vassoio .seminiera { display: block; width: 100%; }
-  .js .scena-vassoio .cella { fill: var(--surface-2); transition: fill .25s ease, transform .35s var(--ease); transform-box: fill-box; transform-origin: center; }
-  .js .scena-vassoio .cella.piena { fill: var(--leaf); }
-  .js .scena-vassoio .cella.piena:nth-child(3n) { fill: var(--accent); }
-  .js .scena-foto { position: absolute; inset: 0; border-radius: 0; opacity: 0; transform: scale(.4); will-change: transform, opacity; }
-  .js .scena-foto img { height: 100%; }
-  .js .scena-testo { opacity: 0; }
+/* ---------- Crescita: dal filo d'erba al prato ---------- */
+/* Base (senza script o con movimento ridotto): quattro fasi una sotto l'altra. */
+.crescita { margin-top: var(--section); padding: 0 var(--margin); }
+.crescita-fasi { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.cfase { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.cfase-testo h3 { font-size: var(--step-head); line-height: 1.02; letter-spacing: -0.03em; max-width: 12ch; margin: 0; }
+.cfase-testo p { font-size: var(--step-lead); max-width: 26ch; margin: 24px 0 0; }
+.cfase-testo .btn { margin-top: 32px; }
+.cfase-img { aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--surface); }
+.cfase-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.crescita-barra { display: none; }
+@media (max-width: 860px) {
+  .cfase { grid-template-columns: 1fr; }
+  .cfase-img { order: -1; }
 }
-@media (max-width: 700px) {
-  .js .scena-head { flex-direction: column; gap: 4px; }
-  .js .scena-vassoio.is-verticale { width: min(86vw, calc((100svh - 72px - 200px) * 7 / 12)); }
-  .scena-testo .btn { width: 100%; }
+
+/* Versione animata: lo stadio resta fermo per quattro schermate, le fasi si alternano. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .crescita { height: 420svh; padding: 0; }
+  .js .crescita-stage { position: sticky; top: 72px; height: calc(100svh - 72px); padding: clamp(16px, 4vh, 48px) var(--margin) 24px; box-sizing: border-box; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+  .js .crescita-fasi { position: relative; display: block; }
+  .js .cfase { position: absolute; inset: 0; visibility: hidden; }
+  .js .cfase-img, .js .cfase-testo { opacity: 0; }
+  .js .cfase.is-on { visibility: visible; }
+  .js .cfase-testo > * { transform: translateY(calc((1 - var(--o, 0)) * 24px)); }
+  .js .cfase-img { height: min(100%, 46vw); width: auto; justify-self: center; transform: scale(calc(.94 + var(--o, 0) * .06)); }
+  .js .crescita-barra { display: block; }
+  .crescita-traccia { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+  .crescita-riempi { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .crescita-barra ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); font-weight: 500; font-size: 1rem; color: var(--muted); }
+  .crescita-barra li.is-on { color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .js .cfase { grid-template-rows: auto 1fr; align-content: start; gap: 20px; }
+  .js .cfase-img { height: auto; width: min(100%, 46svh); }
+  .js .cfase-testo h3 { font-size: var(--step-lead); font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem); }
+  .js .cfase-testo p { font-size: var(--step-body); margin-top: 12px; }
+  .js .cfase-testo .btn { margin-top: 16px; width: 100%; }
 }

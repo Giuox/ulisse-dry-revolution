@@ -69,6 +69,15 @@ vivaio ("da confermare"), i materiali scaricabili dell'area rivenditori, i testi
 WebP 1024 px + versione `-640`: hero della home, prodotto, Perché Ulisse, Come si pianta, la galleria
 "Giardini con Ulisse" in Risultati e le tessere fotografiche delle altre pagine.
 
+**Generate con l'intelligenza artificiale** (Canva) in `assets/img/crescita/`: le tre fasi della
+crescita in home (piantina, radici, ciuffo) e l'immagine d'apertura con il tramonto tra gli ulivi.
+Sono illustrazioni d'atmosfera, dichiarate nei crediti del footer: non vanno mai usate come prova
+di un risultato. L'ultima fase della crescita usa una foto vera del cliente.
+
+**Contatti** in footer e in Contatti: indirizzo (Contrada Papazza, Scicli) e partita IVA verificati
+nel registro imprese; telefono, WhatsApp ed email presi dai canali pubblici del vivaio, da far
+confermare al cliente.
+
 **Ancora provvisorie**, CC0 da rawpixel (generiche, non mostrano il prodotto), da sostituire tenendo
 nome e formato:
 

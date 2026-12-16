@@ -2,7 +2,7 @@ import { carrello, pronto } from './layout.js';
 import { svgSeminiera } from './seminiera.js';
 import { CONFIG } from './config.js';
 import './calcolatore-ui.js';
-import { statoScena, CELLE } from './scena.js';
+import { faseScena } from './scena.js';
 import { volaAlCarrello } from './carrello-fx.js';
 
 // Banda della hero: una fila di alveoli, metà piene
@@ -42,48 +42,35 @@ document.querySelectorAll('[data-aggiungi-uno]').forEach((b) => {
   });
 });
 
-// ---------- Scena: la seminiera che diventa giardino ----------
-const scena = document.querySelector('[data-scena]');
+// ---------- Crescita: dal filo d'erba al prato, in quattro fasi ----------
+const crescita = document.querySelector('[data-crescita]');
 const animabile = () => document.documentElement.classList.contains('js') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (scena && animabile()) {
-  const vassoio = scena.querySelector('[data-scena-vassoio]');
-  const foto = scena.querySelector('[data-scena-foto]');
-  const testo = scena.querySelector('[data-scena-testo]');
-  const head = scena.querySelector('.scena-head');
-  const conta = scena.querySelector('[data-scena-n]');
-  // Su schermi stretti e alti la seminiera si gira in verticale (7 × 12) per riempire lo schermo.
-  const verticale = window.matchMedia('(max-width: 700px)').matches;
-  const col = verticale ? 7 : 12;
-  vassoio.classList.toggle('is-verticale', verticale);
-  vassoio.innerHTML = svgSeminiera({ colonne: col, righe: CELLE / col, piene: 0 });
-  const celle = [...vassoio.querySelectorAll('.cella')];
-  // Ordine di riempimento: a onde diagonali, come se il verde si allargasse da un angolo.
-  const ordine = celle.map((c, i) => ({ c, k: (i % col) + Math.floor(i / col) * 1.4 + ((i * 7) % 5) * 0.3 }))
-    .sort((a, b) => a.k - b.k).map((x) => x.c);
-  let mostrate = 0, rid = 0;
+if (crescita && animabile()) {
+  const fasi = [...crescita.querySelectorAll('[data-cfase]')];
+  const barra = crescita.querySelector('[data-crescita-barra]');
+  const etichette = [...crescita.querySelectorAll('.crescita-barra li')];
+  let rid = 0;
   const disegna = () => {
     rid = 0;
-    const r = scena.getBoundingClientRect();
+    const r = crescita.getBoundingClientRect();
     const corsa = r.height - window.innerHeight;
-    const s = statoScena(corsa > 0 ? -r.top / corsa : 0);
-    if (s.piene !== mostrate) {
-      ordine.forEach((c, i) => c.classList.toggle('piena', i < s.piene));
-      mostrate = s.piene;
-      conta.textContent = s.piene;
-    }
-    vassoio.style.transform = `scale(${s.scalaVassoio})`;
-    vassoio.style.opacity = s.opacitaVassoio ** 2;
-    foto.style.transform = `scale(${s.scalaFoto})`;
-    foto.style.opacity = s.opacitaFoto;
-    foto.style.borderRadius = `${(1 - s.opacitaFoto) * 14}px`;
-    head.style.opacity = 1 - s.opacitaFoto;
-    head.style.visibility = s.opacitaFoto > 0.95 ? 'hidden' : 'visible';
-    testo.style.opacity = s.opacitaTesto;
-    testo.style.visibility = s.opacitaTesto > 0.05 ? 'visible' : 'hidden';
-    if (s.opacitaFoto > 0) { const im = foto.querySelector('img'); if (im.loading === 'lazy') im.loading = 'eager'; }
+    const s = faseScena(corsa > 0 ? -r.top / corsa : 0);
+    fasi.forEach((f, i) => {
+      const o = s.opacita[i];
+      // Le immagini sfumano l'una nell'altra; il testo cambia a metà passaggio, così due titoli non si sovrappongono mai.
+      f.querySelector('.cfase-img').style.opacity = o;
+      const testo = f.querySelector('.cfase-testo'), ot = Math.max(0, (o - 0.5) * 2);
+      testo.style.opacity = ot;
+      testo.style.visibility = ot > 0 ? 'visible' : 'hidden';
+      f.style.setProperty('--o', o);
+      f.classList.toggle('is-on', o > 0.01);
+      f.toggleAttribute('inert', o < 0.5);
+      if (o > 0) { const im = f.querySelector('img'); if (im.loading === 'lazy') im.loading = 'eager'; }
+    });
+    barra.style.transform = `scaleX(${s.barra})`;
+    etichette.forEach((e, i) => e.classList.toggle('is-on', i <= s.fase));
   };
   const chiedi = () => { if (!rid) rid = requestAnimationFrame(disegna); };
-  conta.textContent = '0';
   window.addEventListener('scroll', chiedi, { passive: true });
   window.addEventListener('resize', chiedi);
   disegna();
