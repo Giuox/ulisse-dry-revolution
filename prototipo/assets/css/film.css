@@ -23,12 +23,11 @@ main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; letter-
 .f-hero-media, .f-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .f-hero-media { will-change: transform; transform-origin: 50% 40%; }
 /* velo neutro sotto il testo: l'unica sfumatura ammessa */
-.f-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 58%), linear-gradient(180deg, rgb(0 0 0 / .42), rgb(0 0 0 / 0) 22%); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
-.f-hero-copy { position: absolute; z-index: 1; left: var(--margin); right: var(--margin); bottom: clamp(28px, 6vh, 56px); will-change: transform, opacity; }
-.f-hero-riga { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; margin-top: 28px; }
-.f-hero h1 { font-size: clamp(3.6rem, 0.6rem + 11.2vw, 12.25rem); line-height: .86; margin: 0; }
-.f-lead { font-size: var(--step-lead); line-height: 1.4; margin: 0; max-width: 36ch; }
-.f-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.f-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 26%), linear-gradient(90deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 48%, rgb(0 0 0 / 0) 75%); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
+.f-hero-copy { position: absolute; z-index: 1; left: var(--margin); bottom: clamp(32px, 9vh, 96px); width: min(680px, calc(100% - 2 * var(--margin))); will-change: transform, opacity; }
+.f-hero h1 { font-size: var(--step-display); margin: 0; max-width: 12ch; }
+.f-lead { font-size: var(--step-lead); line-height: 1.4; margin: 24px 0 0; max-width: 34ch; }
+.f-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
 .f-hero .f-link { color: #fff; }
 
 /* ---------- 2 · Crescita ---------- */
@@ -39,6 +38,7 @@ main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; letter-
 .f-pianta canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 .f-poster { width: 100%; height: 100%; object-fit: contain; }
 .f-giardino { display: none; }
+.f-intro { display: none; }
 .f-capitoli { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; grid-row: 1; }
 .f-capitoli h3 { font-family: var(--serif); font-weight: 600; font-size: var(--step-head); line-height: 1; margin: 0 0 16px; }
 .f-capitoli p { font-size: var(--step-lead); line-height: 1.4; margin: 0 0 24px; max-width: 30ch; }
@@ -112,6 +112,11 @@ main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; letter-
 .js .f-barra { display: block; position: absolute; left: var(--margin); right: var(--margin); bottom: 24px; height: 4px; border-radius: 2px; background: rgb(14 29 16 / .12); overflow: hidden; z-index: 1; }
 .js .f-barra span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 
+.js .f-intro { display: flex; position: absolute; inset: 0; margin: 0; max-width: none; justify-content: space-between; align-items: center; padding: 0 var(--margin); pointer-events: none; z-index: 1; }
+.js .f-intro span { font-family: var(--serif); font-weight: 600; font-size: var(--step-display); line-height: .92; letter-spacing: -0.01em; max-width: 7ch; will-change: transform; }
+.js .f-intro span:first-child { white-space: nowrap; }
+.js .f-intro span + span { text-align: right; }
+
 /* Vivaio */
 .js .f-vivaio-copy { display: grid; align-content: center; height: 100%; box-sizing: border-box; padding-block: 32px; }
 .js [data-f-numero] { opacity: 0; will-change: transform, opacity; }
@@ -135,6 +140,8 @@ main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; letter-
 
 @media (max-width: 860px) {
   .js .f-crescita { height: 420svh; }
+  .js .f-intro { flex-direction: column; align-items: stretch; justify-content: space-between; padding: 28px var(--margin) 72px; }
+  .js .f-intro span { font-size: clamp(3.2rem, 15vw, 5rem); max-width: none; }
   .js .f-pianta { width: min(92vw, 50vh); top: 34%; }
   .js .f-capitoli { top: auto; bottom: 56px; translate: none; width: auto; right: var(--margin); height: 40%; }
   .js .f-capitoli li { top: auto; bottom: 0; translate: none; }
