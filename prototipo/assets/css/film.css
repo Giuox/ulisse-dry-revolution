@@ -1,0 +1,155 @@
+/* Home in stile film: sei scene guidate dallo scorrimento.
+   Senza script: le scene sono sezioni normali, una sotto l'altra. Con script: lo stadio resta fermo
+   mentre la sezione scorre (anche con movimento ridotto: lì manca solo lo scorrimento morbido). */
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+:root { --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; --testata: 72px; --notte: #0b140c; }
+
+[data-film] h1, [data-film] h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 0.98; }
+.f-stage { position: relative; overflow: hidden; }
+.f-link { color: inherit; font-weight: 500; text-underline-offset: 6px; }
+
+/* ---------- 1 · Apertura ---------- */
+.f-hero { position: relative; height: calc(100svh - var(--testata)); min-height: 560px; overflow: hidden; background: var(--notte); color: #fff; }
+.f-hero-media, .f-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.f-hero-media { will-change: transform; transform-origin: 50% 40%; }
+/* velo neutro sotto il testo: l'unica sfumatura ammessa */
+.f-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 48%, rgb(0 0 0 / 0) 75%); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
+.f-hero-copy { position: absolute; z-index: 1; left: var(--margin); bottom: clamp(32px, 9vh, 96px); width: min(680px, calc(100% - 2 * var(--margin))); will-change: transform, opacity; }
+.f-hero h1 { font-size: clamp(3.4rem, 1.4rem + 6.4vw, 8.5rem); margin: 0; max-width: 12ch; }
+.f-lead { font-size: var(--step-lead); line-height: 1.4; margin: 24px 0 0; max-width: 34ch; }
+.f-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+.f-hero .f-link { color: #fff; }
+
+/* ---------- 2 · Crescita ---------- */
+.f-crescita, .f-crescita .f-stage { background: var(--surface); }
+.f-crescita .f-stage { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--margin); padding: 48px var(--margin); }
+.f-pianta { position: relative; aspect-ratio: 1; width: min(100%, 72vh); justify-self: center; }
+.f-pianta { mix-blend-mode: multiply; }
+.f-pianta canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.f-poster { width: 100%; height: 100%; object-fit: contain; }
+.f-giardino { display: none; }
+.f-capitoli { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; grid-row: 1; }
+.f-capitoli h3 { font-family: var(--serif); font-weight: 600; font-size: var(--step-head); line-height: 1; margin: 0 0 16px; }
+.f-capitoli p { font-size: var(--step-lead); line-height: 1.4; margin: 0 0 24px; max-width: 30ch; }
+.f-barra { display: none; }
+
+/* ---------- 3 · Vivaio ---------- */
+.f-vivaio { background: var(--notte); color: #fff; }
+.f-vivaio .f-stage { min-height: 100svh; }
+.f-vivaio-media, .f-vivaio-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.f-vivaio-media { will-change: transform; }
+.f-vivaio .f-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .2) 60%, rgb(0 0 0 / .05)); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
+.f-vivaio-copy { position: relative; z-index: 1; padding: clamp(48px, 10vh, 120px) var(--margin); width: min(620px, 100%); }
+.f-vivaio h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem); margin: 0 0 40px; }
+.f-numeri { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+.f-numeri dt { font-family: var(--serif); font-weight: 600; font-size: clamp(3.2rem, 2rem + 3.6vw, 5.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.f-numeri dd { margin: 8px 0 0; font-size: var(--step-body); line-height: 1.4; max-width: 22ch; }
+
+/* ---------- 4 · Giardini ---------- */
+.f-giardini { background: var(--bg); }
+.f-giardini .f-stage { padding: clamp(48px, 8vh, 96px) 0; }
+.f-giardini-testa { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--margin); margin-bottom: 40px; }
+.f-giardini h2 { font-size: var(--step-hero); margin: 0; }
+.f-giostra { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 520px); gap: var(--gap); overflow-x: auto; padding: 0 var(--margin); scroll-snap-type: x mandatory; }
+.f-giostra figure { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--surface); scroll-snap-align: start; }
+.f-giostra img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 5 · Frase ---------- */
+.f-frase { background: var(--notte); color: #fff; }
+.f-frase .f-stage { min-height: 100svh; display: grid; align-content: center; justify-items: center; text-align: center; padding: 64px var(--margin); gap: 32px; }
+.f-frase h2 { font-size: var(--step-display); margin: 0; max-width: 12ch; }
+.f-frase p { font-size: clamp(1.375rem, 1rem + 1.2vw, 2.25rem); line-height: 1.3; max-width: 30ch; margin: 0; }
+.f-parola { transition: opacity 120ms linear; }
+
+/* ---------- 6 · La foto si apre ---------- */
+.f-apre { background: var(--bg); }
+.f-apre .f-stage { display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; gap: 32px; padding: 64px var(--margin); min-height: 100svh; }
+.f-apre-lato h3 { font-family: var(--serif); font-weight: 600; font-size: var(--step-head); line-height: 1; margin: 0 0 16px; }
+.f-apre-lato p { font-size: var(--step-lead); line-height: 1.4; margin: 0; }
+.f-apre-foto { aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; }
+.f-apre-foto img { width: 100%; height: 100%; object-fit: cover; }
+.f-apre-finale { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.f-apre-finale h2 { font-size: var(--step-hero); margin: 0; }
+
+@media (max-width: 860px) {
+  .f-hero-copy { bottom: 28px; }
+  .f-crescita .f-stage { grid-template-columns: 1fr; }
+  .f-numeri { gap: 20px 16px; }
+  .f-apre .f-stage { grid-template-columns: 1fr; }
+  .f-apre-foto { aspect-ratio: 4 / 3; }
+}
+
+/* ===================== Con script: le scene ===================== */
+.js .f-crescita { height: 520svh; }
+.js .f-vivaio { height: 300svh; }
+.js .f-giardini { height: 320svh; }
+.js .f-frase { height: 260svh; }
+.js .f-apre { height: 300svh; }
+.js [data-film]:not(.f-hero) > .f-stage { position: sticky; top: var(--testata); height: calc(100svh - var(--testata)); min-height: 0; box-sizing: border-box; }
+
+/* Crescita: la pianta al centro, i capitoli si alternano a sinistra, il giardino entra a tutto schermo */
+.js .f-crescita .f-stage { display: block; padding: 0; }
+.js .f-pianta { position: absolute; left: 50%; top: 50%; width: min(78vh, 62vw); translate: -50% -50%; will-change: transform, opacity; }
+.js .f-pianta canvas { display: block; }
+.js .f-poster { display: none; }
+.js .f-giardino { display: block; position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
+.js .f-giardino img { width: 100%; height: 100%; object-fit: cover; }
+.js .f-giardino::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .6), rgb(0 0 0 / .1) 60%); } /* velo sulla foto, taste-skill-ignore */
+.js .f-capitoli { display: block; position: absolute; left: var(--margin); top: 50%; translate: 0 -50%; width: min(440px, 38vw); z-index: 1; }
+.js .f-capitoli li { position: absolute; inset: auto 0 auto 0; top: 50%; translate: 0 -50%; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.js .f-capitolo-finale { color: #fff; }
+.js .f-barra { display: block; position: absolute; left: var(--margin); right: var(--margin); bottom: 24px; height: 4px; border-radius: 2px; background: rgb(14 29 16 / .12); overflow: hidden; z-index: 1; }
+.js .f-barra span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+/* Vivaio */
+.js .f-vivaio-copy { display: grid; align-content: center; height: 100%; box-sizing: border-box; padding-block: 32px; }
+.js [data-f-numero] { opacity: 0; will-change: transform, opacity; }
+
+/* Giardini: la fila scorre di lato, ogni foto si inclina in prospettiva */
+.js .f-giardini .f-stage { display: grid; align-content: center; padding: 0; }
+.js .f-giostra { z-index: 1; overflow: visible; scroll-snap-type: none; perspective: 1400px; display: flex; gap: 0; padding: 0; height: min(56vh, 520px); position: relative; }
+.js .f-giostra figure { position: absolute; left: 50%; top: 0; height: 100%; width: auto; aspect-ratio: 4 / 3; translate: -50% 0; will-change: transform, opacity; }
+
+/* Frase */
+.js .f-parola { opacity: .16; }
+
+/* Foto che si apre */
+.js .f-apre .f-stage { padding: 0 var(--margin); grid-template-rows: 1fr; }
+.js .f-apre-lato { will-change: transform, opacity; grid-row: 1; }
+.js .f-apre-lato--sx { grid-column: 1; }
+.js .f-apre-lato--dx { grid-column: 3; }
+.js .f-apre-foto { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; will-change: clip-path; clip-path: inset(18% 33% round 14px); }
+.js .f-apre-foto::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / var(--velo, 0)); }
+.js .f-apre-finale { position: absolute; left: var(--margin); right: var(--margin); bottom: clamp(32px, 8vh, 80px); color: #fff; opacity: 0; visibility: hidden; z-index: 1; }
+
+@media (max-width: 860px) {
+  .js .f-crescita { height: 480svh; }
+  .js .f-pianta { width: min(92vw, 50vh); top: 34%; }
+  .js .f-capitoli { top: auto; bottom: 56px; translate: none; width: auto; right: var(--margin); height: 40%; }
+  .js .f-capitoli li { top: auto; bottom: 0; translate: none; }
+  .js .f-capitoli h3 { font-size: clamp(2rem, 1.4rem + 3vw, 2.6rem); margin-bottom: 10px; }
+  .js .f-capitoli p { font-size: 1.0625rem; margin-bottom: 16px; }
+  .js .f-capitolo-finale .btn { width: 100%; justify-content: center; }
+  .js .f-giostra { height: 46vh; }
+  .js .f-giostra { height: 58vh; }
+  .js .f-giostra figure { height: auto; width: 76vw; aspect-ratio: 4 / 5; top: 50%; translate: -50% -50%; }
+  .js .f-apre .f-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 24px var(--margin); }
+  .js .f-apre-lato--sx { grid-column: 1; grid-row: 1; }
+  .js .f-apre-lato--dx { grid-column: 1; grid-row: 3; }
+  .js .f-apre-lato h3 { font-size: 1.9rem; }
+  .js .f-apre-lato p { font-size: 1.0625rem; }
+  .js .f-apre-foto { clip-path: inset(30% 12% round 14px); }
+  .js .f-apre-finale .btn { width: 100%; justify-content: center; }
+}
+
+/* Entrata dell'apertura: la foto si assesta, poi titolo, testo e pulsanti salgono uno dopo l'altro.
+   Usa scale/translate (proprietà separate) per non litigare con il transform dello scorrimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .f-hero-media img { animation: f-assesta 2.2s cubic-bezier(.2, .7, .2, 1) both; }
+  .f-hero-copy > * { animation: f-sale 1s cubic-bezier(.2, .7, .2, 1) both; }
+  .f-hero-copy > :nth-child(1) { animation-delay: .25s; }
+  .f-hero-copy > :nth-child(2) { animation-delay: .4s; }
+  .f-hero-copy > :nth-child(3) { animation-delay: .55s; }
+}
+@keyframes f-assesta { from { scale: 1.14; } to { scale: 1; } }
+@keyframes f-sale { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }

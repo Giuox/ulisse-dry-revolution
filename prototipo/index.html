@@ -7,91 +7,120 @@
 <meta name="description" content="Ulisse Dry Revolution è una graminacea vera che resta verde con poca acqua, su terreni calcarei e salini. Seminiere da 84 piantine pronte da trapiantare.">
 <link rel="icon" href="assets/img/logo.svg">
 <link rel="preload" href="assets/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/crescita/tramonto-ulivi.webp" imagesrcset="assets/img/crescita/tramonto-ulivi-640.webp 640w, assets/img/crescita/tramonto-ulivi.webp 1024w, assets/img/crescita/tramonto-ulivi-1600.webp 1600w" imagesizes="(max-width: 860px) 100vw, 50vw">
+<link rel="preload" as="image" href="assets/img/film/alto.webp" imagesrcset="assets/img/film/alto-800.webp 800w, assets/img/film/alto-1200.webp 1200w, assets/img/film/alto.webp 1600w" imagesizes="100vw">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/film.css">
 </head>
 <body>
 <header class="site-header" data-partial="header"><noscript><nav class="noscript-nav container" aria-label="Menu"><a href="index.html"><strong>Ulisse Dry Revolution</strong></a> <a href="prato.html">Acquista</a> <a href="perche-ulisse.html">Perché Ulisse</a> <a href="come-si-pianta.html">Come si pianta</a> <a href="rivenditori.html">Rivenditori</a> <a href="contatti.html">Contatti</a> <a href="carrello.html">Carrello</a></nav></noscript></header>
 
 <main id="contenuto">
 
-  <!-- HERO: tessera con la banda di alveoli accanto alla foto -->
-  <section class="hero" data-section="hero">
-    <div class="hero-card">
-      <div class="hero-band" data-seminiera-band aria-hidden="true"></div>
-      <div class="hero-copy" data-reveal>
-        <h1>Il prato che beve poco.</h1>
-        <p class="lead">Ulisse Dry Revolution è una graminacea vera che resta verde con poca acqua, anche su terreni calcarei e salini. Arriva a casa in seminiere da 84 piantine pronte da trapiantare.</p>
-        <div class="hero-actions">
-          <a class="btn btn--lg" href="prato.html">Acquista · 22,00 €</a>
-          <a class="hero-link" href="#calcolatore-home">Quante te ne servono?</a>
-        </div>
-      </div>
-      <ul class="hero-facts">
-        <li>Pieno sole</li><li>Poca acqua</li><li>Resiste al calpestio</li>
-      </ul>
+  <!-- FILM 1 · APERTURA: il prato dall'alto a tutto schermo -->
+  <section class="f-hero" data-film="hero" data-section="hero">
+    <div class="f-hero-media" data-f-media>
+      <img src="assets/img/film/alto.webp" srcset="assets/img/film/alto-800.webp 800w, assets/img/film/alto-1200.webp 1200w, assets/img/film/alto.webp 1600w" sizes="100vw" alt="Prato verde attorno a una piscina con due lettini, visto dall'alto alla luce del tramonto" width="1600" height="900" fetchpriority="high">
     </div>
-    <div class="hero-photo" data-crossfade data-hero-media>
-      <img class="is-on" src="assets/img/crescita/tramonto-ulivi.webp" srcset="assets/img/crescita/tramonto-ulivi-640.webp 640w, assets/img/crescita/tramonto-ulivi.webp 1024w, assets/img/crescita/tramonto-ulivi-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Fili d'erba controluce al tramonto, tra ulivi e muretti a secco" width="1600" height="1200" fetchpriority="high">
-      <img data-src="assets/img/giardini/piscina-muretto.webp" data-srcset="assets/img/giardini/piscina-muretto-640.webp 640w, assets/img/giardini/piscina-muretto.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Giardino con piscina e prato Ulisse, tra muretti a secco e ulivi" width="1024" height="576" loading="lazy" fetchpriority="low">
-      <img data-src="assets/img/giardini/piscina-ulivi.webp" data-srcset="assets/img/giardini/piscina-ulivi-640.webp 640w, assets/img/giardini/piscina-ulivi.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Prato Ulisse attorno a una piscina, con ulivi e muretti a secco" width="1024" height="576" loading="lazy" fetchpriority="low">
-      <img data-src="assets/img/giardini/taglio-piscina.webp" data-srcset="assets/img/giardini/taglio-piscina-640.webp 640w, assets/img/giardini/taglio-piscina.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Taglio del prato Ulisse a bordo piscina" width="1024" height="768" loading="lazy" fetchpriority="low">
-      <div class="hero-3d" data-hero-3d hidden></div>
-      <div class="hero-switch" role="group" aria-label="Cosa vedere">
-        <button type="button" aria-pressed="true" data-vista="foto">Foto</button>
-        <button type="button" aria-pressed="false" data-vista="3d">Gira in 3D</button>
+    <div class="f-hero-copy" data-f-copy>
+      <h1>Il prato che beve poco</h1>
+      <p class="f-lead">Ulisse Dry Revolution è una graminacea vera che resta verde con poca acqua, anche su terreni calcarei e salini. Arriva a casa in seminiere da 84 piantine.</p>
+      <div class="f-azioni">
+        <a class="btn btn--lg" href="prato.html">Acquista · 22,00 €</a>
+        <a class="f-link" href="#calcolatore-home">Quante te ne servono?</a>
       </div>
     </div>
   </section>
 
-
-  <!-- SCENA: dal filo d'erba al prato, in quattro fasi (scroll). Senza script o con movimento ridotto: le fasi una sotto l'altra. -->
-  <section class="crescita" data-crescita data-section="crescita" aria-labelledby="crescita-h">
-    <h2 id="crescita-h" class="visually-hidden">Come cresce il prato Ulisse</h2>
-    <div class="crescita-stage">
-      <ol class="crescita-fasi">
-        <li class="cfase" data-cfase>
-          <div class="cfase-testo"><h3>Una piantina con le sue radici</h3><p>Ogni alveolo della seminiera contiene una piantina di Ulisse già radicata, pronta da trapiantare.</p></div>
-          <div class="cfase-img"><img src="assets/img/crescita/fase1.webp" srcset="assets/img/crescita/fase1-640.webp 640w, assets/img/crescita/fase1.webp 1024w" sizes="(max-width: 860px) 90vw, 46vw" alt="Piantina di graminacea con il suo pane di terra e le radici" width="1024" height="1024" loading="lazy" fetchpriority="low"></div>
-        </li>
-        <li class="cfase" data-cfase>
-          <div class="cfase-testo"><h3>Le radici fanno presa</h3><p>Trapiantata a 20 per metro quadro, mette radici fitte e profonde: per questo poi chiede poca acqua.</p></div>
-          <div class="cfase-img"><img src="assets/img/crescita/fase2.webp" srcset="assets/img/crescita/fase2-640.webp 640w, assets/img/crescita/fase2.webp 1024w" sizes="(max-width: 860px) 90vw, 46vw" alt="Ciuffo di erba con radici fitte che tengono la terra" width="1024" height="1024" loading="lazy" fetchpriority="low"></div>
-        </li>
-        <li class="cfase" data-cfase>
-          <div class="cfase-testo"><h3>I ciuffi si allargano</h3><p>Cresce piano e si allarga di lato, fino a toccare le piantine vicine.</p></div>
-          <div class="cfase-img"><img src="assets/img/crescita/fase3.webp" srcset="assets/img/crescita/fase3-640.webp 640w, assets/img/crescita/fase3.webp 1024w" sizes="(max-width: 860px) 90vw, 46vw" alt="Zolla quadrata con i ciuffi di erba che si uniscono" width="1024" height="1024" loading="lazy" fetchpriority="low"></div>
-        </li>
-        <li class="cfase cfase--prato" data-cfase>
-          <div class="cfase-testo"><h3>Il prato si chiude</h3><p>Una seminiera alla volta, il giardino diventa verde. Questo è il giardino vero di un cliente.</p><a class="btn btn--lg" href="prato.html">Acquista · 22,00 €</a></div>
-          <div class="cfase-img"><img src="assets/img/giardini/piscina-ulivi.webp" srcset="assets/img/giardini/piscina-ulivi.webp 1024w, assets/img/giardini/piscina-ulivi-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 46vw" alt="Prato Ulisse attorno a una piscina, tra ulivi e muretti a secco" width="1600" height="900" loading="lazy" fetchpriority="low"></div>
-        </li>
+  <!-- FILM 2 · CRESCITA: 168 fotogrammi guidati dallo scorrimento, poi lo zoom nel giardino vero -->
+  <section class="f-crescita" data-film="crescita" data-section="crescita" aria-labelledby="crescita-h">
+    <div class="f-stage">
+      <h2 id="crescita-h" class="visually-hidden">Come cresce il prato Ulisse</h2>
+      <div class="f-pianta" data-f-pianta>
+        <canvas width="864" height="864" aria-hidden="true"></canvas>
+        <noscript><img class="f-poster" src="assets/img/crescita/fase2.webp" alt="Piantina di Ulisse con le radici nel suo pane di terra" width="1024" height="1024" loading="lazy"></noscript>
+      </div>
+      <div class="f-giardino" data-f-giardino>
+        <img data-src="assets/img/giardini/piscina-ulivi-1600.webp" loading="lazy" decoding="async" alt="Giardino di un cliente: prato Ulisse attorno alla piscina, tra ulivi e muretti a secco" width="1600" height="900">
+      </div>
+      <ol class="f-capitoli">
+        <li data-f-capitolo><h3>Una piantina con le sue radici</h3><p>Ogni alveolo della seminiera contiene una piantina di Ulisse già radicata, pronta da trapiantare.</p></li>
+        <li data-f-capitolo><h3>Le radici fanno presa</h3><p>Trapiantata a 20 per metro quadro, mette radici fitte e profonde: per questo poi chiede poca acqua.</p></li>
+        <li data-f-capitolo><h3>I ciuffi si allargano</h3><p>Cresce piano e si allarga di lato, fino a toccare le piantine vicine.</p></li>
+        <li data-f-capitolo class="f-capitolo-finale"><h3>Il prato si chiude</h3><p>Una seminiera alla volta, il giardino diventa verde. Questo è il giardino vero di un cliente.</p><a class="btn btn--lg" href="prato.html">Acquista · 22,00 €</a></li>
       </ol>
-      <div class="crescita-barra" aria-hidden="true">
-        <div class="crescita-traccia"><span class="crescita-riempi" data-crescita-barra></span></div>
-        <ul><li>La piantina</li><li>Le radici</li><li>Il ciuffo</li><li>Il prato</li></ul>
+      <div class="f-barra" aria-hidden="true"><span data-f-barra></span></div>
+    </div>
+  </section>
+
+  <!-- FILM 3 · VIVAIO: la telecamera si allontana dalle seminiere, salgono i numeri -->
+  <section class="f-vivaio" data-film="vivaio" data-section="prove" aria-labelledby="vivaio-h">
+    <div class="f-stage">
+      <div class="f-vivaio-media" data-f-zoom>
+        <img data-src="assets/img/film/seminiere.webp" data-srcset="assets/img/film/seminiere-800.webp 800w, assets/img/film/seminiere.webp 1600w" loading="lazy" decoding="async" sizes="100vw" alt="Seminiere di Ulisse in vivaio, file di alveoli verdi sotto la serra" width="1600" height="1200">
+      </div>
+      <div class="f-vivaio-copy">
+        <h2 id="vivaio-h">Dal vivaio, una seminiera alla volta</h2>
+        <dl class="f-numeri">
+          <div data-f-numero><dt><span data-conta="84">84</span></dt><dd>piantine radicate in ogni seminiera</dd></div>
+          <div data-f-numero><dt><span data-conta="20">20</span></dt><dd>piantine per metro quadro, per un prato nuovo</dd></div>
+          <!-- DATO DA CONFERMARE: copertura per seminiera (4,2 m² dal sesto; il produttore indica 5–8 m²) -->
+          <div data-f-numero><dt><span data-conta="4">4</span> m²</dt><dd>circa, coperti da una seminiera in un prato nuovo</dd></div>
+          <div data-f-numero><dt><span data-conta="22">22</span> €</dt><dd>a seminiera, con lo sconto sulle quantità</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- STATS: tessere a gradini -->
-  <section class="stats container" data-section="prove" aria-labelledby="stats-h">
-    <div class="tile tile--tall" data-reveal>
-      <p class="stat-figure"><span data-count-to="84">84</span></p>
-      <p class="tile-cap">piantine radicate in ogni seminiera, pronte da trapiantare appena arrivano.</p>
+  <!-- FILM 4 · GIARDINI: le foto dei clienti scorrono inclinate in prospettiva -->
+  <section class="f-giardini" data-film="giardini" data-section="giardini" aria-labelledby="giardini-h">
+    <div class="f-stage">
+      <div class="f-giardini-testa">
+        <h2 id="giardini-h">Giardini con Ulisse</h2>
+        <a class="f-link" href="risultati.html">Guarda tutti i giardini</a>
+      </div>
+      <div class="f-giostra" data-f-giostra>
+        <figure><img data-src="assets/img/giardini/piscina-muretto.webp" loading="lazy" decoding="async" alt="Piscina tra muretti a secco e prato Ulisse" width="1024" height="576"></figure>
+        <figure><img data-src="assets/img/giardini/giardino-ulivo.webp" loading="lazy" decoding="async" alt="Prato Ulisse sotto un ulivo secolare" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/piscina-villette.webp" loading="lazy" decoding="async" alt="Prato Ulisse attorno alla piscina, davanti alle villette" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/giardino-vialetto.webp" loading="lazy" decoding="async" alt="Vialetto in pietra tra due strisce di prato Ulisse" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/piscina-terrazza.webp" loading="lazy" decoding="async" alt="Terrazza con piscina e prato Ulisse" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/giardino-albero.webp" loading="lazy" decoding="async" alt="Prato Ulisse fitto attorno a un albero" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/piscina-portico.webp" loading="lazy" decoding="async" alt="Portico affacciato sulla piscina e sul prato Ulisse" width="1024" height="768"></figure>
+        <figure><img data-src="assets/img/giardini/giardino-giovane.webp" loading="lazy" decoding="async" alt="Prato Ulisse giovane in un giardino" width="1024" height="768"></figure>
+      </div>
     </div>
-    <h2 id="stats-h" class="stats-h">Una seminiera, un pezzo di prato</h2>
-    <div class="tile tile--ink" data-reveal>
-      <p class="stat-figure"><span data-count-to="20">20</span></p>
-      <p class="tile-cap">piantine per metro quadro per un prato nuovo.</p>
+  </section>
+
+  <!-- FILM 5 · FRASE: le parole si accendono una alla volta su fondo scuro -->
+  <section class="f-frase" data-film="frase" data-section="frase" aria-labelledby="frase-h">
+    <div class="f-stage">
+      <h2 id="frase-h" data-f-parole>Poca acqua, tanto prato</h2>
+      <p data-f-parole>Resta verde sotto il sole pieno, su terreni calcarei e salini, e regge il calpestio di tutta la famiglia.</p>
     </div>
-    <div class="tile tile--soil" data-reveal>
-      <!-- DATO DA CONFERMARE: copertura per seminiera (4,2 m² dal sesto; il produttore indica 5–8 m²) -->
-      <p class="stat-figure">4 m²</p>
-      <p class="tile-cap">circa, coperti da una seminiera in un prato nuovo.</p>
+  </section>
+
+  <!-- FILM 6 · LA FOTO SI APRE: dal riquadro a tutto schermo, poi l'invito a calcolare -->
+  <section class="f-apre" data-film="apre" data-section="apre" aria-labelledby="apre-h">
+    <div class="f-stage">
+      <div class="f-apre-lato f-apre-lato--sx" data-f-lato>
+        <h3>Per il tuo giardino</h3>
+        <p>Scegli quante seminiere ti servono: più ne prendi, meno costa ognuna.</p>
+      </div>
+      <div class="f-apre-foto" data-f-apre>
+        <img data-src="assets/img/film/prato.webp" data-srcset="assets/img/film/prato-800.webp 800w, assets/img/film/prato.webp 1600w" loading="lazy" decoding="async" sizes="100vw" alt="Prato Ulisse fitto e verde in un giardino" width="1600" height="900">
+      </div>
+      <div class="f-apre-lato f-apre-lato--dx" data-f-lato>
+        <h3>Per rivenditori</h3>
+        <p>Vivai e garden center: listino a scaglioni e materiale per il punto vendita.</p>
+      </div>
+      <div class="f-apre-finale" data-f-finale>
+        <h2 id="apre-h">Il prossimo è il tuo giardino</h2>
+        <a class="btn btn--lg" href="#calcolatore-home">Calcola quante te ne servono</a>
+      </div>
     </div>
   </section>
 
@@ -243,6 +272,7 @@
 </main>
 
 <footer class="site-footer" data-partial="footer"></footer>
+<script type="module" src="assets/js/film.js"></script>
 <script type="module" src="assets/js/home.js"></script>
 </body>
 </html>
