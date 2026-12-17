@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulisse Dry Revolution · Proposta A · Laboratorio</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --fondo: #0b110c; --fondo-2: #141d15; --fondo-3: #1d2a1e; --inchiostro: #eef1e8; --tenue: #a9b5a3; --foglia: #9bdc6e; --m: clamp(20px, 3.2vw, 48px); }
+* { box-sizing: border-box; }
+html { background: var(--fondo); color: var(--inchiostro); font: 400 18px/1.5 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 0.95; margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 0; background: var(--foglia); color: #0b110c; font: 500 17px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); background: #b4ea8f; }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--vuoto { background: transparent; color: var(--inchiostro); box-shadow: inset 0 0 0 1.5px rgb(238 241 232 / .35); } /* taste-skill-ignore: contorno del bottone secondario */
+.btn--vuoto:hover { background: rgb(238 241 232 / .08); }
+:focus-visible { outline: 2px solid var(--foglia); outline-offset: 3px; }
+
+/* testata */
+.testa { position: fixed; inset: 0 0 auto; z-index: 10; transition: background .3s; display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 var(--m); }
+.testa.piena { background: var(--fondo); }
+.marchio { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; }
+.marchio span { color: var(--tenue); font-weight: 500; }
+.voci { display: flex; gap: 32px; align-items: center; font-size: 16px; }
+.voci a { text-decoration: none; opacity: .8; transition: opacity .2s; }
+.voci a:hover { opacity: 1; }
+.carrello { display: inline-flex; gap: 10px; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--fondo-3); text-decoration: none; opacity: 1 !important; }
+.carrello b { min-width: 22px; height: 22px; border-radius: 99px; background: var(--foglia); color: #0b110c; display: grid; place-items: center; font-size: 13px; }
+
+/* 1 · apertura con la seminiera */
+.apre { height: 380svh; position: relative; }
+.stadio { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stadio canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.copia { position: absolute; left: var(--m); bottom: clamp(40px, 9vh, 96px); width: min(620px, 46vw); z-index: 2; }
+.copia h1 { font-size: clamp(3.4rem, 7.4vw, 8.5rem); }
+.copia p { color: var(--tenue); font-size: clamp(1.05rem, 1.3vw, 1.3rem); max-width: 34ch; margin: 28px 0 36px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 14px; }
+.capitolo { position: absolute; right: var(--m); top: 50%; width: min(420px, 34vw); transform: translateY(-50%); opacity: 0; z-index: 2; }
+.capitolo h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.capitolo p { color: var(--tenue); margin: 18px 0 0; max-width: 32ch; }
+.misura { display: flex; gap: 36px; margin-top: 32px; }
+.misura b { display: block; font-size: clamp(2.6rem, 4vw, 4rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--foglia); }
+.misura span { font-size: 15px; color: var(--tenue); }
+.trascina { position: absolute; right: var(--m); bottom: 32px; font-size: 14px; color: var(--tenue); z-index: 2; }
+.barra { position: absolute; left: var(--m); right: var(--m); bottom: 0; height: 3px; background: var(--fondo-3); z-index: 2; }
+.barra i { display: block; height: 100%; background: var(--foglia); transform-origin: left; transform: scaleX(0); }
+
+/* 2 · acquisto */
+.compra { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 96px); padding: clamp(96px, 14vh, 180px) var(--m); align-items: start; }
+.compra figure { margin: 0; position: sticky; top: 100px; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; }
+.compra figure img { width: 100%; height: 100%; object-fit: cover; }
+.compra figcaption { position: absolute; left: 20px; bottom: 18px; font-size: 14px; color: #fff; }
+.scheda h2 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
+.scheda > p { color: var(--tenue); max-width: 40ch; margin: 22px 0 0; }
+.prezzo { display: flex; align-items: baseline; gap: 14px; margin: 40px 0 8px; }
+.prezzo b { font-size: clamp(3rem, 5vw, 4.6rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.prezzo span { color: var(--tenue); font-size: 15px; }
+.scaglioni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 28px 0; }
+.scaglioni div { background: var(--fondo-2); border-radius: 16px; padding: 16px 18px; }
+.scaglioni b { display: block; font-size: 22px; font-weight: 500; }
+.scaglioni span { font-size: 14px; color: var(--tenue); }
+.calcola { background: var(--fondo-2); border-radius: 24px; padding: 28px; margin-top: 12px; }
+.calcola label { display: block; font-size: 15px; color: var(--tenue); margin-bottom: 12px; }
+.riga { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.campo { display: flex; align-items: center; height: 56px; border-radius: 999px; background: var(--fondo-3); padding: 0 22px; gap: 8px; }
+.campo input { width: 80px; background: none; border: 0; color: var(--inchiostro); font: 500 22px/1 inherit; font-family: inherit; }
+.campo input:focus { outline: none; }
+.esito { margin: 20px 0 22px; font-size: 18px; }
+.esito b { font-size: 26px; font-weight: 500; color: var(--foglia); }
+.nota { font-size: 14px; color: var(--tenue); margin-top: 16px; }
+
+/* 3 · giardini */
+.giardini { padding: 0 0 clamp(96px, 14vh, 180px); }
+.giardini h2 { font-size: clamp(2.6rem, 5vw, 5.4rem); padding: 0 var(--m); max-width: 14ch; }
+.giardini > p { color: var(--tenue); padding: 0 var(--m); margin: 20px 0 48px; max-width: 46ch; }
+.striscia { display: flex; gap: 16px; overflow-x: auto; padding: 0 var(--m) 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.striscia figure { flex: 0 0 min(420px, 78vw); margin: 0; scroll-snap-align: start; }
+.striscia img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; transition: transform .5s; }
+.striscia figure:hover img { transform: scale(1.02); }
+.striscia figcaption { margin-top: 12px; font-size: 15px; color: var(--tenue); }
+
+/* 4 · rivenditori */
+.riv { margin: 0 var(--m) clamp(96px, 14vh, 180px); border-radius: 32px; background: var(--foglia); color: #0b110c; padding: clamp(40px, 6vw, 88px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.riv h2 { font-size: clamp(2.6rem, 5vw, 5.2rem); }
+.riv p { margin: 0 0 24px; font-size: 19px; max-width: 34ch; }
+.riv .btn { background: #0b110c; color: var(--inchiostro); }
+
+.piede { padding: 0 var(--m) 40px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--tenue); font-size: 15px; }
+.piede strong { color: var(--inchiostro); font-size: clamp(4rem, 15vw, 15rem); letter-spacing: -0.06em; line-height: .8; font-weight: 500; display: block; width: 100%; margin-bottom: 32px; }
+
+[data-entra] { opacity: 0; translate: 0 28px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); }
+[data-entra].dentro { opacity: 1; translate: 0 0; }
+[data-entra]:nth-child(2) { transition-delay: .08s; } [data-entra]:nth-child(3) { transition-delay: .16s; }
+
+@media (max-width: 860px) {
+  .voci a:not(.carrello) { display: none; }
+  .copia { width: auto; right: var(--m); bottom: 56px; }
+  .capitolo { top: auto; bottom: 64px; left: var(--m); right: var(--m); width: auto; transform: none; }
+  .stadio canvas { height: 62%; top: 8%; }
+  .trascina { display: none; }
+  .compra, .riv { grid-template-columns: 1fr; }
+  .compra figure { position: relative; top: 0; aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { [data-entra] { opacity: 1; translate: none; transition: none; } }
+</style>
+</head>
+<body>
+<header class="testa">
+  <a class="marchio" href="#">Ulisse <span>Dry Revolution</span></a>
+  <nav class="voci" aria-label="Principale">
+    <a href="#compra">Il prato</a><a href="#giardini">Giardini</a><a href="#rivenditori">Rivenditori</a>
+    <a class="carrello" href="#compra">Carrello <b data-conta>0</b></a>
+  </nav>
+</header>
+
+<main>
+  <section class="apre" data-scena aria-labelledby="t1">
+    <div class="stadio">
+      <canvas data-3d aria-label="Seminiera Ulisse da 84 piantine in 3D: si può girare trascinando"></canvas>
+      <div class="copia" data-copia>
+        <h1 id="t1">Il prato che beve poco.</h1>
+        <p>Ulisse Dry Revolution è una graminacea vera, coltivata dal Vivaio Torre Rosada a Scicli. Resta verde con poca acqua, anche su terreni calcarei e salini.</p>
+        <div class="azioni"><a class="btn" href="#compra">Acquista · 22,00 €</a><a class="btn btn--vuoto" href="#calcola">Quante te ne servono?</a></div>
+      </div>
+      <div class="capitolo" data-cap>
+        <h2>84 piantine già radicate.</h2>
+        <p>Ogni alveolo della seminiera contiene una piantina con il suo pane di terra, pronta da trapiantare.</p>
+        <div class="misura"><div><b>84</b><span>per seminiera</span></div><div><b>20</b><span>per metro quadro</span></div></div>
+      </div>
+      <div class="capitolo" data-cap>
+        <h2>Radici fitte e profonde.</h2>
+        <p>Scendono in fondo e vanno a cercare l'acqua da sole: per questo il prato chiede poca irrigazione e regge il sole pieno.</p>
+      </div>
+      <p class="trascina">Trascina per girarla</p>
+      <div class="barra"><i data-barra></i></div>
+    </div>
+  </section>
+
+  <section class="compra" id="compra" aria-labelledby="t2">
+    <figure data-entra><img src="../assets/img/giardini/piscina-ulivi.webp" alt="Prato Ulisse attorno a una piscina tra gli ulivi" width="1024" height="683" loading="lazy"><figcaption>Il giardino di un cliente</figcaption></figure>
+    <div class="scheda">
+      <h2 id="t2" data-entra>Seminiera Ulisse da 84 piantine</h2>
+      <p data-entra>Per fare un prato nuovo o rinforzare quello che hai. Arriva a casa pronta da trapiantare, con la guida alla posa.</p>
+      <div class="prezzo"><b>22,00 €</b><span>a seminiera, IVA inclusa</span></div>
+      <div class="scaglioni" aria-label="Prezzi a quantità">
+        <div><b>22,00 €</b><span>da 1 a 4</span></div><div><b>20,90 €</b><span>da 5 a 9</span></div><div><b>19,80 €</b><span>da 10</span></div>
+      </div>
+      <div class="calcola" id="calcola">
+        <label for="mq">Quanti metri quadri vuoi coprire?</label>
+        <div class="riga"><span class="campo"><input id="mq" inputmode="decimal" value="60" aria-describedby="esito"> m²</span></div>
+        <p class="esito" id="esito" aria-live="polite"></p>
+        <button class="btn" data-compra="#qta">Aggiungi al carrello</button><input type="hidden" id="qta" value="15">
+        <p class="nota">Spedizione gratuita sopra i 150 €. Spediamo lunedì e martedì, così le piante non restano ferme nel weekend.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="giardini" id="giardini" aria-labelledby="t3">
+    <h2 id="t3" data-entra>Giardini veri, sotto il sole del sud.</h2>
+    <p data-entra>Piscine, ulivi, muretti a secco: le foto ce le mandano i clienti, dopo la posa.</p>
+    <div class="striscia">
+      <figure><img src="../assets/img/giardini/piscina-villette.webp" alt="Piscina con prato Ulisse tra le villette" loading="lazy" width="1024" height="1382"><figcaption>Giardino con piscina</figcaption></figure>
+      <figure><img src="../assets/img/giardini/giardino-ulivo.webp" alt="Prato Ulisse sotto un ulivo" loading="lazy" width="1024" height="1365"><figcaption>Sotto l'ulivo</figcaption></figure>
+      <figure><img src="../assets/img/giardini/giardino-vialetto.webp" alt="Prato Ulisse lungo un vialetto" loading="lazy" width="1024" height="1365"><figcaption>Lungo il vialetto</figcaption></figure>
+      <figure><img src="../assets/img/giardini/piscina-portico.webp" alt="Prato Ulisse davanti a un portico con piscina" loading="lazy" width="1024" height="1382"><figcaption>Davanti al portico</figcaption></figure>
+      <figure><img src="../assets/img/giardini/giardino-albero.webp" alt="Prato Ulisse in un giardino con albero" loading="lazy" width="1024" height="1365"><figcaption>All'ombra dell'albero</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="riv" id="rivenditori" aria-labelledby="t4">
+    <h2 id="t4" data-entra>Per vivai e garden center.</h2>
+    <div data-entra><p>Listino riservato a scaglioni, ordine minimo di 10 seminiere e materiale per il punto vendita.</p><a class="btn" href="#">Diventa rivenditore</a></div>
+  </section>
+</main>
+
+<footer class="piede">
+  <strong>Ulisse</strong>
+  <span>Vivai Torre Rosada Garden · Contrada Papazza, Scicli (RG)</span>
+  <span>Proposta A · prototipo, nessun dato viene inviato</span>
+</footer>
+
+<script type="module">
+import { seminiera } from './lib/seminiera3d.js';
+import { scena, tratto, liscio, entrate, carrelloFinto, seminiereServono, prezzoUnitario, euro } from './lib/scorri.js';
+
+const s = seminiera(document.querySelector('[data-3d]'), { cielo: '#c9d8c0', terra: '#0b110c', luce: 3.2, controluce: '#9bdc6e', opacitaOmbra: 0.5 });
+const tel = matchMedia('(max-width: 860px)');
+const copia = document.querySelector('[data-copia]');
+const cap = [...document.querySelectorAll('[data-cap]')];
+const barra = document.querySelector('[data-barra]');
+const vedi = (el, o) => { el.style.opacity = o; el.style.translate = `0 ${(1 - o) * 24}px`; el.style.pointerEvents = o > .5 ? 'auto' : 'none'; };
+
+scena(document.querySelector('[data-scena]'), (p) => {
+  const a = liscio(tratto(p, 0, 0.3)), b = tratto(p, 0.32, 0.62), c = tratto(p, 0.66, 0.95);
+  s.imposta({
+    giro: -0.9 + p * 2.2,
+    inclina: 0.62 - a * 0.22,
+    zoom: (tel.matches ? 0.72 : 0.86) + a * 0.2 - liscio(c) * 0.1,
+    x: tel.matches ? 0 : 0.5 - a * 0.85,
+    solleva: liscio(b) - liscio(c) * 0.35,
+    crescita: 0.35 + liscio(c) * 0.65,
+  });
+  vedi(copia, 1 - tratto(p, 0.12, 0.26));
+  vedi(cap[0], tratto(p, 0.32, 0.4) - tratto(p, 0.58, 0.64));
+  vedi(cap[1], tratto(p, 0.68, 0.76));
+  barra.style.transform = `scaleX(${p})`;
+});
+
+const mq = document.getElementById('mq'), esito = document.getElementById('esito'), qta = document.getElementById('qta');
+const calcola = () => {
+  const m = Math.max(1, parseFloat(String(mq.value).replace(',', '.')) || 1);
+  const n = seminiereServono(m), u = prezzoUnitario(n);
+  qta.value = n;
+  esito.innerHTML = `Ti servono <b>${n} seminiere</b> · ${euro(n * u)} (${euro(u)} l'una)`;
+};
+mq.addEventListener('input', calcola); calcola();
+carrelloFinto(); entrate();
+const testa = document.querySelector('.testa');
+addEventListener('scroll', () => testa.classList.toggle('piena', scrollY > document.querySelector('[data-scena]').offsetHeight - innerHeight), { passive: true });
+</script>
+</body>
+</html>

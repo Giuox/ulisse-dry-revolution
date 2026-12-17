@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulisse Dry Revolution · Proposta C · Oggetto</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --fondo: #fbfbf8; --fondo-2: #f0f0ea; --inchiostro: #121410; --tenue: #61665c; --verde: #1f6b2a; --m: clamp(20px, 3.2vw, 48px); }
+* { box-sizing: border-box; }
+html { background: var(--fondo); color: var(--inchiostro); font: 400 18px/1.5 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; margin: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--verde); color: #fff; font: 500 17px/1 'General Sans', sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; white-space: nowrap; }
+.btn:hover { background: #26802f; transform: translateY(-1px); }
+.btn:active { transform: scale(.97); }
+.link { color: var(--verde); font-weight: 500; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 5px; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+
+.avviso { background: var(--inchiostro); color: #fff; text-align: center; font-size: 14px; padding: 10px var(--m); }
+.testa { position: sticky; top: 0; z-index: 10; height: 64px; padding: 0 var(--m); display: flex; align-items: center; justify-content: space-between; background: rgb(251 251 248 / .94); }
+.marchio { font-weight: 700; font-size: 20px; letter-spacing: -0.04em; text-decoration: none; }
+.testa nav { display: flex; gap: 30px; font-size: 15px; align-items: center; }
+.testa nav a { text-decoration: none; }
+.testa nav a:hover { color: var(--verde); }
+
+/* 1 · apertura */
+.apre { text-align: center; padding: clamp(56px, 9vh, 104px) var(--m) 0; }
+.apre h1 { font-size: clamp(4rem, 12vw, 13rem); letter-spacing: -0.06em; }
+.apre .sotto { font-size: clamp(1.3rem, 2.2vw, 2.1rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 18px auto 0; max-width: 22ch; }
+.apre .azioni { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 32px; flex-wrap: wrap; }
+.apre .prezzo { color: var(--tenue); font-size: 16px; margin-top: 14px; }
+
+/* 2 · la storia della seminiera */
+.storia { height: 420svh; position: relative; }
+.stadio { position: sticky; top: 64px; height: calc(100svh - 64px); overflow: hidden; }
+.stadio canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.passo { position: absolute; left: var(--m); bottom: clamp(32px, 8vh, 80px); max-width: 460px; opacity: 0; }
+.passo b { display: block; font-size: clamp(4.4rem, 9vw, 9rem); font-weight: 600; letter-spacing: -0.06em; line-height: .85; color: var(--verde); }
+.passo h2 { font-size: clamp(1.8rem, 2.8vw, 2.8rem); letter-spacing: -0.035em; margin-top: 14px; }
+.passo p { color: var(--tenue); margin: 12px 0 0; max-width: 36ch; }
+.punti { position: absolute; right: var(--m); top: 50%; translate: 0 -50%; display: grid; gap: 10px; }
+.punti i { width: 8px; height: 8px; border-radius: 9px; background: #cfd2c8; transition: background .3s, height .3s; }
+.punti i.on { background: var(--verde); height: 28px; }
+
+/* 3 · per cosa ti serve */
+.usi { padding: clamp(96px, 14vh, 176px) var(--m); }
+.usi h2, .calc h2, .giardini h2 { font-size: clamp(2.8rem, 6vw, 6rem); max-width: 14ch; }
+.carte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.carta { background: var(--fondo-2); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; transition: transform .35s; }
+.carta:hover { transform: translateY(-4px); }
+.carta img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
+.carta div { padding: 26px 28px 30px; }
+.carta h3 { font-size: 30px; letter-spacing: -0.035em; }
+.carta p { color: var(--tenue); margin: 10px 0 18px; }
+
+/* 4 · calcolatore */
+.calc { background: var(--inchiostro); color: #fff; margin: 0 var(--m); border-radius: 36px; padding: clamp(40px, 6vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.calc h2 { color: #fff; }
+.calc .intro { color: #b9bdb2; margin: 20px 0 0; max-width: 36ch; }
+.metri { font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 1; display: flex; align-items: baseline; gap: 10px; }
+.metri input { width: 2.2ch; background: none; border: 0; color: #fff; font: inherit; letter-spacing: inherit; padding: 0; }
+.metri input:focus { outline: none; color: #9bdc6e; }
+.metri span { font-size: .35em; color: #b9bdb2; }
+input[type=range] { width: 100%; accent-color: #9bdc6e; margin: 18px 0 28px; height: 28px; }
+.conti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+.conti div { background: #1f221c; border-radius: 18px; padding: 18px 20px; }
+.conti b { display: block; font-size: 32px; font-weight: 600; letter-spacing: -0.04em; }
+.conti span { color: #b9bdb2; font-size: 15px; }
+.calc .nota { color: #b9bdb2; font-size: 14px; margin: 16px 0 0; }
+.calc .btn { background: #9bdc6e; color: var(--inchiostro); }
+
+/* 5 · garanzie */
+.garanzie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: clamp(72px, 10vh, 120px) var(--m); }
+.garanzie b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+.garanzie span { color: var(--tenue); font-size: 16px; }
+
+/* 6 · giardini */
+.giardini { padding: 0 var(--m) clamp(96px, 14vh, 176px); }
+.giardini header { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+.mosaico { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 16px; }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+.mosaico img:first-child { grid-row: span 2; }
+
+.riv { margin: 0 var(--m) clamp(96px, 14vh, 176px); background: var(--fondo-2); border-radius: 36px; padding: clamp(40px, 6vw, 88px); display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+.riv h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); max-width: 14ch; }
+.riv p { color: var(--tenue); margin: 16px 0 0; max-width: 40ch; }
+
+.piede { padding: 0 var(--m) 120px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--tenue); font-size: 15px; }
+
+/* barra d'acquisto fissa */
+.barra { position: fixed; left: 50%; bottom: 20px; z-index: 20; width: min(820px, calc(100% - 2 * var(--m))); translate: -50% 140%; transition: translate .5s cubic-bezier(.2,.8,.2,1); background: var(--inchiostro); color: #fff; border-radius: 999px; padding: 8px 8px 8px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 18px 48px rgb(0 0 0 / .22); } /* taste-skill-ignore: la barra galleggia davvero sopra la pagina */
+.barra.su { translate: -50% 0; }
+.barra .nome { font-weight: 500; }
+.barra .nome span { color: #b9bdb2; font-weight: 400; }
+.barra .dx { display: flex; align-items: center; gap: 18px; }
+.barra .btn { background: #9bdc6e; color: var(--inchiostro); }
+
+[data-entra] { opacity: 0; translate: 0 28px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); }
+[data-entra].dentro { opacity: 1; translate: 0 0; }
+.carte [data-entra]:nth-child(2) { transition-delay: .08s; } .carte [data-entra]:nth-child(3) { transition-delay: .16s; }
+
+@media (max-width: 860px) {
+  .testa nav a:not(:last-child) { display: none; }
+  .carte, .calc, .garanzie { grid-template-columns: 1fr; }
+  .garanzie { gap: 20px; }
+  .mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; }
+  .mosaico img:first-child { grid-column: span 2; grid-row: auto; }
+  .stadio canvas { height: 64%; }
+  .punti { display: none; }
+  .barra { border-radius: 22px; padding: 12px 12px 12px 18px; }
+  .barra .nome span, .barra [data-barra-tot] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { [data-entra] { opacity: 1; translate: none; transition: none; } }
+</style>
+</head>
+<body>
+<p class="avviso">Ordina entro venerdì alle 12: la tua seminiera parte lunedì. Spedizione gratuita sopra i 150 €.</p>
+<header class="testa">
+  <a class="marchio" href="#">Ulisse</a>
+  <nav aria-label="Principale"><a href="#usi">Usi</a><a href="#calcola">Calcola</a><a href="#giardini">Giardini</a><a href="#rivenditori">Rivenditori</a><a href="#calcola">Carrello (<span data-conta>0</span>)</a></nav>
+</header>
+
+<main>
+  <section class="apre" aria-labelledby="t1">
+    <h1 id="t1">Ulisse.</h1>
+    <p class="sotto">Il prato che beve poco, in una seminiera da 84 piantine.</p>
+    <div class="azioni"><a class="btn" href="#calcola">Acquista</a><a class="link" href="#storia">Scopri come funziona ›</a></div>
+    <p class="prezzo">22,00 € a seminiera · da 19,80 € con 10 o più</p>
+  </section>
+
+  <section class="storia" id="storia" data-storia aria-label="Com'è fatta la seminiera">
+    <div class="stadio">
+      <canvas data-3d aria-label="Seminiera Ulisse in 3D: si può girare trascinando"></canvas>
+      <div class="passo" data-passo><b>84</b><h2>alveoli, 84 piantine.</h2><p>Coltivate una a una nel Vivaio Torre Rosada, a Scicli, e spedite ancora nella seminiera.</p></div>
+      <div class="passo" data-passo><b>Radici</b><h2>che vengono via con la piantina.</h2><p>Ogni piantina esce col suo pane di terra: si trapianta senza rovinare le radici.</p></div>
+      <div class="passo" data-passo><b>20</b><h2>piantine per metro quadro.</h2><p>Crescono piano e si allargano di lato, finché si toccano e il prato si chiude.</p></div>
+      <div class="punti" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="usi" id="usi" aria-labelledby="t2">
+    <h2 id="t2" data-entra>Un prato per ogni giardino del sud.</h2>
+    <div class="carte">
+      <article class="carta" data-entra><img src="../assets/img/giardini/piscina-ulivi-640.webp" alt="Prato nuovo attorno a una piscina" width="640" height="427" loading="lazy"><div><h3>Prato nuovo</h3><p>Su terra nuda: 20 piantine per metro quadro, che si allargano finché il prato si chiude.</p><a class="link" href="#calcola">Calcola le seminiere ›</a></div></article>
+      <article class="carta" data-entra><img src="../assets/img/giardini/giardino-giovane-640.webp" alt="Prato giovane rinforzato con Ulisse" width="640" height="1140" loading="lazy"><div><h3>Rinforzo</h3><p>Non serve rifare tutto: si aprono piccoli buchi nelle zone rade e si inseriscono le piantine.</p><a class="link" href="#calcola">Calcola le seminiere ›</a></div></article>
+      <article class="carta" data-entra><img src="../assets/img/PROVV-terra-secca-640.webp" alt="Terreno secco e calcareo" width="640" height="480" loading="lazy"><div><h3>Terreni difficili</h3><p>Calcarei, salini, in pieno sole: dove il prato inglese si arrende, Ulisse resta verde.</p><a class="link" href="#calcola">Calcola le seminiere ›</a></div></article>
+    </div>
+  </section>
+
+  <section class="calc" id="calcola" aria-labelledby="t3">
+    <div>
+      <h2 id="t3">Quante seminiere ti servono?</h2>
+      <p class="intro">Scrivi i metri quadri o sposta il cursore: calcoliamo le seminiere a 20 piantine per metro quadro e il prezzo a scaglioni.</p>
+    </div>
+    <div>
+      <label class="metri" for="mq"><input id="mq" inputmode="numeric" value="60" maxlength="4"><span>m²</span></label>
+      <input type="range" min="5" max="500" step="5" value="60" data-cursore aria-label="Metri quadri">
+      <div class="conti" aria-live="polite"><div><b data-n>15</b><span>seminiere</span></div><div><b data-tot>297,00 €</b><span data-unit>19,80 € l'una</span></div></div>
+      <button class="btn" data-compra="#qta">Aggiungi al carrello</button><input type="hidden" id="qta" value="15">
+      <p class="nota">Sopra i 20 m² consigliamo un impianto di irrigazione. Per la posa puoi chiederci un preventivo.</p>
+    </div>
+  </section>
+
+  <section class="garanzie" aria-label="Spedizione e assistenza">
+    <div><b>Spedizione gratuita</b><span>sopra i 150 € di ordine.</span></div>
+    <div><b>Parte lunedì o martedì</b><span>così le piante non restano ferme nel weekend.</span></div>
+    <div><b>Guida alla posa</b><span>passo per passo, dalla scatola al prato.</span></div>
+    <div><b>Il vivaio risponde</b><span>su WhatsApp, prima e dopo la posa.</span></div>
+  </section>
+
+  <section class="giardini" id="giardini" aria-labelledby="t4">
+    <header><h2 id="t4" data-entra>Già nei giardini dei clienti.</h2><a class="link" href="#">Guarda tutti i giardini ›</a></header>
+    <div class="mosaico">
+      <img src="../assets/img/giardini/piscina-portico.webp" alt="Piscina e prato davanti a un portico" width="1024" height="1382" loading="lazy">
+      <img src="../assets/img/giardini/giardino-ulivo-640.webp" alt="Prato sotto un ulivo" width="640" height="853" loading="lazy">
+      <img src="../assets/img/giardini/piscina-villette-640.webp" alt="Piscina tra le villette" width="640" height="864" loading="lazy">
+      <img src="../assets/img/giardini/giardino-vialetto-640.webp" alt="Prato lungo un vialetto" width="640" height="853" loading="lazy">
+      <img src="../assets/img/giardini/giardino-albero-640.webp" alt="Prato con albero" width="640" height="853" loading="lazy">
+    </div>
+  </section>
+
+  <section class="riv" id="rivenditori" aria-labelledby="t5">
+    <div><h2 id="t5">Vendi Ulisse nel tuo vivaio.</h2><p>Listino riservato a scaglioni, ordine minimo di 10 seminiere, materiale per il punto vendita.</p></div>
+    <a class="btn" href="#">Diventa rivenditore</a>
+  </section>
+</main>
+
+<footer class="piede"><span>Vivai Torre Rosada Garden · Contrada Papazza, Scicli (RG)</span><span>Proposta C · prototipo, nessun dato viene inviato</span></footer>
+
+<div class="barra" data-barra role="region" aria-label="Acquisto rapido">
+  <span class="nome">Seminiera Ulisse <span>· 84 piantine</span></span>
+  <span class="dx"><span data-barra-tot>15 seminiere · 297,00 €</span><button class="btn" data-compra="#qta">Aggiungi</button></span>
+</div>
+
+<script type="module">
+import { seminiera } from './lib/seminiera3d.js';
+import { scena, tratto, liscio, entrate, carrelloFinto, seminiereServono, prezzoUnitario, euro } from './lib/scorri.js';
+const tel = matchMedia('(max-width: 860px)');
+
+const s = seminiera(document.querySelector('[data-3d]'), { cielo: '#ffffff', terra: '#8a8270', opacitaOmbra: 0.12 });
+const passi = [...document.querySelectorAll('[data-passo]')], punti = [...document.querySelectorAll('.punti i')];
+const vedi = (el, o) => { el.style.opacity = o; el.style.translate = `0 ${(1 - o) * 24}px`; };
+scena(document.querySelector('[data-storia]'), (p) => {
+  const a = liscio(tratto(p, 0, 0.18));
+  s.imposta({
+    giro: -0.2 - p * 2.6,
+    inclina: 1.25 - a * 0.7,
+    zoom: (tel.matches ? 0.62 : 0.8) + a * 0.12,
+    x: tel.matches ? 0 : a * 0.18,
+    solleva: liscio(tratto(p, 0.4, 0.6)) - liscio(tratto(p, 0.7, 0.85)),
+    crescita: 0.3 + liscio(tratto(p, 0.7, 1)) * 0.7,
+  });
+  const fasi = [[0.14, 0.38], [0.42, 0.66], [0.72, 1.01]];
+  fasi.forEach(([x, y], i) => { vedi(passi[i], tratto(p, x, x + 0.06) - tratto(p, y - 0.04, y)); punti[i].classList.toggle('on', p >= x && p < y); });
+});
+
+const mq = document.getElementById('mq'), cur = document.querySelector('[data-cursore]'), qta = document.getElementById('qta');
+const bt = document.querySelector('[data-barra-tot]');
+const calcola = (v) => {
+  const m = Math.max(1, Math.min(9999, parseInt(v, 10) || 1));
+  const n = seminiereServono(m), u = prezzoUnitario(n);
+  qta.value = n;
+  document.querySelector('[data-n]').textContent = n;
+  document.querySelector('[data-tot]').textContent = euro(n * u);
+  document.querySelector('[data-unit]').textContent = `${euro(u)} l'una`;
+  bt.textContent = `${n} seminiere · ${euro(n * u)}`;
+};
+const larga = () => { mq.style.width = `${Math.max(1, mq.value.length) * 0.62 + 0.1}em`; };
+mq.addEventListener('input', () => { cur.value = mq.value; calcola(mq.value); larga(); });
+cur.addEventListener('input', () => { mq.value = cur.value; calcola(cur.value); larga(); });
+calcola(mq.value); larga();
+
+const barra = document.querySelector('[data-barra]'), calc = document.getElementById('calcola'), storia = document.querySelector('[data-storia]');
+addEventListener('scroll', () => {
+  const r = calc.getBoundingClientRect();
+  barra.classList.toggle('su', storia.getBoundingClientRect().bottom < innerHeight * 0.6 && !(r.top < innerHeight && r.bottom > 0));
+}, { passive: true });
+carrelloFinto(); entrate();
+</script>
+</body>
+</html>

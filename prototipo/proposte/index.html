@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulisse Dry Revolution · Tre direzioni</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f3ee; color: #121410; font: 400 18px/1.5 'General Sans', system-ui, sans-serif; padding: clamp(32px, 6vw, 88px) clamp(20px, 3.2vw, 48px); }
+h1 { font-weight: 500; font-size: clamp(2.6rem, 6vw, 5.6rem); letter-spacing: -0.045em; line-height: .95; margin: 0; max-width: 14ch; }
+p.intro { color: #5d6258; max-width: 52ch; margin: 22px 0 56px; }
+.lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+a { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 380px; padding: 32px; border-radius: 28px; text-decoration: none; transition: transform .3s; }
+a:hover { transform: translateY(-4px); }
+a b { font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; }
+a span { font-size: 17px; max-width: 30ch; }
+.a { background: #0b110c; color: #eef1e8; } .b { background: #e8e2d3; color: #1c2619; } .c { background: #fff; color: #121410; }
+@media (max-width: 860px) { .lista { grid-template-columns: 1fr; } a { min-height: 240px; } }
+</style>
+</head>
+<body>
+<h1>Ulisse, tre direzioni</h1>
+<p class="intro">Tre modi diversi di vendere lo stesso prato. Tutte hanno la seminiera da 84 piantine in 3D, che si gira col dito o col mouse, e un blocco d'acquisto pronto per WooCommerce. Il carrello è finto: nessun dato viene inviato.</p>
+<div class="lista">
+  <a class="a" href="a-laboratorio.html"><b>A · Laboratorio</b><span>Fondo scuro, la seminiera come un oggetto tecnico. Scorrendo le piantine escono dagli alveoli e mostrano le radici.</span></a>
+  <a class="b" href="b-villa.html"><b>B · Villa</b><span>Il giardino vero del cliente a tutto schermo, titoli eleganti, ritmo lento da rivista di case.</span></a>
+  <a class="c" href="c-oggetto.html"><b>C · Oggetto</b><span>Come la pagina di un prodotto di design: la seminiera al centro, il calcolatore e la barra d'acquisto sempre a portata.</span></a>
+</div>
+</body>
+</html>
