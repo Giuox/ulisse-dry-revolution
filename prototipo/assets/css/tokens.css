@@ -1,6 +1,7 @@
 @font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
 
 :root {
   --bg: #ffffff;
@@ -37,3 +38,5 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: 420ms;
 }
+
+:root { --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }

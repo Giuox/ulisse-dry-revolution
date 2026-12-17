@@ -175,9 +175,7 @@ function sequenza(canvas) {
   const capitoli = [...document.querySelectorAll('[data-f-capitolo]')];
   const barra = document.querySelector('[data-f-barra]');
   const film = pianta && sequenza(pianta.querySelector('canvas'));
-  const intro = document.querySelector('[data-f-intro]');
-  const lati = intro ? [...intro.children] : [];
-  const tempi = [[0.09, 0.24], [0.24, 0.47], [0.47, 0.72], [0.86, 1]];
+  const tempi = [[0, 0.22], [0.22, 0.46], [0.46, 0.72], [0.86, 1]];
   const s = film && scena('.f-crescita', (p) => {
     const g = tratto(p, 0, 0.74);
     film.mostra(fotogramma(g, 168));
@@ -190,13 +188,6 @@ function sequenza(canvas) {
     giardino.style.transform = `scale(${(1 + 0.5 * (1 - uscita(v))).toFixed(4)})`;
     capitoli.forEach((c, i) => { const f = finestra(p, ...tempi[i]); mostra(c, f.o, f.dy); });
     barra.style.transform = `scaleX(${p.toFixed(4)})`;
-    // apertura della scena: la piantina tra «Il prato» e «che beve poco», poi le scritte escono ai lati
-    if (intro) {
-      const x = tratto(p, 0.03, 0.11);
-      intro.style.opacity = (1 - x).toFixed(3);
-      intro.style.visibility = x < 1 ? 'visible' : 'hidden';
-      lati.forEach((el, i) => { el.style.transform = telefono.matches ? `translateY(${((i ? 1 : -1) * x * 60).toFixed(1)}px)` : `translateX(${((i ? 1 : -1) * x * 140).toFixed(1)}px)`; });
-    }
   });
   // I fotogrammi partono solo a pagina caricata, per non rubare banda alla foto d'apertura.
   const caricata = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
