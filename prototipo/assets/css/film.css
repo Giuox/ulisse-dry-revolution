@@ -4,18 +4,28 @@
 @font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
 :root { --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; --testata: 72px; --notte: #0b140c; }
 
-[data-film] h1, [data-film] h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 0.98; }
+/* Un solo linguaggio su tutta la home: titoli con le grazie, testo senza. */
+main h1, main h2, main h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 0.98; }
 .f-stage { position: relative; overflow: hidden; }
 .f-link { color: inherit; font-weight: 500; text-underline-offset: 6px; }
 
+/* ---------- Testata trasparente sopra l'apertura (solo home) ---------- */
+.site-header--sopra { position: fixed; left: 0; right: 0; top: 0; background: transparent; transition: background-color var(--dur) var(--ease); }
+.site-header--sopra:not(.is-solida) :is(.wordmark, .wordmark small, .cart-link) { color: #fff; }
+.site-header--sopra:not(.is-solida) :is(.cart-link, .menu-toggle) { background: rgb(255 255 255 / .16); color: #fff; }
+.site-header--sopra:not(.is-solida) .cart-link:hover { background: rgb(255 255 255 / .26); }
+@media (min-width: 961px) { .site-header--sopra:not(.is-solida) .nav a { color: #fff; } .site-header--sopra:not(.is-solida) .nav a:hover { color: var(--leaf); } }
+.site-header--sopra.is-solida, .site-header--sopra:has(.nav.is-open) { background: var(--bg); }
+.site-header--sopra:has(.nav.is-open) :is(.wordmark, .wordmark small, .cart-link, .menu-toggle) { color: var(--ink); }
+
 /* ---------- 1 · Apertura ---------- */
-.f-hero { position: relative; height: calc(100svh - var(--testata)); min-height: 560px; overflow: hidden; background: var(--notte); color: #fff; }
+.f-hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--notte); color: #fff; }
 .f-hero-media, .f-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .f-hero-media { will-change: transform; transform-origin: 50% 40%; }
 /* velo neutro sotto il testo: l'unica sfumatura ammessa */
-.f-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 48%, rgb(0 0 0 / 0) 75%); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
+.f-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 26%), linear-gradient(90deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .28) 48%, rgb(0 0 0 / 0) 75%); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
 .f-hero-copy { position: absolute; z-index: 1; left: var(--margin); bottom: clamp(32px, 9vh, 96px); width: min(680px, calc(100% - 2 * var(--margin))); will-change: transform, opacity; }
-.f-hero h1 { font-size: clamp(3.4rem, 1.4rem + 6.4vw, 8.5rem); margin: 0; max-width: 12ch; }
+.f-hero h1 { font-size: var(--step-display); margin: 0; max-width: 12ch; }
 .f-lead { font-size: var(--step-lead); line-height: 1.4; margin: 24px 0 0; max-width: 34ch; }
 .f-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
 .f-hero .f-link { color: #fff; }
@@ -40,9 +50,9 @@
 .f-vivaio-media { will-change: transform; }
 .f-vivaio .f-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .2) 60%, rgb(0 0 0 / .05)); pointer-events: none; } /* velo sulla foto, taste-skill-ignore */
 .f-vivaio-copy { position: relative; z-index: 1; padding: clamp(48px, 10vh, 120px) var(--margin); width: min(620px, 100%); }
-.f-vivaio h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem); margin: 0 0 40px; }
+.f-vivaio h2 { font-size: var(--step-head); margin: 0 0 40px; }
 .f-numeri { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
-.f-numeri dt { font-family: var(--serif); font-weight: 600; font-size: clamp(3.2rem, 2rem + 3.6vw, 5.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.f-numeri dt { font-family: var(--serif); font-weight: 600; font-size: var(--step-hero); line-height: 1; font-variant-numeric: tabular-nums; }
 .f-numeri dd { margin: 8px 0 0; font-size: var(--step-body); line-height: 1.4; max-width: 22ch; }
 
 /* ---------- 4 · Giardini ---------- */
@@ -80,11 +90,11 @@
 }
 
 /* ===================== Con script: le scene ===================== */
-.js .f-crescita { height: 520svh; }
-.js .f-vivaio { height: 300svh; }
-.js .f-giardini { height: 320svh; }
-.js .f-frase { height: 260svh; }
-.js .f-apre { height: 300svh; }
+.js .f-crescita { height: 440svh; }
+.js .f-vivaio { height: 230svh; }
+.js .f-giardini { height: 250svh; }
+.js .f-frase { height: 190svh; }
+.js .f-apre { height: 230svh; }
 .js [data-film]:not(.f-hero) > .f-stage { position: sticky; top: var(--testata); height: calc(100svh - var(--testata)); min-height: 0; box-sizing: border-box; }
 
 /* Crescita: la pianta al centro, i capitoli si alternano a sinistra, il giardino entra a tutto schermo */
@@ -123,7 +133,7 @@
 .js .f-apre-finale { position: absolute; left: var(--margin); right: var(--margin); bottom: clamp(32px, 8vh, 80px); color: #fff; opacity: 0; visibility: hidden; z-index: 1; }
 
 @media (max-width: 860px) {
-  .js .f-crescita { height: 480svh; }
+  .js .f-crescita { height: 420svh; }
   .js .f-pianta { width: min(92vw, 50vh); top: 34%; }
   .js .f-capitoli { top: auto; bottom: 56px; translate: none; width: auto; right: var(--margin); height: 40%; }
   .js .f-capitoli li { top: auto; bottom: 0; translate: none; }

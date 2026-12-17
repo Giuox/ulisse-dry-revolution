@@ -93,7 +93,9 @@ function finestra(p, a, b, f = 0.05) {
     media.style.transform = `translateY(${(p * 16).toFixed(2)}%) scale(${(1.04 + p * 0.14).toFixed(4)})`;
     copia.style.transform = `translateY(${(-p * 80).toFixed(1)}px)`;
     copia.style.opacity = lim(1 - p * 1.5, 0, 1).toFixed(3);
-  }, (r) => { const t = testata(); return lim(-(r.top - t) / r.height, 0, 1); });
+    // la testata resta trasparente finché si vede l'apertura, poi diventa bianca
+    document.querySelector('.site-header--sopra')?.classList.toggle('is-solida', p > 1 - testata() / innerHeight - 0.02);
+  }, (r) => lim(-r.top / r.height, 0, 1));
 }
 
 // ---------- 2 · Crescita: sequenza di 168 fotogrammi ----------
