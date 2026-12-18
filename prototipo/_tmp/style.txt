@@ -1,0 +1,244 @@
+/*
+Theme Name: Hello Vivaio
+Template: hello-elementor
+Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: font, colori, header, footer e negozio nello stile del prato Ulisse.
+Version: 1.0.0
+Text Domain: hello-vivaio
+*/
+@font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('fonts/cormorant.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+
+:root {
+  --bg: #ffffff; --surface: #eef3ea; --surface-2: #dfe8d9; --ink: #0e1d10; --muted: #4f5d4c;
+  --accent: #176a26; --accent-hover: #11541d; --leaf: #4fb33a; --notte: #0b140c; --soil-light: #e9dfd3;
+  --font: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
+  --step-hero: clamp(3rem, 1rem + 5.4vw, 6.25rem);
+  --step-display: clamp(3.5rem, 1rem + 8vw, 9.375rem);
+  --margin: clamp(16px, 3vw, 32px); --gap: clamp(8px, 1vw, 14px); --section: clamp(88px, 11vw, 180px);
+  --r: 14px; --testata: 72px;
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--step-body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4,
+.elementor-widget-heading .elementor-heading-title { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 0.98; color: inherit; margin: 0; text-wrap: balance; }
+h1, .elementor-widget-heading h1.elementor-heading-title { font-size: var(--step-display); }
+h2, .elementor-widget-heading h2.elementor-heading-title { font-size: var(--step-head); }
+h3, .elementor-widget-heading h3.elementor-heading-title { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); }
+.elementor-widget-text-editor { color: inherit; font-family: var(--font); font-size: var(--step-body); }
+.elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.site-main, .site-header, .site-footer { max-width: none; }
+.page-content > .elementor, body.elementor-page .site-main { padding: 0; }
+
+/* ---------- Pulsanti ---------- */
+.vtr-btn, .elementor-button, .woocommerce a.button, .woocommerce button.button, .woocommerce .button, .wp-element-button, .wc-block-components-button:not(.is-link) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px;
+  border: 0; border-radius: var(--r); background: var(--accent); color: #fff; font-family: var(--font);
+  font-weight: 500; font-size: var(--step-body); line-height: 1.1; text-decoration: none; cursor: pointer; transition: background .3s, transform .2s;
+}
+.vtr-btn:hover, .elementor-button:hover, .woocommerce a.button:hover, .woocommerce button.button:hover, .wp-element-button:hover, .wc-block-components-button:not(.is-link):hover { background: var(--accent-hover); color: #fff; }
+.vtr-btn:active, .elementor-button:active { transform: scale(.97); }
+.vtr-btn--piccolo { min-height: 42px; padding: 0 18px; font-size: 1rem; }
+.vtr-btn-scuro .elementor-button { background: var(--ink); }
+.vtr-btn-scuro .elementor-button:hover { background: #1f3622; }
+.vtr-btn-chiaro .elementor-button { background: #fff; color: var(--ink); }
+.vtr-btn-chiaro .elementor-button:hover { background: var(--surface); color: var(--ink); }
+.vtr-btn-grande .elementor-button { min-height: 64px; padding: 0 32px; font-size: var(--step-lead); }
+.vtr-link .elementor-button { background: none; padding: 0; min-height: 0; color: inherit; text-decoration: underline; text-underline-offset: 6px; font-size: var(--step-body); }
+.vtr-link .elementor-button:hover { background: none; color: var(--leaf); }
+
+/* ---------- Header ---------- */
+.vtr-testa { position: sticky; top: 0; z-index: 50; background: var(--bg); transition: background-color .4s; }
+.admin-bar .vtr-testa { top: 32px; }
+.vtr-barra { display: flex; align-items: center; gap: 24px; min-height: var(--testata); padding: 0 var(--margin); }
+.vtr-marchio { display: flex; flex-direction: column; line-height: 1.05; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+.vtr-marchio small { font-weight: 500; font-size: .875rem; letter-spacing: 0; color: var(--muted); }
+.vtr-marchio:hover { color: var(--ink); }
+.vtr-menu { margin-left: auto; }
+.vtr-menu ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.vtr-menu a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; }
+.vtr-menu a:hover, .vtr-menu .current-menu-item a { color: var(--accent); }
+.vtr-azioni { display: flex; align-items: center; gap: 10px; }
+.vtr-carrello { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: var(--r); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem; }
+.vtr-carrello:hover { background: var(--surface-2); color: var(--ink); }
+.vtr-conta { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: .8125rem; }
+.vtr-menu-btn { display: none; margin-left: auto; min-height: 42px; padding: 0 16px; border: 0; border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 1rem var(--font); cursor: pointer; }
+/* trasparente sopra l'apertura della home */
+.vtr-testa--sopra { position: fixed; left: 0; right: 0; background: transparent; }
+.vtr-testa--sopra:not(.is-piena):not(.is-aperta) :is(.vtr-marchio, .vtr-marchio small, .vtr-menu a) { color: #fff; }
+.vtr-testa--sopra:not(.is-piena):not(.is-aperta) :is(.vtr-carrello, .vtr-menu-btn) { background: rgb(255 255 255 / .16); color: #fff; }
+.vtr-testa--sopra.is-piena, .vtr-testa--sopra.is-aperta { background: var(--bg); }
+
+/* ---------- Footer ---------- */
+.vtr-piede { background: var(--notte); color: #dfe8d9; padding: var(--section) var(--margin) 32px; margin-top: var(--section); }
+.vtr-piede-marchio { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; height: clamp(120px, 18vw, 240px); margin-bottom: 64px; }
+.vtr-piede-marchio span { height: var(--h); display: grid; place-items: center; border-radius: var(--r); background: var(--leaf); color: var(--ink); font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 7vw, 6rem); }
+.vtr-piede-marchio span:nth-child(even) { background: #cfe3c7; }
+.vtr-piede-colonne { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 32px; }
+.vtr-piede h2 { font-family: var(--font); font-size: 1rem; font-weight: 500; color: #9fbf98; margin: 0 0 14px; letter-spacing: 0; }
+.vtr-piede ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vtr-piede a { color: #fff; text-decoration: none; }
+.vtr-piede a:hover { color: var(--leaf); }
+.vtr-piede p { margin: 0 0 8px; }
+.vtr-piede-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; font-size: .9375rem; color: #9fbf98; }
+
+/* ---------- Sezioni della home (classi messe nei contenitori Elementor) ---------- */
+.vtr-sez { padding: var(--section) var(--margin) 0 !important; }
+.vtr-testa-sez { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+
+.vtr-hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--notte); color: #fff; padding: 0 !important; }
+.vtr-hero-foto { position: absolute !important; inset: 0; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px !important; padding: 0 !important; }
+.vtr-hero-foto > .elementor-widget, .vtr-hero-foto .elementor-widget-container { height: 100%; width: 100%; }
+.vtr-hero-foto img { width: 100%; height: 100% !important; object-fit: cover; display: block; }
+.vtr-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 26%), linear-gradient(90deg, rgb(0 0 0 / .64) 0%, rgb(0 0 0 / .3) 50%, rgb(0 0 0 / .05) 80%); pointer-events: none; }
+.vtr-hero-testo { position: absolute !important; z-index: 1; left: var(--margin); bottom: clamp(32px, 9vh, 96px); width: min(720px, calc(100% - 2 * var(--margin))) !important; padding: 0 !important; gap: 0 !important; }
+.vtr-hero-testo h1 { max-width: 11ch; }
+.vtr-hero-testo .elementor-widget-text-editor { font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; margin-top: 24px; }
+.vtr-azioni-riga { flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 16px 28px !important; margin-top: 36px; padding: 0 !important; }
+.vtr-azioni-riga > .elementor-widget { width: auto !important; }
+
+.vtr-piante .woocommerce ul.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: 0; }
+.vtr-piante .woocommerce ul.products li.product { width: auto !important; margin: 0 !important; float: none; }
+
+.vtr-ulisse { margin: var(--section) var(--margin) 0 !important; padding: 0 !important; background: var(--notte); color: #fff; border-radius: var(--r); overflow: hidden; flex-direction: row !important; min-height: 80svh; }
+.vtr-ulisse > .e-con, .vtr-ulisse > .elementor-element { flex: 1 1 50%; }
+.vtr-ulisse-foto { padding: 0 !important; }
+.vtr-ulisse-foto .elementor-widget, .vtr-ulisse-foto .elementor-widget-container { height: 100%; }
+.vtr-ulisse-foto img { width: 100%; height: 100% !important; object-fit: cover; display: block; }
+.vtr-ulisse-testo { padding: clamp(32px, 5vw, 72px) !important; justify-content: center; gap: 24px !important; }
+.vtr-ulisse-testo .elementor-widget-text-editor { font-size: var(--step-lead); line-height: 1.4; max-width: 30ch; color: #dfe8d9; }
+.vtr-prezzo .elementor-heading-title { font-family: var(--font) !important; font-size: var(--step-head) !important; font-weight: 700 !important; letter-spacing: -0.03em; color: var(--leaf); }
+
+.vtr-modi { flex-direction: row !important; gap: 0 !important; padding: 0 !important; margin-top: var(--section) !important; }
+.vtr-modo { flex: 1 1 50%; min-height: 72svh; padding: 40px var(--margin) !important; gap: 20px !important; }
+.vtr-modo--prato { background: var(--leaf); color: var(--ink); }
+.vtr-modo--altre { background: var(--ink); color: #fff; }
+.vtr-modo .elementor-widget-text-editor { font-size: var(--step-lead); line-height: 1.4; max-width: 30ch; }
+.vtr-modo .vtr-spinta { margin-top: auto; }
+
+.vtr-frase { background: var(--notte); color: #fff; min-height: 90svh; justify-content: center; align-items: center; text-align: center; padding: 96px var(--margin) !important; gap: 32px !important; margin-top: var(--section) !important; }
+.vtr-frase img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.vtr-frase h2 { font-size: var(--step-hero) !important; max-width: 16ch; margin: 0 auto; }
+.vtr-frase .elementor-widget-text-editor { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); line-height: 1.35; max-width: 34ch; margin: 0 auto; color: #dfe8d9; }
+
+.vtr-giardini-foto { display: grid !important; grid-template-columns: 2fr 1fr 1fr; gap: var(--gap) !important; padding: 0 !important; }
+.vtr-giardini-foto img { width: 100%; height: clamp(260px, 38vw, 560px) !important; object-fit: cover; border-radius: var(--r); display: block; }
+
+.vtr-faq { flex-direction: row !important; gap: var(--gap) !important; align-items: flex-start; }
+.vtr-faq > .elementor-widget-heading { flex: 0 0 33%; position: sticky; top: 100px; }
+.vtr-faq > .elementor-widget-accordion, .vtr-faq > .elementor-widget-toggle { flex: 1; }
+.elementor-accordion .elementor-accordion-item, .elementor-toggle .elementor-toggle-item { border: 0 !important; background: var(--surface); border-radius: var(--r); margin-bottom: 8px; overflow: hidden; }
+.elementor-accordion .elementor-tab-title, .elementor-toggle .elementor-tab-title { border: 0 !important; padding: 22px 24px !important; font-family: var(--font); font-size: var(--step-lead); font-weight: 500; }
+.elementor-accordion .elementor-tab-title a, .elementor-toggle .elementor-tab-title a, .elementor-accordion .elementor-tab-title .elementor-accordion-icon, .elementor-toggle .elementor-toggle-icon { color: var(--ink) !important; }
+.elementor-accordion .elementor-tab-content, .elementor-toggle .elementor-tab-content { border: 0 !important; padding: 0 24px 24px !important; font-size: var(--step-body); color: var(--ink); }
+
+.vtr-visita { flex-direction: row !important; gap: var(--gap) !important; padding: var(--section) 0 0 !important; }
+.vtr-visita > * { flex: 1 1 50%; }
+.vtr-visita-testo { background: var(--leaf); color: var(--ink); padding: 40px var(--margin) !important; min-height: 72svh; gap: 20px !important; }
+.vtr-visita-testo .elementor-widget-text-editor { font-size: var(--step-lead); line-height: 1.5; }
+.vtr-visita-testo .elementor-widget-text-editor a { color: var(--ink); }
+.vtr-visita-foto { padding: 0 !important; }
+.vtr-visita-foto .elementor-widget, .vtr-visita-foto .elementor-widget-container { height: 100%; }
+.vtr-visita-foto img { width: 100%; height: 100% !important; object-fit: cover; display: block; }
+
+/* pagine interne fatte con Elementor */
+.vtr-pagina-testa { padding: clamp(56px, 9vw, 140px) var(--margin) 0 !important; gap: 24px !important; }
+.vtr-pagina-testa .elementor-widget-text-editor { font-size: var(--step-lead); line-height: 1.4; max-width: 40ch; }
+.vtr-due { flex-direction: row !important; gap: clamp(24px, 5vw, 80px) !important; align-items: center; }
+.vtr-due > * { flex: 1 1 50%; }
+.vtr-due img { width: 100%; border-radius: var(--r); display: block; }
+.vtr-servizi { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: var(--gap) !important; }
+.vtr-servizio { background: var(--surface); border-radius: var(--r); padding: clamp(24px, 3vw, 40px) !important; gap: 14px !important; min-height: 260px; }
+
+/* ---------- Negozio ---------- */
+.woocommerce-page .site-main, .woocommerce .site-main { max-width: 1440px; margin: 0 auto; padding: clamp(40px, 6vw, 96px) var(--margin) 0; }
+.woocommerce-products-header__title, .woocommerce .product_title, .woocommerce-page h1.entry-title, .page-header .entry-title { font-size: var(--step-hero); margin: 0 0 24px; }
+.woocommerce .term-description, .woocommerce-result-count { color: var(--muted); }
+.woocommerce ul.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 32px 0 0; padding: 0; }
+.woocommerce ul.products::before, .woocommerce ul.products::after { display: none; }
+.woocommerce ul.products li.product, .woocommerce ul.products li.product-category { width: auto !important; margin: 0 !important; float: none !important; background: var(--surface); border-radius: var(--r); overflow: hidden; padding: 0 0 20px; text-align: left; }
+.woocommerce ul.products li.product a img { aspect-ratio: 3 / 4; object-fit: cover; margin: 0 0 16px; border-radius: 0; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title, .woocommerce ul.products li.product-category h2 { font-family: var(--font); font-weight: 500; font-size: var(--step-lead) !important; letter-spacing: -0.01em; padding: 0 20px !important; margin: 0; color: var(--ink); line-height: 1.2; }
+.woocommerce ul.products li.product-category h2 mark { display: none; }
+.woocommerce ul.products li.product .price { display: block; padding: 6px 20px 0; color: var(--ink); font-weight: 700; font-size: var(--step-body); }
+.woocommerce ul.products li.product .button { margin: 14px 20px 0; }
+.woocommerce span.onsale { background: var(--leaf); color: var(--ink); border-radius: var(--r); }
+.woocommerce div.product { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 64px); }
+.woocommerce div.product div.images, .woocommerce div.product div.summary { width: auto !important; float: none !important; margin: 0 !important; }
+.woocommerce div.product div.images img { border-radius: var(--r); }
+.woocommerce div.product .woocommerce-tabs, .woocommerce div.product .related, .woocommerce div.product .upsells { grid-column: 1 / -1; }
+.woocommerce div.product p.price, .woocommerce div.product span.price { color: var(--accent); font-size: var(--step-head); font-weight: 700; letter-spacing: -0.03em; }
+.woocommerce div.product .woocommerce-product-details__short-description { font-size: var(--step-lead); line-height: 1.4; }
+.woocommerce div.product form.cart { display: flex; gap: 12px; align-items: stretch; margin: 28px 0; }
+.woocommerce .quantity .qty { min-height: 52px; width: 88px; border: 0; border-radius: var(--r); background: var(--surface); font: 500 1.125rem var(--font); text-align: center; }
+.woocommerce div.product form.cart .button { min-height: 64px; padding: 0 32px; font-size: var(--step-lead); flex: 1; }
+.woocommerce div.product .woocommerce-tabs ul.tabs { padding: 0; margin: 0 0 24px; display: flex; gap: 8px; }
+.woocommerce div.product .woocommerce-tabs ul.tabs::before, .woocommerce div.product .woocommerce-tabs ul.tabs li::before, .woocommerce div.product .woocommerce-tabs ul.tabs li::after { display: none; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li { border: 0; border-radius: var(--r); background: var(--surface); margin: 0; padding: 0; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active { background: var(--ink); }
+.woocommerce div.product .woocommerce-tabs ul.tabs li a { padding: 12px 20px; color: var(--ink); font-weight: 500; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a { color: #fff; }
+.woocommerce div.product .woocommerce-tabs .panel { max-width: 70ch; }
+.woocommerce div.product .woocommerce-tabs .panel h2:first-child { display: none; }
+.woocommerce .product_meta { font-size: .9375rem; color: var(--muted); }
+.woocommerce-breadcrumb { font-size: .9375rem; color: var(--muted); margin-bottom: 24px !important; }
+.woocommerce-breadcrumb a { color: var(--muted); }
+.woocommerce-message, .woocommerce-info, .woocommerce-error { border: 0 !important; border-radius: var(--r); background: var(--surface) !important; color: var(--ink); }
+.woocommerce-message::before, .woocommerce-info::before { color: var(--accent); }
+.vtr-prenota-box { background: var(--surface); border-radius: var(--r); padding: clamp(28px, 4vw, 56px); margin-top: 24px; display: grid; gap: 16px; justify-items: start; }
+.vtr-prenota-box h2 { font-size: var(--step-head); }
+.vtr-prenota-box p { font-size: var(--step-lead); line-height: 1.4; margin: 0; max-width: 40ch; }
+.wc-block-cart, .wc-block-checkout { font-family: var(--font); }
+
+/* ---------- Telefono ---------- */
+@media (max-width: 960px) {
+  .vtr-menu-btn { display: inline-flex; align-items: center; }
+  .vtr-menu { display: none; position: absolute; left: 0; right: 0; top: var(--testata); background: var(--bg); padding: 16px var(--margin) 28px; }
+  .vtr-testa.is-aperta .vtr-menu { display: block; }
+  .vtr-menu ul { flex-direction: column; gap: 16px; }
+  .vtr-menu a { font-size: 1.375rem; }
+  .vtr-azioni .vtr-btn { display: none; }
+  .vtr-piede-colonne { grid-template-columns: 1fr 1fr; }
+  .vtr-piede-contatti { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .vtr-hero-foto { grid-template-columns: 1fr 1fr; }
+  .vtr-hero-foto > .elementor-widget:nth-child(3) { display: none; }
+  .vtr-piante .woocommerce ul.products, .woocommerce ul.products { grid-template-columns: 1fr 1fr; }
+  .vtr-ulisse, .vtr-modi, .vtr-faq, .vtr-visita, .vtr-due { flex-direction: column !important; }
+  .vtr-ulisse-foto { height: 360px; }
+  .vtr-modo, .vtr-visita-testo { min-height: 0; }
+  .vtr-visita-foto { height: 400px; }
+  .vtr-faq > .elementor-widget-heading { position: static; }
+  .vtr-giardini-foto { grid-template-columns: 1fr 1fr; }
+  .vtr-giardini-foto > :first-child { grid-column: 1 / -1; }
+  .vtr-servizi { grid-template-columns: 1fr; }
+  .woocommerce div.product { grid-template-columns: 1fr; }
+  .vtr-frase h2 { font-size: 2.5rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vtr-btn, .elementor-button { transition: none; } }
+
+/* WooCommerce: bottoni "alt" con il verde del vivaio, non il viola di default */
+.woocommerce button.button.alt, .woocommerce a.button.alt, .woocommerce input.button.alt,
+.woocommerce #respond input#submit.alt, .woocommerce .single_add_to_cart_button,
+.wc-block-components-button:not(.is-link) {
+  background: var(--accent) !important; color: #fff !important; border: 0 !important;
+  border-radius: 999px !important; padding: 0.95em 1.8em !important; font-weight: 500;
+}
+.woocommerce button.button.alt:hover, .woocommerce a.button.alt:hover,
+.woocommerce .single_add_to_cart_button:hover, .wc-block-components-button:not(.is-link):hover {
+  background: var(--accent-hover) !important;
+}
+/* Categoria senza prodotti: resta solo il box "prenota su WhatsApp" */
+.tax-product_cat .woocommerce-no-products-found { display: none; }
