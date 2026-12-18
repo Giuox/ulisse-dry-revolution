@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivai Torre Rosada Garden · Il vivaio di Scicli</title>
+<meta name="description" content="Vivaio a Scicli: siepi, ulivi, piante fiorite, aromatiche, da frutto e il prato Ulisse. Scegli online, prenota e ritira in vivaio.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ulivo.webp" as="image">
+<style>
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('../assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --fondo: #fbfbf8; --fondo-2: #f0f0e9; --inchiostro: #121410; --tenue: #5e6359; --verde: #1f6b2a; --foglia: #9bdc6e; --notte: #0f1510; --m: clamp(20px, 3.2vw, 48px); --r: 22px; }
+* { box-sizing: border-box; }
+html { background: var(--fondo); color: var(--inchiostro); font: 400 18px/1.5 'General Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; margin: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--verde); color: #fff; font: 500 17px/1 'General Sans', sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; white-space: nowrap; }
+.btn:hover { background: #26802f; transform: translateY(-1px); }
+.btn:active { transform: scale(.97); }
+.btn--chiaro { background: var(--fondo-2); color: var(--inchiostro); }
+.btn--chiaro:hover { background: #e6e6dd; }
+.link { color: var(--verde); font-weight: 500; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 5px; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+.sez { padding: clamp(96px, 14vh, 176px) var(--m); }
+.sez > h2, .testa-sez h2 { font-size: clamp(2.8rem, 6vw, 6rem); max-width: 14ch; }
+.testa-sez { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+.testa-sez p { color: var(--tenue); max-width: 40ch; margin: 0; }
+
+/* testata */
+.avviso { background: var(--notte); color: #fff; text-align: center; font-size: 14px; padding: 10px var(--m); }
+.avviso a { color: var(--foglia); }
+.testa { position: sticky; top: 0; z-index: 20; height: 68px; padding: 0 var(--m); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: rgb(251 251 248 / .95); }
+.marchio { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.marchio b { font-weight: 700; font-size: 20px; letter-spacing: -0.04em; }
+.marchio span { font-size: 13px; color: var(--tenue); margin-top: 3px; }
+.testa nav { display: flex; gap: 28px; font-size: 15px; align-items: center; }
+.testa nav a { text-decoration: none; }
+.testa nav a:hover { color: var(--verde); }
+.cerca { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--fondo-2); color: var(--tenue); font-size: 15px; min-width: 220px; }
+.cerca input { border: 0; background: none; font: inherit; color: var(--inchiostro); width: 100%; }
+.cerca input:focus { outline: none; }
+.borsa { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--inchiostro); color: #fff; text-decoration: none; font-size: 15px; }
+.borsa b { min-width: 20px; height: 20px; border-radius: 9px; background: var(--foglia); color: var(--inchiostro); display: grid; place-items: center; font-size: 12px; }
+
+/* 1 · apertura: testo a sinistra, il vivaio che scorre a destra */
+.apre { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 64px); padding: clamp(40px, 6vh, 72px) var(--m) 0; min-height: calc(100svh - 108px); }
+.apre-testo { display: flex; flex-direction: column; justify-content: center; padding-bottom: 48px; }
+.apre h1 { font-size: clamp(3.2rem, 6.2vw, 7.4rem); letter-spacing: -0.06em; line-height: .88; }
+.apre .sotto { font-size: clamp(1.1rem, 1.5vw, 1.4rem); color: var(--tenue); max-width: 36ch; margin: 28px 0 34px; }
+.apre .azioni { display: flex; gap: 12px; flex-wrap: wrap; }
+.fatti { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 48px; font-size: 15px; color: var(--tenue); }
+.fatti b { display: block; color: var(--inchiostro); font-size: 17px; font-weight: 500; }
+.muro { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: calc(100svh - 150px); min-height: 560px; overflow: hidden; border-radius: var(--r) var(--r) 0 0; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); } /* taste-skill-ignore: dissolvenza del muro di foto */
+.colonna { display: flex; flex-direction: column; gap: 12px; animation: sale 60s linear infinite; }
+.colonna:nth-child(2) { animation-duration: 75s; animation-direction: reverse; }
+.colonna figure { margin: 0; position: relative; }
+.colonna img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; }
+.colonna figcaption { position: absolute; left: 12px; bottom: 12px; background: rgb(15 21 16 / .72); color: #fff; font-size: 13px; padding: 5px 11px; border-radius: 99px; }
+.muro:hover .colonna { animation-play-state: paused; }
+@keyframes sale { to { transform: translateY(-50%); } }
+
+/* 2 · cosa cresce: indice delle categorie */
+.indice { list-style: none; margin: 0; padding: 0; }
+.indice li a { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 24px; align-items: center; padding: 22px 0; text-decoration: none; background: linear-gradient(var(--fondo-2), var(--fondo-2)) top / 100% 1px no-repeat; transition: padding .3s, color .3s; } /* taste-skill-ignore: separatore dell'elenco */
+.indice li a:hover { padding-left: 16px; color: var(--verde); }
+.indice b { font-size: clamp(1.7rem, 3vw, 2.9rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.indice span { color: var(--tenue); }
+.indice i { font-style: normal; font-size: 15px; font-weight: 500; color: var(--verde); white-space: nowrap; }
+.anteprima { position: fixed; left: 0; top: 0; z-index: 30; width: 260px; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; pointer-events: none; opacity: 0; scale: .9; transition: opacity .25s, scale .25s; }
+.anteprima.su { opacity: 1; scale: 1; }
+.anteprima img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 3 · dove la metti */
+.trova { background: var(--fondo-2); border-radius: 36px; margin: 0 var(--m); padding: clamp(40px, 6vw, 88px); }
+.trova h2 { font-size: clamp(2.6rem, 5.4vw, 5.4rem); max-width: 16ch; }
+.trova > p { color: var(--tenue); margin: 18px 0 32px; max-width: 44ch; }
+.scelte { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.scelte button { height: 50px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--fondo); font: 500 16px/1 'General Sans', sans-serif; color: var(--inchiostro); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.scelte button:hover { transform: translateY(-1px); }
+.scelte button[aria-pressed="true"] { background: var(--inchiostro); color: #fff; }
+.risultati { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.risultato { background: var(--fondo); border-radius: var(--r); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: transform .35s; animation: entra .5s cubic-bezier(.2,.7,.2,1) both; }
+.risultato:nth-child(2) { animation-delay: .07s; } .risultato:nth-child(3) { animation-delay: .14s; }
+.risultato:hover { transform: translateY(-4px); }
+.risultato img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.risultato div { padding: 20px 22px 24px; }
+.risultato h3 { font-size: 26px; letter-spacing: -0.035em; }
+.risultato p { color: var(--tenue); margin: 6px 0 14px; font-size: 16px; }
+@keyframes entra { from { opacity: 0; translate: 0 18px; } }
+
+/* 4 · Ulisse */
+.ulisse { margin: clamp(96px, 14vh, 176px) var(--m) 0; background: var(--notte); color: #eef1e8; border-radius: 36px; display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; min-height: 640px; }
+.ulisse-testo { padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: center; }
+.ulisse h2 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); }
+.ulisse p { color: #b5bfae; max-width: 38ch; margin: 22px 0 0; }
+.ulisse .prezzo { color: #eef1e8; font-size: 20px; margin: 28px 0 28px; }
+.ulisse .prezzo b { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; color: var(--foglia); }
+.ulisse .btn { background: var(--foglia); color: var(--notte); }
+.ulisse canvas { width: 100%; height: 100%; min-height: 420px; }
+
+/* 5 · prenota e ritira */
+.ritira { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ritira div { background: var(--fondo-2); border-radius: var(--r); padding: 28px; }
+.ritira b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 8px; }
+.ritira span { color: var(--tenue); }
+
+/* 6 · servizi */
+.servizi { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.servizio { position: relative; border-radius: var(--r); overflow: hidden; min-height: 300px; color: #fff; display: flex; align-items: end; text-decoration: none; }
+.servizio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.2,.7,.2,1); }
+.servizio:hover img { scale: 1.04; }
+.servizio::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .62), rgb(0 0 0 / 0) 60%); } /* taste-skill-ignore: velo per leggere sulla foto */
+.servizio div { position: relative; z-index: 1; padding: 28px; }
+.servizio h3 { font-size: clamp(1.8rem, 2.6vw, 2.6rem); }
+.servizio p { margin: 8px 0 0; max-width: 36ch; opacity: .9; }
+.servizio--grande { grid-row: span 2; min-height: 620px; }
+
+/* 7 · Francesco */
+.chi { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.chi img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
+.chi blockquote { margin: 0; font-size: clamp(1.6rem, 2.4vw, 2.3rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; max-width: 26ch; }
+.chi p { color: var(--tenue); max-width: 52ch; margin: 24px 0 0; }
+.chi .firma { color: var(--inchiostro); font-weight: 500; margin-top: 20px; }
+
+/* 8 · vieni in vivaio */
+.visita { background: var(--verde); color: #fff; margin: 0 var(--m); border-radius: 36px; padding: clamp(40px, 6vw, 88px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; }
+.visita h2 { font-size: clamp(2.8rem, 6vw, 6rem); }
+.visita dl { margin: 0; display: grid; gap: 18px; }
+.visita dt { font-size: 14px; opacity: .75; }
+.visita dd { margin: 2px 0 0; font-size: 20px; font-weight: 500; }
+.visita a { text-decoration: none; }
+.visita a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.visita .btn { background: #fff; color: var(--verde); margin-top: 8px; justify-self: start; }
+
+.piede { padding: clamp(80px, 12vh, 140px) var(--m) 40px; }
+.piede strong { display: block; font-size: clamp(4rem, 13.5vw, 15rem); font-weight: 600; letter-spacing: -0.065em; line-height: .8; }
+.piede-righe { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--tenue); font-size: 15px; margin-top: 40px; }
+.piede-righe nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+[data-entra] { opacity: 0; translate: 0 28px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); }
+[data-entra].dentro { opacity: 1; translate: 0 0; }
+
+@media (max-width: 1100px) { .cerca { display: none; } }
+@media (max-width: 860px) {
+  .testa nav a:not(.borsa) { display: none; }
+  .apre, .ulisse, .chi, .visita, .servizi { grid-template-columns: 1fr; }
+  .muro { height: 520px; min-height: 0; }
+  .indice li a { grid-template-columns: 1fr auto; }
+  .indice span { display: none; }
+  .risultati, .ritira { grid-template-columns: 1fr; }
+  .servizio--grande { grid-row: auto; min-height: 380px; }
+  .ulisse canvas { min-height: 340px; }
+  .anteprima { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .colonna { animation: none; }
+  [data-entra] { opacity: 1; translate: none; transition: none; }
+  .risultato { animation: none; }
+}
+</style>
+</head>
+<body>
+<p class="avviso">Scegli online, prenota e ritira in vivaio a Scicli. Il prato Ulisse arriva anche a casa. <a href="#visita">Come arrivare</a></p>
+<header class="testa">
+  <a class="marchio" href="#"><b>Torre Rosada</b><span>Vivai · Scicli</span></a>
+  <label class="cerca"><span aria-hidden="true">Cerca</span><input type="search" placeholder="ulivo, siepe, rosmarino…" aria-label="Cerca una pianta"></label>
+  <nav aria-label="Principale">
+    <a href="#piante">Piante</a><a href="#ulisse">Prato Ulisse</a><a href="#servizi">Giardini</a><a href="#chi">Il vivaio</a><a href="#visita">Contatti</a>
+    <a class="borsa" href="#">Prenotazioni <b data-conta>0</b></a>
+  </nav>
+</header>
+
+<main>
+  <section class="apre" aria-labelledby="t1">
+    <div class="apre-testo">
+      <h1 id="t1">Il vivaio di Scicli, anche online.</h1>
+      <p class="sotto">Siepi, ulivi, piante fiorite, aromatiche e da frutto, coltivate nelle nostre serre in contrada Papazza. Le scegli da qui, le prenoti e passi a ritirarle.</p>
+      <div class="azioni"><a class="btn" href="#piante">Sfoglia le piante</a><a class="btn btn--chiaro" href="#ulisse">Il prato Ulisse</a></div>
+      <div class="fatti">
+        <span><b>Coltivate da noi</b>nelle serre di Scicli</span>
+        <span><b>Prenota e ritira</b>senza giri a vuoto</span>
+        <span><b>Consigli dal vivaista</b>al telefono e su WhatsApp</span>
+      </div>
+    </div>
+    <div class="muro" aria-label="Foto dal vivaio">
+      <div class="colonna">
+        <figure><img src="img/ulivo.webp" alt="Ulivo in vaso nel vivaio" width="800" height="800"><figcaption>Ulivi</figcaption></figure>
+        <figure><img src="img/fiorite-s.webp" alt="Una serra piena di stelle di Natale rosse" width="560" height="749"><figcaption>Stelle di Natale</figcaption></figure>
+        <figure><img src="img/frutto-s.webp" alt="Limone in vaso con i frutti" width="560" height="751"><figcaption>Agrumi</figcaption></figure>
+        <figure><img src="img/topiarie-s.webp" alt="Piante potate a spirale nella serra" width="560" height="756"><figcaption>Sempreverdi</figcaption></figure>
+        <figure><img src="img/ulivo.webp" alt="" width="800" height="800" aria-hidden="true"><figcaption>Ulivi</figcaption></figure>
+        <figure><img src="img/fiorite-s.webp" alt="" width="560" height="749" aria-hidden="true"><figcaption>Stelle di Natale</figcaption></figure>
+        <figure><img src="img/frutto-s.webp" alt="" width="560" height="751" aria-hidden="true"><figcaption>Agrumi</figcaption></figure>
+        <figure><img src="img/topiarie-s.webp" alt="" width="560" height="756" aria-hidden="true"><figcaption>Sempreverdi</figcaption></figure>
+      </div>
+      <div class="colonna">
+        <figure><img src="img/seminiere-s.webp" alt="Seminiere di prato Ulisse in vivaio" width="560" height="753"><figcaption>Prato Ulisse</figcaption></figure>
+        <figure><img src="img/azalee-s.webp" alt="Azalee fiorite" width="560" height="748"><figcaption>Fiorite</figcaption></figure>
+        <figure><img src="img/rampicanti-s.webp" alt="Fiore di passiflora" width="560" height="753"><figcaption>Rampicanti</figcaption></figure>
+        <figure><img src="img/palme-s.webp" alt="Palme in vaso nella serra" width="560" height="748"><figcaption>Palme</figcaption></figure>
+        <figure><img src="img/seminiere-s.webp" alt="" width="560" height="753" aria-hidden="true"><figcaption>Prato Ulisse</figcaption></figure>
+        <figure><img src="img/azalee-s.webp" alt="" width="560" height="748" aria-hidden="true"><figcaption>Fiorite</figcaption></figure>
+        <figure><img src="img/rampicanti-s.webp" alt="" width="560" height="753" aria-hidden="true"><figcaption>Rampicanti</figcaption></figure>
+        <figure><img src="img/palme-s.webp" alt="" width="560" height="748" aria-hidden="true"><figcaption>Palme</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez" id="piante" aria-labelledby="t2">
+    <div class="testa-sez"><h2 id="t2" data-entra>Cosa cresce in vivaio</h2><p data-entra>Tredici famiglie di piante, tutte da vedere dal vivo. Le foto sono scattate qui, tra le nostre serre.</p></div>
+    <ul class="indice" data-indice>
+      <li><a href="#" data-foto="img/siepi-s.webp"><b>Siepi</b><span>Schermanti e resistenti, per chiudere e proteggere.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/bordure-s.webp"><b>Bordure</b><span>Siepi basse, verdi e fiorite, per disegnare i confini.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/sempreverdi-s.webp"><b>Sempreverdi e ulivi</b><span>Alberi e piante verdi tutto l'anno, anche potate in forma.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/frutto-s.webp"><b>Piante da frutto</b><span>Agrumi e alberi da frutta.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/fiorite-s.webp"><b>Piante fiorite</b><span>Colore per il balcone e il giardino, stagione per stagione.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/rampicanti-s.webp"><b>Rampicanti</b><span>Per pergolati, muri e ringhiere, molte fioriscono.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/aromatiche-s.webp"><b>Aromatiche</b><span>Aromi per la cucina, l'orto e il balcone.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/grasse-s.webp"><b>Piante grasse</b><span>Cactus e succulente.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/appartamento-s.webp"><b>Piante da interno</b><span>Per arredare la casa.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/strane-s.webp"><b>Piante particolari</b><span>L'insolito: carnivore e piante rare.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/regalo-s.webp"><b>Composizioni regalo</b><span>Per occasioni e anniversari, preparate in vivaio.</span><i>Vedi ›</i></a></li>
+      <li><a href="#ulisse" data-foto="img/prato-s.webp"><b>Prato e tappezzanti</b><span>Il prato Ulisse e le piantine tappezzanti.</span><i>Vedi ›</i></a></li>
+      <li><a href="#" data-foto="img/terricci-s.webp"><b>Terricci, concimi e semi</b><span>Per rinvasare, nutrire e seminare.</span><i>Vedi ›</i></a></li>
+    </ul>
+    <div class="anteprima" data-anteprima aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="trova" aria-labelledby="t3">
+    <h2 id="t3">Dove la vuoi mettere?</h2>
+    <p>Dicci dove, ti mostriamo da dove partire. Per il resto c'è il vivaista: chiamalo o scrivigli.</p>
+    <div class="scelte" role="group" aria-label="Scegli il posto" data-scelte>
+      <button type="button" aria-pressed="true" data-posto="balcone">Balcone al sole</button>
+      <button type="button" aria-pressed="false" data-posto="giardino">Giardino</button>
+      <button type="button" aria-pressed="false" data-posto="casa">Dentro casa</button>
+      <button type="button" aria-pressed="false" data-posto="confine">Un confine da chiudere</button>
+      <button type="button" aria-pressed="false" data-posto="piscina">Bordo piscina</button>
+      <button type="button" aria-pressed="false" data-posto="regalo">Un regalo</button>
+    </div>
+    <div class="risultati" data-risultati aria-live="polite"></div>
+  </section>
+
+  <section class="ulisse" id="ulisse" aria-labelledby="t4">
+    <div class="ulisse-testo">
+      <h2 id="t4" data-entra>Ulisse, il prato fatto da noi.</h2>
+      <p data-entra>Una graminacea vera che resta verde con poca acqua, anche su terreni calcarei e salini. Arriva a casa in seminiere da 84 piantine, pronte da trapiantare.</p>
+      <p class="prezzo"><b>22,00 €</b> a seminiera · da 19,80 € con 10 o più</p>
+      <div><a class="btn" href="../proposte/c-oggetto.html">Scopri Ulisse e ordina</a></div>
+    </div>
+    <canvas data-3d aria-label="La seminiera Ulisse da 84 piantine in 3D, si può girare trascinando"></canvas>
+  </section>
+
+  <section class="sez" aria-labelledby="t5">
+    <div class="testa-sez"><h2 id="t5" data-entra>Prenota online, ritira in vivaio</h2><p data-entra>Le piante sono vive e cambiano ogni settimana: per questo le prenoti qui e le prendi da noi, scelte una per una.</p></div>
+    <div class="ritira">
+      <div data-entra><b>Scegli</b><span>Sfoglia le piante e aggiungi alla prenotazione quelle che ti piacciono.</span></div>
+      <div data-entra><b>Ti confermiamo</b><span>Il vivaio ti scrive su WhatsApp per la disponibilità e il giorno del ritiro.</span></div>
+      <div data-entra><b>Passi a prenderle</b><span>In contrada Papazza, a Scicli. Le trovi pronte, con i consigli per piantarle.</span></div>
+    </div>
+  </section>
+
+  <section class="sez" id="servizi" aria-labelledby="t6" style="padding-top:0">
+    <div class="testa-sez"><h2 id="t6" data-entra>Facciamo anche il giardino</h2><p data-entra>Dalla scelta delle piante alla posa del prato: il vivaio progetta e realizza giardini, e se ne prende cura.</p></div>
+    <div class="servizi">
+      <a class="servizio servizio--grande" href="#"><img src="../assets/img/giardini/piscina-ulivi.webp" alt="Giardino con piscina e prato Ulisse realizzato per un cliente" width="1024" height="683" loading="lazy"><div><h3>Realizzazione giardini</h3><p>Prato, siepi, alberi e aiuole, pensati per il sole e i terreni del sud.</p></div></a>
+      <a class="servizio" href="#"><img src="img/ulivi-s.webp" alt="Ulivi in vaso in vivaio" width="560" height="755" loading="lazy"><div><h3>Giardinaggio e cura</h3><p>Potature, rinvasi e manutenzione.</p></div></a>
+      <a class="servizio" href="#"><img src="img/terricci-s.webp" alt="Terricci e concimi in vivaio" width="560" height="746" loading="lazy"><div><h3>Terricci e concimi</h3><p>Il prodotto giusto per ogni pianta, con il consiglio su come usarlo.</p></div></a>
+    </div>
+  </section>
+
+  <section class="sez chi" id="chi" aria-labelledby="t7">
+    <img data-entra src="img/francesco.webp" alt="Francesco, il vivaista, seduto tra le piante della serra" width="566" height="597" loading="lazy">
+    <div>
+      <h2 id="t7" class="visually-hidden" style="position:absolute;left:-9999px">Il vivaio</h2>
+      <blockquote data-entra>«Non vendiamo piante, vendiamo sogni.»</blockquote>
+      <p data-entra>Sono cresciuto tra la campagna e il paese, sempre in mezzo alla natura. Finiti gli studi ho capito che il mio lavoro sarebbe stato far crescere piante. Il vivaio è nato così: con passione e dedizione, dove ogni pianta ha la sua storia e le sue origini.</p>
+      <p class="firma" data-entra>Francesco, Vivai Torre Rosada Garden</p>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="t8">
+    <div><h2 id="t8" data-entra>Vieni a trovarci in vivaio</h2></div>
+    <dl>
+      <div><dt>Dove</dt><dd>Contrada Papazza, 97018 Scicli (RG)</dd></div>
+      <div><dt>Telefono e WhatsApp</dt><dd><a href="tel:+393487782498">+39 348 778 2498</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:vivaitorrerosadagarden@gmail.com">vivaitorrerosadagarden@gmail.com</a></dd></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Vivai+Torre+Rosada+Garden+Contrada+Papazza+Scicli" target="_blank" rel="noopener">Apri in Maps</a>
+    </dl>
+  </section>
+</main>
+
+<footer class="piede">
+  <strong>Torre Rosada</strong>
+  <div class="piede-righe">
+    <span>Az. Agr. Torre Rosada · P. IVA 01694270883</span>
+    <nav aria-label="Social"><a href="https://www.facebook.com/torrerosada">Facebook</a><a href="https://www.tiktok.com/@vivaitorrerosadagarden">TikTok</a><a href="#">Privacy</a></nav>
+    <span>Direzione per il restyling · prototipo</span>
+  </div>
+</footer>
+
+<script type="module">
+import { seminiera } from '../proposte/lib/seminiera3d.js';
+import { entrate } from '../proposte/lib/scorri.js';
+
+// anteprima della foto che segue il cursore sull'indice
+const ant = document.querySelector('[data-anteprima]'), antImg = ant.querySelector('img');
+let x = 0, y = 0, ax = 0, ay = 0, giro = 0;
+const segui = () => { ax += (x - ax) * 0.18; ay += (y - ay) * 0.18; ant.style.translate = `${ax + 28}px ${ay - 160}px`; giro = ant.classList.contains('su') ? requestAnimationFrame(segui) : 0; };
+document.querySelectorAll('[data-indice] a').forEach((a) => {
+  a.addEventListener('mouseenter', (e) => { antImg.src = a.dataset.foto; x = ax = e.clientX; y = ay = e.clientY; ant.classList.add('su'); if (!giro) giro = requestAnimationFrame(segui); });
+  a.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+  a.addEventListener('mouseleave', () => ant.classList.remove('su'));
+});
+
+// dove la metti: tre famiglie da cui partire
+const famiglie = {
+  siepi: ['Siepi', 'Schermanti e resistenti, per chiudere e proteggere.', 'img/siepi-s.webp'],
+  bordure: ['Bordure', 'Siepi basse, verdi e fiorite.', 'img/bordure-s.webp'],
+  sempreverdi: ['Sempreverdi e ulivi', 'Verdi tutto l\'anno, anche potati in forma.', 'img/sempreverdi-s.webp'],
+  frutto: ['Piante da frutto', 'Agrumi e alberi da frutta.', 'img/frutto-s.webp'],
+  fiorite: ['Piante fiorite', 'Colore stagione per stagione.', 'img/fiorite-s.webp'],
+  rampicanti: ['Rampicanti', 'Per pergolati, muri e ringhiere.', 'img/rampicanti-s.webp'],
+  aromatiche: ['Aromatiche', 'Aromi per la cucina e il balcone.', 'img/aromatiche-s.webp'],
+  grasse: ['Piante grasse', 'Cactus e succulente, poca acqua.', 'img/grasse-s.webp'],
+  casa: ['Piante da interno', 'Per arredare la casa.', 'img/appartamento-s.webp'],
+  strane: ['Piante particolari', 'Carnivore e piante rare.', 'img/strane-s.webp'],
+  regalo: ['Composizioni regalo', 'Preparate in vivaio per le occasioni.', 'img/regalo-s.webp'],
+  ulisse: ['Prato Ulisse', 'Verde con poca acqua, anche al sole pieno.', 'img/prato-s.webp'],
+  palme: ['Palme', 'L\'aria del sud attorno all\'acqua.', 'img/palme-s.webp'],
+};
+const posti = {
+  balcone: ['fiorite', 'aromatiche', 'grasse'],
+  giardino: ['sempreverdi', 'frutto', 'ulisse'],
+  casa: ['casa', 'strane', 'grasse'],
+  confine: ['siepi', 'bordure', 'rampicanti'],
+  piscina: ['ulisse', 'palme', 'grasse'],
+  regalo: ['regalo', 'fiorite', 'strane'],
+};
+const ris = document.querySelector('[data-risultati]');
+const mostra = (p) => {
+  ris.innerHTML = posti[p].map((k) => {
+    const [n, d, f] = famiglie[k];
+    return `<a class="risultato" href="${k === 'ulisse' ? '#ulisse' : '#'}"><img src="${f}" alt="" width="560" height="750" loading="lazy"><div><h3>${n}</h3><p>${d}</p><span class="link">${k === 'ulisse' ? 'Ordina online ›' : 'Vedi e prenota ›'}</span></div></a>`;
+  }).join('');
+};
+document.querySelectorAll('[data-scelte] button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-scelte] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  mostra(b.dataset.posto);
+}));
+mostra('balcone');
+
+// la seminiera Ulisse
+const s = seminiera(document.querySelector('[data-3d]'), { cielo: '#c9d8c0', terra: '#0f1510', luce: 3, controluce: '#9bdc6e', opacitaOmbra: 0.45 });
+s.imposta({ giro: -0.8, inclina: 0.66, zoom: 0.6, crescita: 0.8 });
+let t0 = performance.now();
+const gira = (t) => { s.imposta({ giro: -0.8 + (t - t0) / 9000 }); requestAnimationFrame(gira); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(gira);
+
+entrate();
+</script>
+</body>
+</html>
