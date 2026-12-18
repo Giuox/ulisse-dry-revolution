@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: font, colori, header, footer e negozio nello stile del prato Ulisse.
-Version: 1.1.2
+Version: 1.1.3
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -244,7 +244,7 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: clamp(1.75
 .vtr-js .vtr-f-carta h3 a::after { position: absolute; }
 
 .vtr-js .vtr-f-apre .vtr-f-stage { padding: 0 var(--margin) !important; min-height: 0; }
-.vtr-js .vtr-f-apre-foto { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; z-index: 0; grid-column: 1 / -1 !important; grid-row: 1 / -1 !important; aspect-ratio: auto; border-radius: 0; will-change: clip-path; clip-path: inset(18% 34% round 14px); }
+.vtr-js .vtr-f-apre-foto { position: absolute !important; inset: 0 calc(-1 * var(--margin)); width: calc(100% + 2 * var(--margin)) !important; height: 100% !important; max-width: none !important; z-index: 0; grid-column: 1 / -1 !important; grid-row: 1 / -1 !important; aspect-ratio: auto; border-radius: 0; will-change: clip-path; clip-path: inset(18% 34% round 14px); }
 .vtr-js .vtr-f-apre-foto::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / var(--velo, 0)); }
 .vtr-js .vtr-f-lato { will-change: transform, opacity; }
 .vtr-js .e-con.vtr-f-finale { position: absolute !important; left: var(--margin); right: var(--margin); bottom: clamp(32px, 8vh, 80px); color: #fff; opacity: 0; visibility: hidden; z-index: 2; width: auto !important; }
