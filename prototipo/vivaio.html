@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Vivai Torre Rosada Garden · il vivaio di Scicli</title>
+<meta name="description" content="Vivaio in contrada Papazza a Scicli: siepi, ulivi, piante fiorite, aromatiche e da frutto, e il prato Ulisse che produciamo noi.">
+<link rel="preload" href="assets/fonts/general-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/film.css">
+<style>
+/* Solo per la home del vivaio: tre foto verticali al posto di una orizzontale, le piante in verticale con il nome */
+.f-hero-media.tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.f-hero-media.tre img { position: static; }
+.vivaio-piante .f-giostra figure { aspect-ratio: 3 / 4; display: flex; flex-direction: column; }
+.vivaio-piante .f-giostra img { flex: 1; min-height: 0; }
+.vivaio-piante figcaption { padding: 14px 18px; font-size: var(--step-lead); font-weight: 500; }
+.js .vivaio-piante { height: 330svh; }
+.js .vivaio-piante .f-giostra figure { aspect-ratio: 3 / 4; }
+.f-frase .francesco { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; }
+.f-frase h2 { font-size: var(--step-hero); max-width: 18ch; }
+.giardini-row .cta-main { background: var(--field-1); }
+.giardini-row .cta-foto { height: 100%; border-radius: var(--r); overflow: hidden; }
+.giardini-row .cta-foto img { width: 100%; height: 100%; object-fit: cover; }
+.visita { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--section); }
+.visita-testo { background: var(--leaf); padding: 40px var(--margin); display: flex; flex-direction: column; min-height: 80svh; }
+.visita-testo h2 { font-size: var(--step-hero); max-width: 9ch; }
+.visita dl { margin: auto 0 0; display: grid; gap: 20px; }
+.visita dt { font-size: var(--step-small); }
+.visita dd { margin: 4px 0 0; font-size: var(--step-lead); font-weight: 500; overflow-wrap: anywhere; }
+.visita dd a { color: inherit; }
+.visita .btn { margin-top: 32px; align-self: flex-start; }
+.visita-foto { min-height: 80svh; overflow: hidden; }
+.visita-foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) {
+  .f-hero-media.tre { grid-template-columns: 1fr 1fr; }
+  .f-hero-media.tre img:nth-child(3) { display: none; }
+  .f-frase h2 { font-size: 2.4rem; }
+  .visita { grid-template-columns: 1fr; }
+  .visita-testo, .visita-foto { min-height: 0; }
+  .visita-foto { height: 420px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header site-header--sopra">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="container bar">
+    <a class="wordmark" href="vivaio.html" aria-label="Vivai Torre Rosada Garden, home">
+      <span>Vivai Torre Rosada<small>Garden · Scicli</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Principale">
+      <a href="#piante">Piante</a>
+      <a href="index.html">Prato Ulisse</a>
+      <a href="risultati.html">Giardini</a>
+      <a href="#domande">Domande</a>
+      <a href="#visita">Contatti</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://wa.me/393487782498?text=Ciao%2C%20vorrei%20prenotare%20delle%20piante" rel="noopener">Prenota</a>
+      <a class="cart-link" href="carrello.html" aria-label="Carrello"><span aria-hidden="true">Carrello</span> <span class="cart-count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+
+  <section class="f-hero" data-film="hero">
+    <div class="f-hero-media tre" data-f-media>
+      <img src="vivaio/img/fiorite.webp" alt="Una serra piena di stelle di Natale rosse" width="928" height="1241" fetchpriority="high">
+      <img src="vivaio/img/ulivi.webp" alt="Ulivi in vaso nel vivaio" width="1100" height="1484">
+      <img src="vivaio/img/azalee.webp" alt="Azalee fiorite" width="1100" height="1469">
+    </div>
+    <div class="f-hero-copy" data-f-copy>
+      <h1>Il vivaio di Scicli</h1>
+      <p class="f-lead">Siepi, ulivi, piante fiorite, aromatiche e da frutto, in contrada Papazza. E il prato Ulisse, che produciamo noi.</p>
+      <div class="f-azioni">
+        <a class="btn btn--lg" href="#piante">Guarda le piante</a>
+        <a class="f-link" href="index.html">Il prato Ulisse</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="f-giardini vivaio-piante" id="piante" data-film="giardini" aria-labelledby="piante-h">
+    <div class="f-stage">
+      <div class="f-giardini-testa">
+        <h2 id="piante-h">Le nostre piante</h2>
+        <a class="f-link" href="https://wa.me/393487782498?text=Ciao%2C%20vorrei%20prenotare%20delle%20piante" rel="noopener">Prenota su WhatsApp</a>
+      </div>
+      <div class="f-giostra" data-f-giostra>
+        <figure><img data-src="vivaio/img/siepi-s.webp" alt="" width="560" height="755"><figcaption>Siepi</figcaption></figure>
+        <figure><img data-src="vivaio/img/bordure-s.webp" alt="" width="560" height="752"><figcaption>Bordure</figcaption></figure>
+        <figure><img data-src="vivaio/img/sempreverdi-s.webp" alt="" width="560" height="754"><figcaption>Sempreverdi</figcaption></figure>
+        <figure><img data-src="vivaio/img/ulivo.webp" alt="" width="800" height="800"><figcaption>Ulivi</figcaption></figure>
+        <figure><img data-src="vivaio/img/frutto-s.webp" alt="" width="560" height="751"><figcaption>Piante da frutto</figcaption></figure>
+        <figure><img data-src="vivaio/img/fiorite-s.webp" alt="" width="560" height="749"><figcaption>Piante fiorite</figcaption></figure>
+        <figure><img data-src="vivaio/img/rampicanti-s.webp" alt="" width="560" height="753"><figcaption>Rampicanti</figcaption></figure>
+        <figure><img data-src="vivaio/img/aromatiche-s.webp" alt="" width="560" height="756"><figcaption>Aromatiche</figcaption></figure>
+        <figure><img data-src="vivaio/img/grasse-s.webp" alt="" width="560" height="750"><figcaption>Piante grasse</figcaption></figure>
+        <figure><img data-src="vivaio/img/appartamento-s.webp" alt="" width="560" height="756"><figcaption>Da appartamento</figcaption></figure>
+        <figure><img data-src="vivaio/img/strane-s.webp" alt="" width="560" height="753"><figcaption>Piante strane</figcaption></figure>
+        <figure><img data-src="vivaio/img/regalo-s.webp" alt="" width="560" height="756"><figcaption>Composizioni regalo</figcaption></figure>
+        <figure><img data-src="vivaio/img/terricci-s.webp" alt="" width="560" height="746"><figcaption>Terricci e concimi</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" aria-label="Come si compra">
+    <div class="plan plan--main" data-reveal>
+      <h2 class="plan-name">Il prato Ulisse</h2>
+      <p class="plan-for">Lo produciamo noi e lo spediamo a casa, in seminiere da 84 piantine.</p>
+      <div class="plan-foot">
+        <p class="plan-price"><span>da 19,80 €</span><span class="plan-per">a seminiera</span></p>
+        <a class="btn btn--dark btn--lg" href="index.html">Scopri Ulisse</a>
+      </div>
+      <p class="plan-incl">22,00 € la singola seminiera, 20,90 € da 5, 19,80 € da 10. Spedizione gratuita sopra i 150 €.</p>
+    </div>
+    <div class="plan plan--alt" data-reveal>
+      <h2 class="plan-name">Tutte le altre piante</h2>
+      <p class="plan-for">Le prenoti e le ritiri in vivaio.</p>
+      <div class="plan-foot">
+        <p class="plan-price">In vivaio<span class="plan-per">prenota e ritira</span></p>
+        <a class="btn btn--lg" href="https://wa.me/393487782498?text=Ciao%2C%20vorrei%20prenotare%20delle%20piante" rel="noopener">Prenota su WhatsApp</a>
+      </div>
+      <p class="plan-incl">Scrivici quali piante vuoi: ti diciamo se ci sono e quando passare.</p>
+    </div>
+  </section>
+
+  <section class="f-frase" data-film="frase" aria-labelledby="frase-h">
+    <div class="f-stage">
+      <img class="francesco" src="vivaio/img/francesco.webp" alt="Francesco tra le piante della serra" width="566" height="597" loading="lazy">
+      <h2 id="frase-h" data-f-parole>Non vendiamo piante, vendiamo sogni.</h2>
+      <p>Sono Francesco, il mio vivaio è a Scicli. Ho fatto della mia passione il mio lavoro.</p>
+    </div>
+  </section>
+
+  <section class="cta-row giardini-row" aria-labelledby="giardini-h">
+    <div class="cta-side cta-side--photo"><img src="assets/img/giardini/piscina-portico.webp" alt="" width="1024" height="1382" loading="lazy"></div>
+    <div class="cta-main">
+      <div class="cta-text" data-reveal>
+        <h2 id="giardini-h">Facciamo anche giardini</h2>
+        <p>Giardinaggio e realizzazione di giardini, con le piante del vivaio e il prato Ulisse.</p>
+        <a class="btn btn--lg" href="risultati.html">Guarda i giardini</a>
+      </div>
+      <div class="cta-foto"><img src="assets/img/giardini/piscina-ulivi.webp" alt="Giardino con piscina tra gli ulivi e prato Ulisse" width="1024" height="683" loading="lazy"></div>
+    </div>
+    <div class="cta-side cta-side--soil" aria-hidden="true"></div>
+  </section>
+
+  <section class="faq container" id="domande" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="faq-h">Le domande di tutti</h2>
+    <div class="acc">
+      <details name="faq-vivaio"><summary>Spedite anche le piante?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>Solo il prato Ulisse, che arriva in seminiere. Le altre piante si prenotano e si ritirano in vivaio.</p></div></details>
+      <details name="faq-vivaio"><summary>Come prenoto una pianta?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>Scrivici su <a href="https://wa.me/393487782498" rel="noopener">WhatsApp</a> o chiama il +39 348 778 2498. Ti diciamo se la pianta c'è e quando passare a prenderla.</p></div></details>
+      <details name="faq-vivaio"><summary>Avete terricci e concimi?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>Sì: terricci, fertilizzanti e semi.</p></div></details>
+      <details name="faq-vivaio"><summary>Fate anche giardini?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>Sì, giardinaggio e realizzazione di giardini. <a href="risultati.html">Guarda alcuni giardini</a> fatti con il prato Ulisse.</p></div></details>
+      <details name="faq-vivaio"><summary>Dove siete?<span class="pm" aria-hidden="true"></span></summary><div class="acc-body"><p>In contrada Papazza, 97018 Scicli (RG). <a href="https://www.google.com/maps/search/?api=1&query=Vivai+Torre+Rosada+Garden+Scicli" rel="noopener">Apri in Maps</a></p></div></details>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="visita-h">
+    <div class="visita-testo" data-reveal>
+      <h2 id="visita-h">Vieni in vivaio</h2>
+      <dl>
+        <div><dt>Dove</dt><dd>Contrada Papazza, 97018 Scicli (RG)</dd></div>
+        <div><dt>Telefono e WhatsApp</dt><dd><a href="tel:+393487782498">+39 348 778 2498</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:vivaitorrerosadagarden@gmail.com">vivaitorrerosadagarden@gmail.com</a></dd></div>
+      </dl>
+      <a class="btn btn--dark btn--lg" href="https://www.google.com/maps/search/?api=1&query=Vivai+Torre+Rosada+Garden+Scicli" rel="noopener">Apri in Maps</a>
+    </div>
+    <div class="visita-foto"><img src="vivaio/img/seminiere.webp" alt="Seminiere di prato Ulisse nella serra del vivaio" width="768" height="1033" loading="lazy"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-mark" aria-hidden="true">
+      <span style="--h:100%;--c:var(--leaf)">V</span><span style="--h:78%;--c:#cfe3c7">I</span><span style="--h:92%;--c:var(--leaf)">V</span><span style="--h:66%;--c:#cfe3c7">A</span><span style="--h:84%;--c:var(--leaf)">I</span><span style="--h:72%;--c:#cfe3c7">O</span>
+    </div>
+    <div class="footer-cols">
+      <nav aria-label="Piante"><h2>Piante</h2><a href="#piante">Le nostre piante</a><a href="https://wa.me/393487782498" rel="noopener">Prenota su WhatsApp</a></nav>
+      <nav aria-label="Prato Ulisse"><h2>Prato Ulisse</h2><a href="index.html">Il prato</a><a href="prato.html">Acquista</a><a href="rivenditori.html">Rivenditori</a></nav>
+      <nav aria-label="Vivaio"><h2>Vivaio</h2><a href="risultati.html">Giardini</a><a href="#domande">Domande</a><a href="#visita">Come arrivare</a></nav>
+      <nav aria-label="Seguici"><h2>Seguici</h2><a href="https://www.facebook.com/torrerosada" rel="noopener">Facebook</a><a href="https://www.instagram.com/vivai.torrerosadagarden/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@vivaitorrerosadagarden" rel="noopener">TikTok</a></nav>
+      <div class="contact">
+        <h2>Vivai Torre Rosada Garden</h2>
+        <p>Contrada Papazza, 97018 Scicli (RG)</p>
+        <p><a href="tel:+393487782498">+39 348 778 2498</a> · <a href="https://wa.me/393487782498" rel="noopener">WhatsApp</a></p>
+        <p><a href="mailto:vivaitorrerosadagarden@gmail.com">vivaitorrerosadagarden@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Az. Agr. Torre Rosada · P.IVA 01694270883 · <a href="legale.html#privacy">Privacy</a></span>
+      <a class="btn btn--ghost" href="#contenuto" style="min-height:40px;color:var(--ink)">Torna su</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/layout.js"></script>
+<script type="module" src="assets/js/film.js"></script>
+</body>
+</html>
