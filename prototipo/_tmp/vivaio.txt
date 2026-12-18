@@ -45,6 +45,9 @@ function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;valu
   // ---------- Scene ----------
   if (!document.querySelector('.vtr-f')) return;
 
+  // le foto delle scene si muovono e si inclinano: il caricamento pigro non le vede, si scaricano subito
+  document.querySelectorAll('.vtr-f img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+
   let lenis = null;
   if (!ridotto.matches && !tocco.matches && window.Lenis) {
     lenis = new window.Lenis({ autoRaf: true, lerp: 0.09, anchors: { offset: -cima() } });
@@ -162,7 +165,7 @@ function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;valu
   const vicine = new IntersectionObserver((voci) => voci.forEach((v) => {
     const s = scene.find((x) => x.el === v.target);
     if (s) s.vicina = v.isIntersecting;
-  }), { rootMargin: '60% 0px' });
+  }) || chiedi(), { rootMargin: '60% 0px' });
   scene.forEach((s) => vicine.observe(s.el));
   addEventListener('scroll', chiedi, { passive: true });
   addEventListener('resize', () => { scene.forEach((s) => { s.p = -1; }); chiedi(); });

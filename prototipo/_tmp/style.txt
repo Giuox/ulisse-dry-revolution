@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: font, colori, header, footer e negozio nello stile del prato Ulisse.
-Version: 1.1.0
+Version: 1.1.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -213,8 +213,8 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: clamp(1.75
 /* 5 · La frase di Francesco: le parole si accendono */
 .e-con.vtr-f-frase { background: var(--notte); color: #fff; }
 .vtr-f-frase .vtr-f-stage { min-height: 100svh; justify-content: center; align-items: center; text-align: center; gap: 32px !important; padding: 64px var(--margin) !important; }
-.vtr-f-frase img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; display: block; }
-.vtr-f-parole .elementor-heading-title { font-size: var(--step-display) !important; max-width: 12ch; margin: 0 auto; }
+.vtr-f-frase img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; }
+.vtr-f-parole .elementor-heading-title { font-size: var(--step-hero) !important; max-width: 14ch; margin: 0 auto; }
 .vtr-f-frase .elementor-widget-text-editor { color: #dfe8d9; }
 .vtr-parola { transition: opacity 120ms linear; }
 
@@ -244,7 +244,7 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: clamp(1.75
 .vtr-js .vtr-f-carta h3 a::after { position: absolute; }
 
 .vtr-js .vtr-f-apre .vtr-f-stage { padding: 0 var(--margin) !important; min-height: 0; }
-.vtr-js .vtr-f-apre-foto { position: absolute !important; inset: 0; aspect-ratio: auto; border-radius: 0; will-change: clip-path; clip-path: inset(18% 34% round 14px); }
+.vtr-js .vtr-f-apre-foto { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; z-index: 0; aspect-ratio: auto; border-radius: 0; will-change: clip-path; clip-path: inset(18% 34% round 14px); }
 .vtr-js .vtr-f-apre-foto::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / var(--velo, 0)); }
 .vtr-js .vtr-f-lato { will-change: transform, opacity; }
 .vtr-js .e-con.vtr-f-finale { position: absolute !important; left: var(--margin); right: var(--margin); bottom: clamp(32px, 8vh, 80px); color: #fff; opacity: 0; visibility: hidden; z-index: 2; width: auto !important; }
