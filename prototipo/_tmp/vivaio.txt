@@ -47,6 +47,8 @@ function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;valu
 
   // le foto delle scene si muovono e si inclinano: il caricamento pigro non le vede, si scaricano subito
   document.querySelectorAll('.vtr-f img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  // le foto a tutto schermo coprono anche uno schermo verticale: serve la versione larga, non quella da telefono
+  document.querySelectorAll('.vtr-f-hero-foto img, .vtr-f-apre-foto img').forEach((img) => { img.sizes = '(max-aspect-ratio: 4/3) 134vh, 100vw'; });
 
   let lenis = null;
   if (!ridotto.matches && !tocco.matches && window.Lenis) {
