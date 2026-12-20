@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito chiaro da negozio, con il prato Ulisse venduto a metri quadri.
-Version: 2.0.0
+Version: 2.0.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -149,8 +149,8 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 
 /* Francesco */
 .vtr-chi { flex-direction: row !important; gap: clamp(24px, 5vw, 72px) !important; align-items: center; }
-.vtr-chi > .elementor-widget-image { flex: 0 0 38%; }
-.vtr-chi > .elementor-widget-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: var(--r); }
+.vtr-chi > .elementor-widget-image { flex: 0 0 30%; }
+.vtr-chi > .elementor-widget-image img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: var(--r); }
 .vtr-chi-testo { flex: 1; padding: 0 !important; gap: 16px !important; }
 .vtr-chi-testo .elementor-widget-text-editor { font-size: var(--t-lead); max-width: 46ch; }
 
@@ -183,9 +183,10 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 .vtr-visita { flex-direction: row !important; gap: 0 !important; padding: 0 !important; margin: var(--sez) auto 0 !important; max-width: calc(var(--max) + 2 * var(--margin)); padding-inline: var(--margin) !important; }
 .vtr-visita-testo { flex: 1 1 50%; background: var(--surface); padding: clamp(32px, 5vw, 64px) !important; gap: 12px !important; justify-content: center; border-radius: var(--r) 0 0 var(--r); }
 .vtr-visita-testo p { margin: 0; }
-.vtr-visita-foto { flex: 1 1 50%; padding: 0 !important; min-height: 420px; }
-.vtr-visita-foto, .vtr-visita-foto .elementor-widget, .vtr-visita-foto .elementor-widget-container { height: 100%; }
-.vtr-visita-foto img { width: 100%; height: 100% !important; object-fit: cover; display: block; border-radius: 0 var(--r) var(--r) 0; }
+.vtr-visita-foto { flex: 1 1 50%; padding: 0 !important; min-height: 420px; position: relative; overflow: hidden; }
+.vtr-visita-foto > .elementor-widget { position: absolute !important; inset: 0; }
+.vtr-visita-foto .elementor-widget-container { height: 100%; }
+.vtr-visita-foto img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; display: block; border-radius: 0 var(--r) var(--r) 0; }
 
 /* Servizi e foto dei giardini */
 .vtr-servizi { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 16px !important; padding-top: 40px !important; }
@@ -201,7 +202,7 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .vtr-hero-foto img { animation: none; } .vtr-btn, .elementor-button { transition: none; } }
 
 /* ---------- Negozio ---------- */
-.woocommerce-page .site-main, .woocommerce .site-main { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: clamp(32px, 5vw, 72px) var(--margin) 0; }
+.woocommerce-page .site-main, .woocommerce .site-main, body:not([class*=elementor-page-]).woocommerce-page .site-main { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: clamp(32px, 5vw, 72px) var(--margin) 0; }
 .woocommerce-products-header__title, .woocommerce-page h1.entry-title, .page-header .entry-title { font-size: var(--t-h1); margin: 0 0 20px; text-align: center; }
 .woocommerce .term-description, .woocommerce-result-count { color: var(--muted); }
 .woocommerce ul.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0 0; padding: 0; }
@@ -235,7 +236,7 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 .woocommerce div.product div.images img { border-radius: var(--r); }
 .woocommerce div.product div.images .flex-control-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px !important; }
 .woocommerce div.product div.images .flex-control-thumbs li { width: auto !important; margin: 0 !important; }
-.woocommerce div.product .product_title { font-size: var(--t-h2); margin: 0 0 14px; }
+.woocommerce div.product .product_title { font-size: var(--t-h2); margin: 0 0 14px; text-align: left; }
 .woocommerce div.product p.price, .woocommerce div.product span.price { color: var(--ink); font-size: var(--t-h3); font-weight: 500; }
 .woocommerce div.product .woocommerce-product-details__short-description { color: var(--muted); }
 .woocommerce div.product form.cart { margin: 24px 0; }
