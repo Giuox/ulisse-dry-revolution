@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.0.0
+Version: 3.0.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -86,7 +86,6 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 .vtr-testa--sopra:not(.is-piena):not(.is-aperta) .vtr-icona:hover { background: rgb(255 255 255 / .14); }
 .vtr-testa--sopra:not(.is-piena):not(.is-aperta) .vtr-azioni .vtr-btn { background: var(--carta); color: var(--ink); }
 .vtr-testa--sopra.is-piena, .vtr-testa--sopra.is-aperta { background: var(--bg); box-shadow: 0 1px 0 rgb(0 0 0 / .06); }
-.vtr-testa--sopra:not(.is-piena):not(.is-aperta) .vtr-logo { filter: brightness(0) invert(1); }
 
 /* ---------- Footer ---------- */
 .vtr-piede { position: relative; background: var(--bosco); color: #e3e8d8; padding: calc(var(--sez) + 40px) var(--margin) 28px; margin-top: var(--sez); }
@@ -169,6 +168,8 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
 .vtr-riga > .elementor-widget-image img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; display: block; }
 .vtr-riga-testo { flex: 1 1 50%; padding: 0 !important; gap: 16px !important; }
 .vtr-riga-testo .elementor-widget-text-editor { color: var(--muted); max-width: 46ch; }
+.vtr-riga > *, .vtr-racconto > *, .vtr-prato > *, .vtr-vant > *, .vtr-parole > * { min-width: 0; }
+.vtr-riga > .elementor-widget-image { max-width: 50%; }
 
 /* Tutte le categorie: tessere tonde, nome sotto */
 .vtr-cat { display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 28px 18px !important; padding: 0 !important; }
@@ -358,3 +359,4 @@ h3, .elementor-widget-heading h3.elementor-heading-title { font-size: var(--t-h3
   .woocommerce div.product { grid-template-columns: 1fr; }
   .vtr-piede-colonne { grid-template-columns: 1fr; }
 }
+@media (max-width: 760px) { .vtr-riga > .elementor-widget-image { max-width: none; } }
