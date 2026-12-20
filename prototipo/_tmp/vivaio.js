@@ -200,7 +200,8 @@
       let link = p.url;
       if (mq && p.var.length) {
         const v = p.var.find((x) => x.mq >= mq) || p.var[p.var.length - 1];
-        misura = `<p class="vtr-esito-misura">Per ${mq.toLocaleString('it-IT')} m²: <strong>${v.nome}</strong> · ${v.desc ? v.desc + ' · ' : ''}${euro.format(v.prezzo)}</p>`;
+        const d = (v.desc || '').replace(' · ' + v.nome, '');
+        misura = `<p class="vtr-esito-misura">Per ${mq.toLocaleString('it-IT')} m²: <strong>${v.nome}</strong> · ${d ? d + ' · ' : ''}${euro.format(v.prezzo)}</p>`;
         if (p.attr) link += (link.includes('?') ? '&' : '?') + encodeURIComponent(p.attr) + '=' + encodeURIComponent(v.nome);
       } else if (p.var.length) {
         misura = `<p class="vtr-esito-misura">Da ${euro.format(p.var[0].prezzo)}</p>`;
@@ -230,7 +231,7 @@
       const ordine = Object.keys(punti).filter((k) => prati[k] && punti[k] > -50).sort((a, b) => punti[b] - punti[a]);
       if (!ordine.length) { esito.innerHTML = '<p class="vtr-esito-vuoto">Nessun prato adatto tra quelli in negozio.</p>'; return; }
       let note = '';
-      if (acqua === 'no' && mq > 20) note = '<p class="vtr-esito-nota">Sopra i 20 m² consigliamo un impianto di irrigazione: annaffiare a mano nelle prime settimane è faticoso.</p>';
+      if (acqua === 'no' && mq > 20 && ordine.includes('ulisse')) note = '<p class="vtr-esito-nota">Sopra i 20 m² consigliamo un impianto di irrigazione: annaffiare a mano nelle prime settimane è faticoso.</p>';
       else if (acqua === 'no') note = '<p class="vtr-esito-nota">Nelle prime settimane dopo la posa annaffia con regolarità: poi il fabbisogno cala.</p>';
       const titolo = ordine.length > 1 && punti[ordine[0]] === punti[ordine[1]] ? 'Vanno bene entrambi' : 'Il prato per il tuo giardino';
       esito.innerHTML = `<h3 class="vtr-esito-titolo">${titolo}</h3>` + scheda(ordine[0], perche[ordine[0]], mq) + (ordine[1] ? `<p class="vtr-esito-alt">In alternativa</p>` + scheda(ordine[1], perche[ordine[1]], mq) : '') + note;
