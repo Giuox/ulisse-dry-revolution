@@ -98,7 +98,7 @@
         if (k < 1) requestAnimationFrame(passo);
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) prezzo.textContent = euro.format(b);
-      else requestAnimationFrame(passo);
+      else { requestAnimationFrame(passo); setTimeout(() => { prezzo.textContent = euro.format(b); }, dur + 60); }
     };
     const scegli = (id) => {
       const v = varianti.find((x) => x.id === id);
