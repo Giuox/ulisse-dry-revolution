@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.6.1
+Version: 3.6.2
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -616,3 +616,4 @@ body.home .vtr-apri::before { content: ''; position: absolute; inset: 0 0 auto 0
   .vtr-confronto th, .vtr-confronto td { padding: 12px 12px; font-size: .9375rem; }
 }
 .vtr-esito-prato:not(:has(img)) { grid-template-columns: 1fr; }
+.vtr-domanda .vtr-calcola-riga label { flex: 1 1 0; min-width: 0; } .vtr-domanda .vtr-calcola-riga input { width: 100%; box-sizing: border-box; }
