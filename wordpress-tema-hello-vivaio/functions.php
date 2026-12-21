@@ -634,8 +634,8 @@ function vtr_mail_corpo( $tipo, $order, $extra = array() ) {
 		case 'recensione':
 			$nomi  = array_values( $c['prodotti'] );
 			$primo = $nomi ? $nomi[0] : 'le tue piante';
-			$tempo = $c['prato'] ? 'un mese' : 'qualche settimana';
-			$h    .= vtr_mail_p( 'è passato ' . $tempo . ' da quando hai ricevuto ' . esc_html( $primo ) . '. Ci piacerebbe sapere com\'è andata.' );
+			$tempo = $c['prato'] ? 'è passato un mese' : 'sono passate alcune settimane';
+			$h    .= vtr_mail_p( $tempo . ' da quando hai ricevuto ' . esc_html( $primo ) . '. Ci piacerebbe sapere com\'è andata.' );
 			$h    .= vtr_mail_p( 'Una recensione su Google, com\'è andata davvero, ci aiuta molto: è il modo in cui altre persone della zona trovano il vivaio.' );
 			$h    .= vtr_mail_bottone( vtr_mail_url( 'google' ), 'Scrivi una recensione su Google' );
 			$link  = array();
