@@ -1342,19 +1342,23 @@ add_filter( 'the_content', function ( $html ) {
 		return $html;
 	}
 	$regole = array(
-		'/vtr-(fiorite|siepi|sempreverdi|frutto|aromatiche|rampicanti|bordure|grasse|appartamento|strane|regalo|terricci)\.webp/' => '(max-width: 767px) 30vw, 220px',
-		'/vtr-piscina-(terrazza|portico)\.webp/' => '(max-width: 767px) 45vw, 330px',
+		'/vtr-(fiorite|siepi|sempreverdi|frutto|aromatiche|rampicanti|bordure|grasse|appartamento|strane|regalo|terricci)\.webp/' => array( '(max-width: 767px) 30vw, 220px', array( 240, 360, 480, 600 ) ),
+		'/vtr-piscina-(terrazza|portico)\.webp/' => array( '(max-width: 767px) 45vw, 330px', array( 360, 480, 720, 1024 ) ),
 	);
 	return preg_replace_callback( '/<img\b[^>]*>/', function ( $m ) use ( $regole ) {
 		$tag = $m[0];
 		if ( ! preg_match( '/\ssrc="([^"]*)"/', $tag, $src ) ) {
 			return $tag;
 		}
-		foreach ( $regole as $schema => $sizes ) {
+		foreach ( $regole as $schema => $r ) {
 			if ( preg_match( $schema, $src[1] ) ) {
-				$tag = preg_replace( '/\ssizes="[^"]*"/', '', $tag );
-				$tag = preg_replace( '/\s(loading|fetchpriority)="[^"]*"/', '', $tag );
-				return preg_replace( '/^<img\b/', '<img loading="lazy" sizes="' . $sizes . '"', $tag );
+				// Misure intermedie dal servizio immagini di WordPress.com (Jetpack ne offre solo 222 e 600 px).
+				$base   = strtok( html_entity_decode( $src[1] ), '?' );
+				$srcset = implode( ', ', array_map( function ( $w ) use ( $base ) {
+					return esc_url( add_query_arg( array( 'w' => $w, 'ssl' => 1 ), $base ) ) . ' ' . $w . 'w';
+				}, $r[1] ) );
+				$tag = preg_replace( '/\s(sizes|srcset|loading|fetchpriority)="[^"]*"/', '', $tag );
+				return preg_replace( '/^<img\b/', '<img loading="lazy" sizes="' . $r[0] . '" srcset="' . $srcset . '"', $tag );
 			}
 		}
 		return $tag;
