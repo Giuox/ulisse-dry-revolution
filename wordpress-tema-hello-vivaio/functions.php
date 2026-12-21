@@ -1326,3 +1326,71 @@ add_filter( 'woocommerce_get_privacy_policy_text', function ( $testo, $tipo ) {
 add_filter( 'woocommerce_get_terms_and_conditions_checkbox_text', function () {
 	return 'Ho letto e accetto i [terms]';
 } );
+
+/* =========================================================================
+ * VELOCITÀ (3.11.0)
+ * ====================================================================== */
+
+/**
+ * Foto piccole della home (riquadri dei reparti e foto affiancate dei giardini):
+ * Elementor le dichiara larghe come lo schermo, così il telefono scaricava la versione da 800 px
+ * per un riquadro da 110 px. Qui diciamo al browser la larghezza vera e le carichiamo solo vicino allo schermo.
+ */
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment ) {
+	if ( is_admin() || ! is_front_page() || ! $attachment instanceof WP_Post ) {
+		return $attr;
+	}
+	$reparti = array( 'vtr-fiorite', 'vtr-siepi', 'vtr-sempreverdi', 'vtr-frutto', 'vtr-aromatiche', 'vtr-rampicanti', 'vtr-bordure', 'vtr-grasse', 'vtr-appartamento', 'vtr-strane', 'vtr-regalo', 'vtr-terricci' );
+	$coppia  = array( 'vtr-piscina-terrazza', 'vtr-piscina-portico' );
+	if ( in_array( $attachment->post_name, $reparti, true ) ) {
+		$attr['sizes'] = '(max-width: 767px) 30vw, 220px';
+	} elseif ( in_array( $attachment->post_name, $coppia, true ) ) {
+		$attr['sizes'] = '(max-width: 767px) 45vw, 330px';
+	} else {
+		return $attr;
+	}
+	$attr['loading'] = 'lazy';
+	unset( $attr['fetchpriority'] );
+	return $attr;
+}, 20, 2 );
+
+/** Scheda prodotto: righe di miniature della galleria, per riservare subito il loro spazio (niente salti). */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+	$p = wc_get_product( get_queried_object_id() );
+	$n = $p ? count( $p->get_gallery_image_ids() ) : 0;
+	if ( $n > 0 ) {
+		wp_add_inline_style( 'hello-vivaio', '.woocommerce-product-gallery{--vtr-righe:' . (int) ceil( ( $n + 1 ) / 5 ) . '}' );
+	}
+}, 21 );
+
+/** Script che servono solo in carrello, checkout e account: fuori da lì non li carichiamo. */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_admin() || ! function_exists( 'is_checkout' ) ) {
+		return;
+	}
+	// Ricerca istantanea di Jetpack: il sito non ha un campo di ricerca, resta comunque la ricerca normale.
+	wp_dequeue_script( 'jetpack-instant-search' );
+	wp_dequeue_style( 'jetpack-instant-search' );
+	if ( is_checkout() || is_cart() || is_account_page() ) {
+		return;
+	}
+	foreach ( array( 'wc-address-autocomplete', 'wc-address-autocomplete-common' ) as $h ) {
+		wp_dequeue_script( $h );
+	}
+	// Mappa dei punti di ritiro di PaccoFacile: serve solo quando si sceglie la spedizione.
+	foreach ( wp_scripts()->queue as $h ) {
+		$s = wp_scripts()->registered[ $h ] ?? null;
+		if ( $s && is_string( $s->src ) && false !== strpos( $s->src, 'paccofacile-for-woocommerce' ) ) {
+			wp_dequeue_script( $h );
+		}
+	}
+}, 999 );
+
+// Emoji: i browser di oggi le mostrano da soli, lo script di WordPress non serve.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+add_filter( 'emoji_svg_url', '__return_false' );
