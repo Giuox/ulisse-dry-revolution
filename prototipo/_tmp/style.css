@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.8.0
+Version: 3.8.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -629,8 +629,8 @@ body.home .vtr-apri::before  { content: ''; position: absolute; inset: 0 0 auto 
 .vtr-crescita-passi p  { font-size: var(--t-lead); line-height: 1.45; margin: 0; max-width: 32ch; }
 
 .vtr-crescita.is-viva  { height: 420svh; }
-.vtr-crescita.is-viva .vtr-crescita-palco  { display: block; position: sticky; top: 0; height: 100svh; max-width: none; padding: 0; overflow: hidden; }
-.vtr-crescita.is-viva .vtr-crescita-pianta  { position: absolute; left: 50%; top: calc(50% + var(--vtr-sopra, 0px) / 2); width: min(calc(92svh - var(--vtr-sopra, 0px)), 62vw); translate: none; transform: translate(-50%, -50%) scale(.9); will-change: transform, opacity; }
+.vtr-crescita.is-viva .vtr-crescita-palco  { display: block; position: sticky; top: 0; height: 100svh; max-width: none; padding: 0; overflow: hidden; background: var(--bg); }
+.vtr-crescita.is-viva .vtr-crescita-pianta  { position: absolute; left: 58%; top: calc(50% + var(--vtr-sopra, 0px) / 2); width: min(calc(92svh - var(--vtr-sopra, 0px)), 62vw); translate: none; transform: translate(-50%, -50%) scale(.9); will-change: transform, opacity; }
 .vtr-crescita.is-viva .vtr-crescita-giardino  { display: block; position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
 .vtr-crescita-giardino img  { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vtr-crescita-giardino::after  { content: ''; position: absolute; inset: 0; background: rgb(15 25 12 / .38); }
@@ -646,7 +646,7 @@ body.home .vtr-apri::before  { content: ''; position: absolute; inset: 0 0 auto 
   .vtr-crescita-palco  { grid-template-columns: 1fr; }
   .vtr-crescita-passi  { grid-row: auto; }
   .vtr-crescita.is-viva  { height: 400svh; }
-  .vtr-crescita.is-viva .vtr-crescita-pianta  { width: min(92vw, 48svh); top: calc(var(--vtr-sopra, 0px) + (100svh - var(--vtr-sopra, 0px)) * .32); }
+  .vtr-crescita.is-viva .vtr-crescita-pianta  { left: 50%; width: min(92vw, 48svh); top: calc(var(--vtr-sopra, 0px) + (100svh - var(--vtr-sopra, 0px)) * .32); }
   .vtr-crescita.is-viva .vtr-crescita-passi  { top: auto; bottom: 48px; translate: none; right: var(--margin); width: auto; height: 34%; }
   .vtr-crescita.is-viva .vtr-crescita-passi li  { top: auto; bottom: 0; translate: none; }
   .vtr-crescita-passi h3  { font-size: clamp(1.75rem, 1.3rem + 2.4vw, 2.25rem); margin-bottom: 8px; }
