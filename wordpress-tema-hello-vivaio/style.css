@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.11.0
+Version: 3.11.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -888,5 +888,6 @@ button.vtr-btn:hover, .vtr-cookie-bottoni .vtr-cookie-si:hover { background: var
 .vtr-cookie button:focus-visible, .vtr-legale button:focus-visible, .vtr-recesso button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .vtr-piede-legale button:focus { background: none !important; color: #fff; }
 /* 3.11.0 Galleria prodotto: prima dell'avvio del carosello mostra solo la prima foto e tiene il posto alle miniature */
-.woocommerce div.product div.images.woocommerce-product-gallery:not(:has(.flex-viewport)) .woocommerce-product-gallery__image:nth-child(n+2) { display: none; }
+.woocommerce div.product div.images .woocommerce-product-gallery__image:nth-child(n+2):not([style*="float"]) { display: none; }
+.woocommerce div.product div.images .flex-control-thumbs img { aspect-ratio: 1; width: 100%; height: auto; object-fit: cover; }
 .woocommerce div.product div.images.woocommerce-product-gallery:not(:has(.flex-control-thumbs))::after { content: ""; display: block; margin-top: calc(var(--vtr-righe) * 0px + 12px); aspect-ratio: 5 / var(--vtr-righe); }

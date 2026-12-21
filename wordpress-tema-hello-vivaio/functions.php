@@ -1334,25 +1334,32 @@ add_filter( 'woocommerce_get_terms_and_conditions_checkbox_text', function () {
 /**
  * Foto piccole della home (riquadri dei reparti e foto affiancate dei giardini):
  * Elementor le dichiara larghe come lo schermo, così il telefono scaricava la versione da 800 px
- * per un riquadro da 110 px. Qui diciamo al browser la larghezza vera e le carichiamo solo vicino allo schermo.
+ * per un riquadro da 110 px. Qui, dopo la riscrittura delle immagini di Jetpack, diciamo al browser la larghezza vera
+ * e le carichiamo solo vicino allo schermo.
  */
-add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment ) {
-	if ( is_admin() || ! is_front_page() || ! $attachment instanceof WP_Post ) {
-		return $attr;
+add_filter( 'the_content', function ( $html ) {
+	if ( is_admin() || ! is_front_page() || false === strpos( $html, '<img' ) ) {
+		return $html;
 	}
-	$reparti = array( 'vtr-fiorite', 'vtr-siepi', 'vtr-sempreverdi', 'vtr-frutto', 'vtr-aromatiche', 'vtr-rampicanti', 'vtr-bordure', 'vtr-grasse', 'vtr-appartamento', 'vtr-strane', 'vtr-regalo', 'vtr-terricci' );
-	$coppia  = array( 'vtr-piscina-terrazza', 'vtr-piscina-portico' );
-	if ( in_array( $attachment->post_name, $reparti, true ) ) {
-		$attr['sizes'] = '(max-width: 767px) 30vw, 220px';
-	} elseif ( in_array( $attachment->post_name, $coppia, true ) ) {
-		$attr['sizes'] = '(max-width: 767px) 45vw, 330px';
-	} else {
-		return $attr;
-	}
-	$attr['loading'] = 'lazy';
-	unset( $attr['fetchpriority'] );
-	return $attr;
-}, 20, 2 );
+	$regole = array(
+		'/vtr-(fiorite|siepi|sempreverdi|frutto|aromatiche|rampicanti|bordure|grasse|appartamento|strane|regalo|terricci)\.webp/' => '(max-width: 767px) 30vw, 220px',
+		'/vtr-piscina-(terrazza|portico)\.webp/' => '(max-width: 767px) 45vw, 330px',
+	);
+	return preg_replace_callback( '/<img\b[^>]*>/', function ( $m ) use ( $regole ) {
+		$tag = $m[0];
+		if ( ! preg_match( '/\ssrc="([^"]*)"/', $tag, $src ) ) {
+			return $tag;
+		}
+		foreach ( $regole as $schema => $sizes ) {
+			if ( preg_match( $schema, $src[1] ) ) {
+				$tag = preg_replace( '/\ssizes="[^"]*"/', '', $tag );
+				$tag = preg_replace( '/\s(loading|fetchpriority)="[^"]*"/', '', $tag );
+				return preg_replace( '/^<img\b/', '<img loading="lazy" sizes="' . $sizes . '"', $tag );
+			}
+		}
+		return $tag;
+	}, $html );
+}, PHP_INT_MAX );
 
 /** Scheda prodotto: righe di miniature della galleria, per riservare subito il loro spazio (niente salti). */
 add_action( 'wp_enqueue_scripts', function () {
