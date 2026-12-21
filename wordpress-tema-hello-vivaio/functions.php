@@ -1110,3 +1110,213 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 		echo '</section>';
 	}
 }, 25 );
+
+/* =====================================================================
+ * PAGINE LEGALI, RECESSO ONLINE E CONSENSO COOKIE (3.10.0)
+ * - Funzione di recesso online (art. 54-bis Codice del Consumo, dal 19/06/2026):
+ *   pagina /recedi-dal-contratto/ con [vtr_recesso], bottone "Conferma recesso",
+ *   ricevuta via email con contenuto, data e ora.
+ * - Consenso cookie: statistiche Jetpack e attribuzione ordini WooCommerce
+ *   partono solo dopo "Accetta". Il banner è lato browser (funziona con la cache).
+ * ===================================================================== */
+
+/* ---------- Recesso online ---------- */
+function vtr_recesso_url( $args = array() ) {
+	return add_query_arg( $args, home_url( '/recedi-dal-contratto/' ) );
+}
+
+add_shortcode( 'vtr_recesso', function () {
+	$esito = isset( $_GET['recesso'] ) ? sanitize_key( wp_unslash( $_GET['recesso'] ) ) : '';
+	ob_start();
+	if ( 'ok' === $esito ) {
+		$quando = isset( $_GET['t'] ) ? absint( $_GET['t'] ) : 0;
+		echo '<div class="vtr-recesso-esito" role="status"><h2>Recesso ricevuto</h2><p>Abbiamo registrato la tua richiesta di recesso' . ( $quando ? ' il ' . esc_html( wp_date( 'j F Y \a\l\l\e H:i', $quando ) ) : '' ) . '. Ti abbiamo mandato per email la ricevuta con il contenuto della richiesta, la data e l\'ora.</p><p>Ora puoi restituire le piante: trovi come fare nella pagina <a href="' . esc_url( home_url( '/recesso-e-resi/' ) ) . '">Diritto di recesso e resi</a>.</p></div>';
+		return ob_get_clean();
+	}
+	$messaggi = array(
+		'nonvalido' => 'Non troviamo un ordine con questo numero e questa email. Controlla i dati: l\'email è quella usata per l\'ordine.',
+		'campi'     => 'Compila nome, numero d\'ordine ed email.',
+		'troppi'    => 'Hai inviato troppe richieste in poco tempo. Riprova tra qualche minuto o scrivici a vivaitorrerosadagarden@gmail.com.',
+		'scaduto'   => 'La pagina è rimasta aperta a lungo. Ricarica la pagina e invia di nuovo la richiesta.',
+	);
+	if ( isset( $messaggi[ $esito ] ) ) {
+		echo '<p class="vtr-recesso-errore" role="alert">' . esc_html( $messaggi[ $esito ] ) . '</p>';
+	}
+	$ordine = isset( $_GET['ordine'] ) ? absint( $_GET['ordine'] ) : '';
+	$email  = '';
+	if ( $ordine && is_user_logged_in() ) {
+		$o = wc_get_order( $ordine );
+		if ( $o && (int) $o->get_customer_id() === get_current_user_id() ) {
+			$email = $o->get_billing_email();
+		}
+	}
+	?>
+	<form class="vtr-recesso" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="vtr_recesso">
+		<?php wp_nonce_field( 'vtr_recesso', 'vtr_recesso_nonce' ); ?>
+		<p class="vtr-recesso-hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito" tabindex="-1" autocomplete="off"></label></p>
+		<p><label for="vtr-r-nome">Nome e cognome</label><input id="vtr-r-nome" type="text" name="nome" required autocomplete="name"></p>
+		<p><label for="vtr-r-ordine">Numero d'ordine</label><input id="vtr-r-ordine" type="text" name="ordine" inputmode="numeric" required value="<?php echo esc_attr( $ordine ); ?>"></p>
+		<p><label for="vtr-r-email">Email usata per l'ordine</label><input id="vtr-r-email" type="email" name="email" required autocomplete="email" value="<?php echo esc_attr( $email ); ?>"></p>
+		<p><label for="vtr-r-prodotti">Da quali prodotti vuoi recedere? <span>Lascia vuoto se recedi da tutto l'ordine</span></label><textarea id="vtr-r-prodotti" name="prodotti" rows="3"></textarea></p>
+		<p><button type="submit" class="vtr-btn">Conferma recesso</button></p>
+		<p class="vtr-recesso-nota">Premendo "Conferma recesso" invii la dichiarazione di recesso. Ti mandiamo subito la ricevuta all'email indicata.</p>
+	</form>
+	<?php
+	return ob_get_clean();
+} );
+
+function vtr_recesso_gestisci() {
+	$torna = function ( $esito, $extra = array() ) {
+		wp_safe_redirect( vtr_recesso_url( array_merge( array( 'recesso' => $esito ), $extra ) ) . '#recesso' );
+		exit;
+	};
+	if ( ! isset( $_POST['vtr_recesso_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['vtr_recesso_nonce'] ) ), 'vtr_recesso' ) ) {
+		$torna( 'scaduto' );
+	}
+	if ( ! empty( $_POST['sito'] ) ) {
+		$torna( 'nonvalido' );
+	}
+	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$chiave = 'vtr_recesso_' . md5( $ip );
+	$tentativi = (int) get_transient( $chiave );
+	if ( $tentativi >= 6 ) {
+		$torna( 'troppi' );
+	}
+	set_transient( $chiave, $tentativi + 1, HOUR_IN_SECONDS );
+
+	$nome     = isset( $_POST['nome'] ) ? sanitize_text_field( wp_unslash( $_POST['nome'] ) ) : '';
+	$numero   = isset( $_POST['ordine'] ) ? absint( preg_replace( '/\D/', '', wp_unslash( $_POST['ordine'] ) ) ) : 0;
+	$email    = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$prodotti = isset( $_POST['prodotti'] ) ? sanitize_textarea_field( wp_unslash( $_POST['prodotti'] ) ) : '';
+	if ( '' === $nome || ! $numero || ! is_email( $email ) ) {
+		$torna( 'campi' );
+	}
+	$order = wc_get_order( $numero );
+	if ( ! $order || $order instanceof WC_Order_Refund || strtolower( $order->get_billing_email() ) !== strtolower( $email ) ) {
+		$torna( 'nonvalido' );
+	}
+
+	$ora    = time();
+	$quando = wp_date( 'j F Y \a\l\l\e H:i:s', $ora );
+	$cosa   = '' !== $prodotti ? $prodotti : 'Tutti i prodotti dell\'ordine';
+	$order->add_order_note( sprintf( "RECESSO ricevuto online il %s.\nNome: %s\nEmail: %s\nProdotti: %s", $quando, $nome, $email, $cosa ) );
+	$registro   = (array) $order->get_meta( '_vtr_recesso' );
+	$registro[] = array( 'quando' => $ora, 'nome' => $nome, 'email' => $email, 'prodotti' => $cosa );
+	$order->update_meta_data( '_vtr_recesso', $registro );
+	$order->save();
+
+	$righe = '<table cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;margin:0 0 16px;">'
+		. '<tr><td style="background:#f6f2ea;width:38%;"><strong>Data e ora</strong></td><td style="background:#f6f2ea;">' . esc_html( $quando ) . '</td></tr>'
+		. '<tr><td><strong>Ordine</strong></td><td>n. ' . esc_html( $order->get_order_number() ) . ' del ' . esc_html( wc_format_datetime( $order->get_date_created() ) ) . '</td></tr>'
+		. '<tr><td style="background:#f6f2ea;"><strong>Nome</strong></td><td style="background:#f6f2ea;">' . esc_html( $nome ) . '</td></tr>'
+		. '<tr><td><strong>Email</strong></td><td>' . esc_html( $email ) . '</td></tr>'
+		. '<tr><td style="background:#f6f2ea;"><strong>Prodotti</strong></td><td style="background:#f6f2ea;">' . nl2br( esc_html( $cosa ) ) . '</td></tr>'
+		. '</table>';
+
+	$mailer = WC()->mailer();
+	$corpo  = vtr_mail_p( 'Ciao ' . esc_html( $nome ) . ',' )
+		. vtr_mail_p( 'abbiamo ricevuto la tua dichiarazione di recesso. Questa email è la ricevuta, con il contenuto della richiesta:' )
+		. $righe
+		. vtr_mail_p( '<strong>Cosa fare adesso:</strong> restituisci le piante entro 14 giorni, riportandole in vivaio (contrada Papazza, Scicli, dal lunedì al sabato 7:30–12:30) o spedendole allo stesso indirizzo. Le spese di restituzione sono a tuo carico. Conservale all\'ombra con la terra umida fino alla restituzione.' )
+		. vtr_mail_p( 'Ti rimborsiamo entro 14 giorni da oggi, con lo stesso metodo di pagamento. Possiamo attendere di ricevere le piante, o la prova che le hai spedite, prima di fare il rimborso.' )
+		. vtr_mail_p( 'Tutte le condizioni: ' . vtr_mail_link( home_url( '/recesso-e-resi/' ), 'Diritto di recesso e resi' ) )
+		. vtr_mail_chiusura();
+	$mailer->send( $email, 'Ricevuta del recesso – ordine n. ' . $order->get_order_number(), $mailer->wrap_message( 'Recesso ricevuto', $corpo ) );
+
+	$admin = get_option( 'woocommerce_email_from_address', get_option( 'admin_email' ) );
+	$avviso = vtr_mail_p( 'È arrivata una richiesta di recesso online.' ) . $righe
+		. vtr_mail_p( vtr_mail_link( $order->get_edit_order_url(), 'Apri l\'ordine' ) );
+	$mailer->send( $admin, 'Recesso ricevuto – ordine n. ' . $order->get_order_number(), $mailer->wrap_message( 'Nuovo recesso', $avviso ) );
+
+	delete_transient( $chiave );
+	$torna( 'ok', array( 't' => $ora ) );
+}
+add_action( 'admin_post_vtr_recesso', 'vtr_recesso_gestisci' );
+add_action( 'admin_post_nopriv_vtr_recesso', 'vtr_recesso_gestisci' );
+
+/* Link "Recedere dal contratto qui" accanto agli ordini nell'account. */
+add_filter( 'woocommerce_my_account_my_orders_actions', function ( $azioni, $order ) {
+	if ( in_array( $order->get_status(), array( 'processing', 'pronto-ritiro', 'completed', 'on-hold' ), true ) ) {
+		$azioni['vtr_recesso'] = array( 'url' => vtr_recesso_url( array( 'ordine' => $order->get_id() ) ), 'name' => 'Recedere dal contratto qui' );
+	}
+	return $azioni;
+}, 10, 2 );
+add_action( 'woocommerce_order_details_after_order_table', function ( $order ) {
+	if ( is_account_page() && in_array( $order->get_status(), array( 'processing', 'pronto-ritiro', 'completed', 'on-hold' ), true ) ) {
+		echo '<p class="vtr-acc-recesso"><a href="' . esc_url( vtr_recesso_url( array( 'ordine' => $order->get_id() ) ) ) . '">Recedere dal contratto qui</a></p>';
+	}
+}, 5 );
+
+/* ---------- Consenso cookie ---------- */
+// Statistiche Jetpack: gli script escono come text/plain e partono solo dopo il consenso.
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+	if ( in_array( $handle, array( 'jetpack-stats', 'jp-tracks' ), true ) && ! is_admin() ) {
+		$tag = str_replace( '<script ', '<script type="text/plain" data-vtr-consenso="statistiche" ', $tag );
+	}
+	return $tag;
+}, 99, 2 );
+// Attribuzione degli ordini WooCommerce (cookie sbjs_*): spenta finché non c'è il consenso.
+add_filter( 'wc_order_attribution_allow_tracking', '__return_false' );
+
+add_action( 'wp_footer', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	?>
+	<div class="vtr-cookie" role="dialog" aria-modal="false" aria-labelledby="vtr-cookie-titolo" hidden>
+		<p id="vtr-cookie-titolo" class="vtr-cookie-titolo">Cookie</p>
+		<p>Usiamo cookie necessari per carrello e pagamenti. Con il tuo consenso usiamo anche cookie statistici per contare le visite e capire da dove arrivano gli ordini. <a href="<?php echo esc_url( home_url( '/cookie-policy/' ) ); ?>">Cookie policy</a></p>
+		<div class="vtr-cookie-bottoni">
+			<button type="button" class="vtr-btn vtr-cookie-no" data-scelta="no">Rifiuta</button>
+			<button type="button" class="vtr-btn vtr-cookie-si" data-scelta="si">Accetta</button>
+		</div>
+	</div>
+	<script>
+	(function () {
+		var NOME = 'vtr_consenso', banner = document.querySelector('.vtr-cookie');
+		function leggi() { var m = document.cookie.match(/(?:^|; )vtr_consenso=(si|no)/); return m ? m[1] : null; }
+		function salva(v) { document.cookie = NOME + '=' + v + ';path=/;max-age=' + (60 * 60 * 24 * 182) + ';SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : ''); }
+		function attiva() {
+			document.querySelectorAll('script[type="text/plain"][data-vtr-consenso="statistiche"]').forEach(function (s) {
+				var n = document.createElement('script');
+				for (var i = 0; i < s.attributes.length; i++) { var a = s.attributes[i]; if (a.name !== 'type' && a.name !== 'data-vtr-consenso') n.setAttribute(a.name, a.value); }
+				if (!s.src) n.text = s.text;
+				s.parentNode.replaceChild(n, s);
+			});
+			if (window.wc_order_attribution && typeof window.wc_order_attribution.setOrderTracking === 'function') { window.wc_order_attribution.setOrderTracking(true); }
+		}
+		function pulisci() {
+			document.cookie.split('; ').forEach(function (c) {
+				var k = c.split('=')[0];
+				if (/^(sbjs_|tk_)/.test(k)) { ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = k + '=;path=/;max-age=0' + (d ? ';domain=' + d : ''); }); }
+			});
+		}
+		function mostra() { if (banner) { banner.hidden = false; var b = banner.querySelector('.vtr-cookie-si'); if (b) b.focus({ preventScroll: true }); } }
+		if (banner) {
+			banner.addEventListener('click', function (e) {
+				var b = e.target.closest('[data-scelta]'); if (!b) return;
+				var prima = leggi(), v = b.getAttribute('data-scelta');
+				salva(v); banner.hidden = true;
+				if (v === 'si') { attiva(); } else { pulisci(); if (prima === 'si') location.reload(); }
+			});
+		}
+		document.addEventListener('click', function (e) { if (e.target.closest('[data-vtr-cookie]')) { e.preventDefault(); mostra(); } });
+		var scelta = leggi();
+		if (scelta === 'si') attiva(); else if (scelta === null) mostra();
+	})();
+	</script>
+	<?php
+}, 50 );
+
+/* ---------- Pagine legali di WooCommerce e WordPress ---------- */
+// Privacy policy di WordPress e testo al pagamento.
+add_filter( 'woocommerce_get_privacy_policy_text', function ( $testo, $tipo ) {
+	if ( 'checkout' === $tipo ) {
+		return 'Usiamo i tuoi dati per gestire l\'ordine e l\'assistenza, come descritto nella [privacy_policy].';
+	}
+	return $testo;
+}, 10, 2 );
+add_filter( 'woocommerce_get_terms_and_conditions_checkbox_text', function () {
+	return 'Ho letto e accetto i [terms]';
+} );
