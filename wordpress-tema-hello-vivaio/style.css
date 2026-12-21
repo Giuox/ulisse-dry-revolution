@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.10.0
+Version: 3.10.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -880,3 +880,10 @@ html, body  { overflow-x: clip; }
 .vtr-cookie-bottoni .vtr-cookie-no { background: var(--salvia) !important; color: var(--ink) !important; }
 .vtr-cookie-bottoni .vtr-cookie-no:hover { background: #cbd5b8 !important; }
 @media (max-width: 600px) { .vtr-cookie { left: 10px; right: 10px; bottom: 10px; max-width: none; } }
+/* 3.10.1 Bottoni senza il rosa del tema madre al focus */
+button.vtr-btn, button.vtr-btn:hover, button.vtr-btn:focus { color: #fff; }
+button.vtr-btn:focus, .vtr-cookie-bottoni .vtr-cookie-si, .vtr-cookie-bottoni .vtr-cookie-si:focus { background: var(--verde) !important; color: #fff !important; }
+button.vtr-btn:hover, .vtr-cookie-bottoni .vtr-cookie-si:hover { background: var(--verde-scuro) !important; }
+.vtr-cookie-bottoni .vtr-cookie-no:focus { background: var(--salvia) !important; color: var(--ink) !important; }
+.vtr-cookie button:focus-visible, .vtr-legale button:focus-visible, .vtr-recesso button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.vtr-piede-legale button:focus { background: none !important; color: #fff; }

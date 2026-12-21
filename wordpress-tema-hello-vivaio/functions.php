@@ -1130,7 +1130,7 @@ add_shortcode( 'vtr_recesso', function () {
 	ob_start();
 	if ( 'ok' === $esito ) {
 		$quando = isset( $_GET['t'] ) ? absint( $_GET['t'] ) : 0;
-		echo '<div class="vtr-recesso-esito" role="status"><h2>Recesso ricevuto</h2><p>Abbiamo registrato la tua richiesta di recesso' . ( $quando ? ' il ' . esc_html( wp_date( 'j F Y \a\l\l\e H:i', $quando ) ) : '' ) . '. Ti abbiamo mandato per email la ricevuta con il contenuto della richiesta, la data e l\'ora.</p><p>Ora puoi restituire le piante: trovi come fare nella pagina <a href="' . esc_url( home_url( '/recesso-e-resi/' ) ) . '">Diritto di recesso e resi</a>.</p></div>';
+		echo '<div class="vtr-recesso-esito" role="status"><h2>Recesso ricevuto</h2><p>Abbiamo registrato la tua richiesta di recesso' . ( $quando ? ' il ' . esc_html( mb_strtolower( wp_date( 'j F Y \a\l\l\e H:i', $quando ) ) ) : '' ) . '. Ti abbiamo mandato per email la ricevuta con il contenuto della richiesta, la data e l\'ora.</p><p>Ora puoi restituire le piante: trovi come fare nella pagina <a href="' . esc_url( home_url( '/recesso-e-resi/' ) ) . '">Diritto di recesso e resi</a>.</p></div>';
 		return ob_get_clean();
 	}
 	$messaggi = array(
@@ -1193,15 +1193,22 @@ function vtr_recesso_gestisci() {
 		$torna( 'campi' );
 	}
 	$order = wc_get_order( $numero );
-	if ( ! $order || $order instanceof WC_Order_Refund || strtolower( $order->get_billing_email() ) !== strtolower( $email ) ) {
+	if ( ! $order || $order instanceof WC_Order_Refund || strtolower( $order->get_billing_email() ) !== strtolower( $email )
+		|| ! in_array( $order->get_status(), array( 'processing', 'pronto-ritiro', 'completed', 'on-hold' ), true ) ) {
 		$torna( 'nonvalido' );
+	}
+	// Una richiesta ogni 10 minuti per ordine, al massimo 5 in tutto: evita invii ripetuti.
+	$gia = array_values( array_filter( (array) $order->get_meta( '_vtr_recesso' ), 'is_array' ) );
+	$ultima = $gia ? end( $gia ) : null;
+	if ( count( $gia ) >= 5 || ( is_array( $ultima ) && ! empty( $ultima['quando'] ) && time() - (int) $ultima['quando'] < 10 * MINUTE_IN_SECONDS ) ) {
+		$torna( 'troppi' );
 	}
 
 	$ora    = time();
-	$quando = wp_date( 'j F Y \a\l\l\e H:i:s', $ora );
+	$quando = mb_strtolower( wp_date( 'j F Y \a\l\l\e H:i:s', $ora ) );
 	$cosa   = '' !== $prodotti ? $prodotti : 'Tutti i prodotti dell\'ordine';
 	$order->add_order_note( sprintf( "RECESSO ricevuto online il %s.\nNome: %s\nEmail: %s\nProdotti: %s", $quando, $nome, $email, $cosa ) );
-	$registro   = (array) $order->get_meta( '_vtr_recesso' );
+	$registro   = $gia;
 	$registro[] = array( 'quando' => $ora, 'nome' => $nome, 'email' => $email, 'prodotti' => $cosa );
 	$order->update_meta_data( '_vtr_recesso', $registro );
 	$order->save();
@@ -1229,7 +1236,6 @@ function vtr_recesso_gestisci() {
 		. vtr_mail_p( vtr_mail_link( $order->get_edit_order_url(), 'Apri l\'ordine' ) );
 	$mailer->send( $admin, 'Recesso ricevuto – ordine n. ' . $order->get_order_number(), $mailer->wrap_message( 'Nuovo recesso', $avviso ) );
 
-	delete_transient( $chiave );
 	$torna( 'ok', array( 't' => $ora ) );
 }
 add_action( 'admin_post_vtr_recesso', 'vtr_recesso_gestisci' );
@@ -1292,7 +1298,7 @@ add_action( 'wp_footer', function () {
 				if (/^(sbjs_|tk_)/.test(k)) { ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = k + '=;path=/;max-age=0' + (d ? ';domain=' + d : ''); }); }
 			});
 		}
-		function mostra() { if (banner) { banner.hidden = false; var b = banner.querySelector('.vtr-cookie-si'); if (b) b.focus({ preventScroll: true }); } }
+		function mostra() { if (banner) { banner.hidden = false; } }
 		if (banner) {
 			banner.addEventListener('click', function (e) {
 				var b = e.target.closest('[data-scelta]'); if (!b) return;
