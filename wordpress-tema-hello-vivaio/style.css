@@ -2,7 +2,7 @@
 Theme Name: Hello Vivaio
 Template: hello-elementor
 Description: Tema figlio di Hello Elementor per Vivai Torre Rosada Garden: sito caldo ed elegante, foto a forma di foglia, prato Ulisse venduto a metri quadri.
-Version: 3.9.0
+Version: 3.9.1
 Text Domain: hello-vivaio
 */
 @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -770,3 +770,62 @@ html, body  { overflow-x: clip; }
 .vtr-recensioni .star-rating span::before, .vtr-recensioni .star-rating::before { color: var(--verde); }
 .vtr-recensioni .form-submit input[type="submit"] { background: var(--verde); color: #fff; border: 0; border-radius: 999px; padding: 14px 26px; font-weight: 600; cursor: pointer; }
 .vtr-recensioni .form-submit input[type="submit"]:hover { background: var(--verde-scuro); }
+
+/* 3.9.1 Carrello e checkout classici (servono a PaccoFacile) */
+.woocommerce-cart .site-main, .woocommerce-checkout .site-main { max-width: 1180px; }
+.woocommerce-cart .page-header .entry-title, .woocommerce-checkout .page-header .entry-title { text-align: left; }
+.woocommerce table.shop_table { border: 0 !important; border-radius: var(--tondo); background: var(--carta); border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 0 0 24px; }
+.woocommerce table.shop_table th, .woocommerce table.shop_table td { border: 0 !important; padding: 16px 20px !important; background: transparent !important; vertical-align: middle; color: var(--ink); font-size: 1rem; }
+.woocommerce table.shop_table thead th { font-weight: 600; font-size: .9375rem; color: var(--muted); }
+.woocommerce table.shop_table tbody tr + tr td, .woocommerce table.shop_table tfoot tr th, .woocommerce table.shop_table tfoot tr td { box-shadow: inset 0 1px 0 var(--bg); }
+.woocommerce table.cart .product-thumbnail img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; }
+.woocommerce table.cart .product-name a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.woocommerce table.cart a.remove { color: var(--muted) !important; font-size: 1.375rem; width: 32px; height: 32px; line-height: 30px; border-radius: 50%; }
+.woocommerce table.cart a.remove:hover { background: var(--salvia) !important; color: var(--ink) !important; }
+.woocommerce table.cart td.actions { text-align: right; }
+.woocommerce table.cart td.actions .coupon { display: none; }
+.woocommerce .quantity .qty { width: 72px; height: 48px; border: 0; border-radius: 12px; background: var(--bg); text-align: center; font: inherit; }
+.woocommerce .cart-collaterals .cart_totals { width: 100%; max-width: 480px; float: right; }
+.woocommerce .cart-collaterals .cart_totals h2, .woocommerce-checkout #order_review_heading, .woocommerce-checkout .woocommerce-billing-fields h3, .woocommerce-checkout .woocommerce-shipping-fields h3, .woocommerce-checkout .woocommerce-additional-fields h3 { font-family: var(--serif); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.05; font-weight: 500; margin: 0 0 18px; }
+.woocommerce .wc-proceed-to-checkout { padding: 8px 0 0; }
+.woocommerce .wc-proceed-to-checkout a.checkout-button, .woocommerce #place_order { display: flex !important; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 14px 26px !important; font-size: 1.0625rem !important; line-height: 1.2 !important; border-radius: 999px !important; }
+.woocommerce ul#shipping_method { margin: 0; padding: 0; }
+.woocommerce ul#shipping_method li { margin: 0 0 8px; line-height: 1.4; }
+.woocommerce-shipping-destination, .woocommerce-shipping-calculator { font-size: .9375rem; }
+
+/* Checkout: dati a sinistra, riepilogo a destra */
+.woocommerce-checkout form.checkout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+.woocommerce-checkout form.checkout > .woocommerce-NoticeGroup { grid-column: 1 / -1; }
+.woocommerce-checkout #customer_details { grid-column: 1; grid-row: 1 / span 2; }
+.woocommerce-checkout #order_review_heading { grid-column: 2; grid-row: 1; margin-top: 0; }
+.woocommerce-checkout #order_review { grid-column: 2; grid-row: 2; position: sticky; top: 110px; }
+.woocommerce-checkout #customer_details .col-1, .woocommerce-checkout #customer_details .col-2 { float: none; width: 100%; }
+.woocommerce-checkout #customer_details .col-2 { margin-top: 28px; }
+.woocommerce-checkout #ship-to-different-address { font-size: 1.125rem !important; font-family: var(--font) !important; font-weight: 600; }
+.woocommerce-checkout #ship-to-different-address label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.woocommerce form .form-row { padding: 0; margin: 0 0 14px; }
+.woocommerce form .form-row label { font-size: .9375rem; font-weight: 500; margin-bottom: 6px; color: var(--ink); }
+.woocommerce form .form-row .input-text, .woocommerce form .form-row select, .woocommerce-checkout .select2-container .select2-selection--single { min-height: 52px; border: 0 !important; border-radius: 14px !important; background: var(--carta) !important; padding: 12px 16px; font: inherit; color: var(--ink); box-shadow: none; }
+.woocommerce-checkout .select2-container .select2-selection--single .select2-selection__rendered { line-height: 28px; padding: 0; }
+.woocommerce-checkout .select2-container .select2-selection--single .select2-selection__arrow { top: 13px; right: 10px; }
+.woocommerce form .form-row textarea.input-text { min-height: 110px; }
+.woocommerce form .form-row .input-text:focus, .woocommerce form .form-row select:focus { outline: 2px solid var(--verde); outline-offset: 2px; }
+.woocommerce form .form-row.woocommerce-invalid .input-text { outline: 2px solid #b3261e; }
+.woocommerce-checkout #payment { background: var(--salvia) !important; border-radius: var(--tondo); }
+.woocommerce-checkout #payment ul.payment_methods { border: 0 !important; padding: 20px 22px 8px !important; }
+.woocommerce-checkout #payment ul.payment_methods li { margin: 0 0 10px; font-size: 1rem; }
+.woocommerce-checkout #payment div.payment_box { background: var(--carta) !important; border-radius: 14px; color: var(--ink); }
+.woocommerce-checkout #payment div.payment_box::before { border-bottom-color: var(--carta) !important; }
+.woocommerce-checkout #payment div.form-row { padding: 0 22px 22px !important; }
+.woocommerce-terms-and-conditions-wrapper, .woocommerce-privacy-policy-text { font-size: .875rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .woocommerce-checkout form.checkout { display: block; }
+  .woocommerce-checkout #order_review { position: static; }
+  .woocommerce-checkout #order_review_heading { margin-top: 36px; }
+  .woocommerce .cart-collaterals .cart_totals { float: none; max-width: none; }
+}
+@media (max-width: 760px) {
+  .woocommerce table.shop_table_responsive tr td, .woocommerce-page table.shop_table_responsive tr td { padding: 10px 16px !important; }
+  .woocommerce table.shop_table_responsive tr { display: block; }
+  .woocommerce table.cart td.actions { text-align: center; }
+}
